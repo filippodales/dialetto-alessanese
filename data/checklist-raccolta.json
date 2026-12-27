@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "titolo": "Mappa di Raccolta Fondamentale (Swadesh + Vita ad Alessano)",
+    "scopo": "80 concetti nucleari necessari per documentare una lingua orale in modo completo e ricostruibile. Ogni voce si aggiorna automaticamente man mano che viene aggiunta al dizionario."
+  },
+  "gruppi": [
+    {
+      "nome": "Pronomi, Dimostrativi e Particelle",
+      "items": [
+        { "concetto": "io", "idCollegato": "ieu" },
+        { "concetto": "tu", "idCollegato": "" },
+        { "concetto": "lui / lei", "idCollegato": "iddu" },
+        { "concetto": "noi", "idCollegato": "" },
+        { "concetto": "voi", "idCollegato": "" },
+        { "concetto": "loro", "idCollegato": "" },
+        { "concetto": "questo / questa / questi", "idCollegato": "istu" },
+        { "concetto": "quello / quella / quelli", "idCollegato": "chiru" },
+        { "concetto": "chi / che cosa", "idCollegato": "ci" },
+        { "concetto": "dove", "idCollegato": "addu" },
+        { "concetto": "quando / come / perché", "idCollegato": "" },
+        { "concetto": "non / niente / nessuno", "idCollegato": "" }
+      ]
+    },
+    {
+      "nome": "Verbi Fondamentali (Presente & Passato)",
+      "items": [
+        { "concetto": "essere (presente e passato)", "idCollegato": "ete" },
+        { "concetto": "stare / trovarsi", "idCollegato": "sto" },
+        { "concetto": "avere / dovere", "idCollegato": "aggiu" },
+        { "concetto": "andare (presente)", "idCollegato": "vo" },
+        { "concetto": "andare (passato remoto)", "idCollegato": "" },
+        { "concetto": "venire", "idCollegato": "" },
+        { "concetto": "fare", "idCollegato": "faci" },
+        { "concetto": "dire / parlare", "idCollegato": "" },
+        { "concetto": "mangiare", "idCollegato": "manciare" },
+        { "concetto": "bere", "idCollegato": "" },
+        { "concetto": "dormire", "idCollegato": "" },
+        { "concetto": "vedere / guardare", "idCollegato": "ne-vitimu" },
+        { "concetto": "sentire / ascoltare", "idCollegato": "" },
+        { "concetto": "sapere / capire", "idCollegato": "" },
+        { "concetto": "volere", "idCollegato": "voju" },
+        { "concetto": "potere", "idCollegato": "" },
+        { "concetto": "dare / prendere / portare", "idCollegato": "" },
+        { "concetto": "lavorare", "idCollegato": "" }
+      ]
+    },
+    {
+      "nome": "Famiglia e Persone",
+      "items": [
+        { "concetto": "padre (mio / tuo)", "idCollegato": "sirma" },
+        { "concetto": "madre (mia / tua)", "idCollegato": "mama" },
+        { "concetto": "fratello (mio / tuo)", "idCollegato": "fratama" },
+        { "concetto": "sorella (mia / tua)", "idCollegato": "sorma" },
+        { "concetto": "cugino (1° e 2° grado)", "idCollegato": "cursupinu" },
+        { "concetto": "nonno / nonna", "idCollegato": "" },
+        { "concetto": "zio / zia", "idCollegato": "" },
+        { "concetto": "marito / moglie", "idCollegato": "" },
+        { "concetto": "figlio / figlia / bambino", "idCollegato": "" },
+        { "concetto": "ragazzo / ragazza", "idCollegato": "vagnone" },
+        { "concetto": "uomo / donna / persona", "idCollegato": "" }
+      ]
+    },
+    {
+      "nome": "Tempo, Giorni e Stagioni",
+      "items": [
+        { "concetto": "adesso", "idCollegato": "moi" },
+        { "concetto": "oggi", "idCollegato": "osci" },
+        { "concetto": "ieri", "idCollegato": "ieri" },
+        { "concetto": "l'altro ieri / giorno", "idCollegato": "l-otru-giurnu" },
+        { "concetto": "domani", "idCollegato": "crai" },
+        { "concetto": "dopodomani", "idCollegato": "pescrai" },
+        { "concetto": "fra tre giorni", "idCollegato": "perscriddi" },
+        { "concetto": "mattina / sera / notte", "idCollegato": "" },
+        { "concetto": "giorni della settimana", "idCollegato": "" },
+        { "concetto": "mesi e stagioni", "idCollegato": "" }
+      ]
+    },
+    {
+      "nome": "Natura, Meteo e Territorio",
+      "items": [
+        { "concetto": "caldo", "idCollegato": "covutu" },
+        { "concetto": "freddo / gelare", "idCollegato": "friddu" },
+        { "concetto": "favonio / afa", "idCollegato": "faugnu" },
+        { "concetto": "arsura / secchezza", "idCollegato": "siccarizza" },
+        { "concetto": "piovere / diluviare", "idCollegato": "sta-la-mina" },
+        { "concetto": "sole / luna / stelle / cielo", "idCollegato": "" },
+        { "concetto": "vento / tramontana / scirocco", "idCollegato": "" },
+        { "concetto": "terra / pietra / fuoco / acqua", "idCollegato": "" },
+        { "concetto": "ulivo / albero / campagna", "idCollegato": "fore" },
+        { "concetto": "mare / paesi vicini (toponimi)", "idCollegato": "" }
+      ]
+    },
+    {
+      "nome": "Casa, Cucina e Vita Quotidiana",
+      "items": [
+        { "concetto": "casa / a casa", "idCollegato": "ccasa" },
+        { "concetto": "pane / farina / pasta", "idCollegato": "" },
+        { "concetto": "olio / vino / sale", "idCollegato": "" },
+        { "concetto": "frutta e verdura locale", "idCollegato": "" },
+        { "concetto": "tavola / sedia / letto / porta", "idCollegato": "" },
+        { "concetto": "strada / piazza / chiesa", "idCollegato": "" }
+      ]
+    },
+    {
+      "nome": "Corpo Umano, Numeri e Aggettivi",
+      "items": [
+        { "concetto": "testa / occhi / bocca / naso", "idCollegato": "" },
+        { "concetto": "mani / piedi / cuore / schiena", "idCollegato": "" },
+        { "concetto": "numeri da 1 a 20 (e 100)", "idCollegato": "" },
+        { "concetto": "colori base (bianco, nero, rosso…)", "idCollegato": "" },
+        { "concetto": "bello / brutto", "idCollegato": "beddu" },
+        { "concetto": "buono / cattivo", "idCollegato": "bonu" },
+        { "concetto": "grande / piccolo", "idCollegato": "" },
+        { "concetto": "vecchio / giovane / nuovo", "idCollegato": "" },
+        { "concetto": "tanto / poco / tutto / niente", "idCollegato": "" },
+        { "concetto": "saluti ed espressioni cortesi", "idCollegato": "ne-vitimu" },
+        { "concetto": "avvertimenti e modi di dire", "idCollegato": "statte-ccortu" },
+        { "concetto": "animali comuni (cavallo, cane, gatto…)", "idCollegato": "cavaddu" },
+        { "concetto": "proverbi tradizionali di Alessano", "idCollegato": "" }
+      ]
+    }
+  ]
+}

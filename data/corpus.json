@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "titolo": "Corpus del Parlato Autentico di Alessano",
+    "scopo": "Frasi reali, micro-dialoghi e testi paralleli con glosse sintattiche per insegnare a futuri studiosi e modelli di IA il ritmo, la pragmatica e l'ordine reale delle parole dell'alessanese.",
+    "ultimoAggiornamento": "2026-12-27"
+  },
+  "testi": [
+    {
+      "id": "corpus-sorda-mina",
+      "titolo": "Inverno e diluvio ad Alessano",
+      "contesto": "Dialogo quotidiano · Meteo e famiglia",
+      "alessanese": "Addu sta sorda? Sta ccasa, ca fore se scela e sta la mina.",
+      "italiano": "Dov'è tua sorella? È a casa, perché fuori si gela e sta diluviando.",
+      "glossa": "addu [dove] sta [sta/si trova] sorda [sorella-tua] | sta [sta] ccasa [a casa] ca [perché/che] fore [fuori] se [si] scela [gela] e sta la mina [la sta buttando giù a dirotto].",
+      "note": "Mostra l'uso obbligatorio di stare per la posizione, il raddoppiamento fonosintattico ccasa, la sonorizzazione sorda e l'espressione idiomatica sta la mina per il diluvio.",
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "corpus-faugnu-siccarizza",
+      "titolo": "Calura estiva e favonio",
+      "contesto": "Parlato spontaneo · Estate nel Capo di Leuca",
+      "alessanese": "Moi daffore nce cu mori de covutu, ci vulia vo ccasa. E ci sai a siccarizza! U faugnu ete, no u covutu.",
+      "italiano": "Adesso là fuori c'è da morire dal caldo, quanto vorrei andare a casa. E se sapessi che arsura! È l'afa del favonio, non il caldo.",
+      "glossa": "moi [adesso] daffore [là fuori] nce cu [c'è da] mori [muori] de [di/dal] covutu [caldo] | ci [quanto] vulia [vorrei] vo [vado] ccasa [a casa] | e ci sai [e se sapessi] a [la] siccarizza [arsura] | u [il] faugnu [favonio] ete [è], no u covutu [non il caldo].",
+      "note": "Un concentrato di alessanese puro: nce cu + verbo finito (mori), imperfetto vulia con valore condizionale seguito da vo senza cu, articoli ridotti u/a, distinzione culturale tra faugnu e covutu e copula ete collocata dopo il focus.",
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "corpus-vagnone-cursupinu",
+      "titolo": "Riconoscere un parente in paese",
+      "contesto": "Domanda colloquiale · Parentela",
+      "alessanese": "Chiru vagnone cursupinu de sorda ete?",
+      "italiano": "Quel ragazzo è cugino di secondo grado di tua sorella?",
+      "glossa": "chiru [quello] vagnone [ragazzo] cursupinu [cugino di 2° grado] de [di] sorda [sorella-tua] ete [è]?",
+      "note": "Esempio perfetto dell'ordine delle parole con ete a fine frase nelle domande focalizzate, della distinzione tra cuscinu (1° grado) e cursupinu (2° grado), del dimostrativo chiru e della preposizione de.",
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "corpus-saluto-crai",
+      "titolo": "Saluto rapido per strada",
+      "contesto": "Scambio quotidiano",
+      "alessanese": "Ci sta faci moi? — Vo casa, ne vitimu crai. Tocca sciamu!",
+      "italiano": "Cosa stai facendo adesso? — Vado a casa, ci vediamo domani. Dobbiamo andare!",
+      "glossa": "ci [cosa] sta [prog.] faci [fai] moi [adesso] | vo [vado] casa [a casa] ne [ci] vitimu [vediamo] crai [domani] | tocca [bisogna] sciamu [andiamo].",
+      "note": "Illustra il presente progressivo con sta, l'interrogativo ci, la 2ª pers. faci, la chiusura -o di vo e la caduta del complementatore cu in tocca sciamu.",
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    }
+  ]
+}

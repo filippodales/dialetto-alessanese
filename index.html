@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Archivio del Dialetto Alessanese — Alessano (LE)</title>
+  <title>Archivio del Dialetto Alessanese — Capsula Linguistica · Alessano (LE)</title>
   <meta
     name="description"
-    content="Dizionario interattivo Alessanese ↔ Italiano, note grammaticali e raccolta di memoria viva per preservare il dialetto di Alessano (Lecce, Capo di Leuca)."
+    content="Archivio aperto e autosufficiente per preservare il dialetto di Alessano (LE): dizionario Alessanese ↔ Italiano, fonetica IPA, grammatica, corpus del parlato reale, mappa di raccolta ed export per ricerca e IA."
   />
   <meta property="og:title" content="Archivio del Dialetto Alessanese — Alessano (LE)" />
   <meta
     property="og:description"
-    content="Dizionario ricercabile Alessanese ↔ Italiano per preservare parole, pronunce ed espressioni autentiche di Alessano (Capo di Leuca)."
+    content="Dizionario, fonetica IPA, grammatica e corpus del parlato reale per preservare e ricostruire il dialetto autentico di Alessano (Capo di Leuca)."
   />
   <meta property="og:type" content="website" />
   <link
@@ -33,10 +33,10 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
-        <p class="eyebrow">39°53′N 18°20′E · Alessano (LE) · Capo di Leuca</p>
+        <p class="eyebrow">39°53′N 18°20′E · Alessano (LE) · Capo di Leuca · Archivio Aperto</p>
         <h1 class="site-title">Archivio del Dialetto Alessanese</h1>
         <p class="site-subtitle">
-          Dizionario vivo <strong>Alessanese ↔ Italiano</strong> per custodire parole, modi di dire e grammatica autentica del paese.
+          Capsula linguistica autosufficiente per custodire <strong>lessico, fonetica IPA, grammatica e parlato vivo</strong> di Alessano — leggibile da persone, studiosi e future IA.
         </p>
       </div>
 
@@ -46,12 +46,12 @@
           <span class="stat-label">voci</span>
         </div>
         <div class="stat-pill">
-          <span class="stat-value" id="stat-verificate">—</span>
-          <span class="stat-label">verificate</span>
+          <span class="stat-value" id="stat-corpus">—</span>
+          <span class="stat-label">testi corpus</span>
         </div>
-        <div class="stat-pill stat-pill--amber">
-          <span class="stat-value" id="stat-da-confermare">—</span>
-          <span class="stat-label">da chiedere</span>
+        <div class="stat-pill stat-pill--olive">
+          <span class="stat-value" id="stat-copertura">—</span>
+          <span class="stat-label">mappa base</span>
         </div>
       </div>
     </div>
@@ -62,13 +62,19 @@
           Dizionario
         </button>
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="grammatica" id="tab-grammatica">
-          Grammatica
+          Fonetica &amp; Grammatica
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="corpus" id="tab-corpus">
+          Corpus &amp; Parlato
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="mappa" id="tab-mappa">
+          Mappa di Raccolta
         </button>
         <button class="nav-tab nav-tab--nonna" role="tab" aria-selected="false" data-tab="nonna" id="tab-nonna">
           Chiedi alla Nonna
         </button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-tab="aggiungi" id="tab-aggiungi">
-          + Aggiungi voce
+        <button class="nav-tab nav-tab--ai" role="tab" aria-selected="false" data-tab="archivio" id="tab-archivio">
+          Archivio &amp; AI
         </button>
       </div>
     </nav>
@@ -112,7 +118,6 @@
         <div class="alpha-bar" id="alpha-bar" aria-label="Indice alfabetico"></div>
       </div>
 
-      <!-- Parola in evidenza -->
       <aside class="featured-card" id="featured-card" aria-label="Parola del giorno">
         <div class="featured-head">
           <span class="featured-kicker">Parola del giorno · Alessano</span>
@@ -128,10 +133,10 @@
 
       <div id="local-banner" class="local-banner" hidden>
         <div>
-          <strong>Hai <span id="local-count">0</span> nuove voci salvate in locale</strong> su questo browser.
-          Puoi scaricare il file <code>dizionario.json</code> aggiornato per pubblicarle sul sito.
+          <strong>Hai <span id="local-count">0</span> nuove aggiunte salvate in locale</strong> su questo browser.
+          Vai in <strong>Archivio &amp; AI</strong> per scaricare i JSON aggiornati e pubblicarli.
         </div>
-        <button type="button" class="btn-secondary btn-sm" id="btn-banner-export">Scarica dizionario.json</button>
+        <button type="button" class="btn-secondary btn-sm" id="btn-banner-export">Scarica Capsula Completa</button>
       </div>
 
       <div id="entries-grid" class="entries-grid" aria-live="polite"></div>
@@ -146,149 +151,168 @@
       </div>
     </section>
 
-    <!-- ==================== SEZIONE 2: GRAMMATICA ==================== -->
+    <!-- ==================== SEZIONE 2: FONETICA & GRAMMATICA ==================== -->
     <section id="panel-grammatica" class="tab-panel" role="tabpanel" aria-labelledby="tab-grammatica" hidden>
       <div class="section-intro">
-        <h2>Come funziona il dialetto di Alessano</h2>
+        <h2>Fonetica IPA, Sintassi e Paradigmi di Alessano</h2>
         <p>
-          Alessano appartiene al <strong>salentino meridionale (Capo di Leuca)</strong> e conserva tratti arcaici e regole proprie che lo distinguono sia dal leccese centrale sia da paesi vicinissimi.
+          Questa sezione è generata direttamente da <code>data/grammatica.json</code>. Ogni suono è documentato in <strong>Alfabeto Fonetico Internazionale (IPA)</strong> e ogni casella verbale non ancora verificata ad Alessano resta esplicitamente segnata come <em>da verificare</em>, senza mai importare forme dal leccese o da altri comuni.
         </p>
       </div>
 
-      <div class="grammar-grid">
-        <article class="grammar-card">
-          <span class="grammar-num">01</span>
-          <h3>Chiusura del dittongo <em>-au → -o</em></h3>
-          <p>
-            Dove il leccese chiude in <em>-au</em> (<em>vau, stau, manciau</em>), ad Alessano la desinenza diventa pulita in <strong>-o</strong>:
-          </p>
-          <ul class="example-list">
-            <li><strong>ieu vo</strong> · <em>io vado</em> (e <strong>cu vvo</strong>)</li>
-            <li><strong>sto bonu</strong> · <em>sto bene</em></li>
-            <li><strong>manciò</strong> · <em>mangiò / ha mangiato</em></li>
-          </ul>
-        </article>
+      <div class="grammar-section-block">
+        <h3 class="block-heading">1. Guida fonetica e pronuncia (IPA)</h3>
+        <div class="table-wrap card-surface">
+          <table class="dialect-table" id="ipa-table">
+            <thead>
+              <tr>
+                <th>Grafia</th>
+                <th>IPA</th>
+                <th>Come si pronuncia ad Alessano</th>
+                <th>Esempi verificati</th>
+              </tr>
+            </thead>
+            <tbody id="ipa-tbody"></tbody>
+          </table>
+        </div>
+      </div>
 
-        <article class="grammar-card">
-          <span class="grammar-num">02</span>
-          <h3><em>Stare</em> per il luogo, <em>ete</em> in fondo alla frase</h3>
-          <p>
-            Per dire <strong>dove si trova</strong> qualcuno si usa <strong>stare</strong>; per definire <strong>cos'è o chi è</strong> si usa <strong>ete</strong>, spesso collocato a fine frase per dare risalto:
-          </p>
-          <ul class="example-list">
-            <li><strong>Addu sta sorda? Sta ccasa.</strong> · <em>Dov'è tua sorella? È a casa.</em></li>
-            <li><strong>U faugnu ete, no u covutu.</strong> · <em>È il favonio, non il caldo.</em></li>
-            <li><strong>Chiru vagnone cursupinu de sorda ete?</strong> · <em>Quel ragazzo è cugino di 2° grado di tua sorella?</em></li>
-          </ul>
-        </article>
+      <div class="grammar-section-block">
+        <h3 class="block-heading">2. Regole di sintassi e morfologia</h3>
+        <div class="grammar-grid" id="syntax-grid"></div>
+      </div>
 
-        <article class="grammar-card">
-          <span class="grammar-num">03</span>
-          <h3>Verbi veloci: <em>sta</em>, <em>aggiu</em> e caduta di <em>cu</em></h3>
-          <p>
-            Il parlato vivo di Alessano evita il gerundio usando <strong>sta + presente</strong>, esprime il dovere con <strong>aggiu + infinito</strong> e fa spesso cadere <em>cu</em> dopo <em>voju</em> e <em>tocca</em>:
-          </p>
-          <ul class="example-list">
-            <li><strong>Ci sta faci moi?</strong> · <em>Cosa stai facendo adesso?</em></li>
-            <li><strong>Sta manciu / Sta cchiove.</strong> · <em>Sto mangiando / Sta piovendo.</em></li>
-            <li><strong>Voju vo · Tocca sciamu · Aggiu ffare.</strong></li>
-            <li><em>Quando il cu resta:</em> <strong>Nce cu mori de covutu.</strong></li>
-          </ul>
-        </article>
+      <div class="grammar-section-block">
+        <h3 class="block-heading">3. Tavole di coniugazione (solo forme verificate)</h3>
+        <p class="block-sub">Le caselle ambra indicano forme ancora da raccogliere con i parlanti nativi di Alessano: cliccale per chiederle subito su WhatsApp.</p>
+        <div class="paradigms-grid" id="paradigms-grid"></div>
+      </div>
 
-        <article class="grammar-card">
-          <span class="grammar-num">04</span>
-          <h3>Dimostrativi arcaici e doppia <em>d</em> retroflessa</h3>
-          <p>
-            Per <em>questo</em> Alessano conserva direttamente il latino <em>istum</em> senza prefisso; per <em>quello</em> usa <strong>chiru</strong> con la <em>r</em>, mentre la doppia <strong>dd</strong> retroflessa resta intatta negli altri termini:
-          </p>
-          <ul class="example-list">
-            <li><strong>istu / ista / isti</strong> · <em>questo / questa / questi(e)</em></li>
-            <li><strong>chiru / chira / chiri</strong> · <em>quello / quella / quelli(e)</em></li>
-            <li>Doppia d conservata: <strong>iddu, idda, beddu, cavaddu, friddu</strong></li>
-          </ul>
-        </article>
+      <div class="grammar-section-block">
+        <h3 class="block-heading">4. Linea del tempo e parentela</h3>
+        <div class="grammar-grid">
+          <article class="grammar-card grammar-card--wide">
+            <span class="grammar-num">Tempo</span>
+            <h3>La linea del tempo di Alessano</h3>
+            <p>Il passato remoto sostituisce il passato prossimo anche per ieri; per il futuro resiste la serie latina <em>cras → post cras → post cras illud</em>.</p>
+            <div class="timeline" id="timeline-container"></div>
+          </article>
 
-        <article class="grammar-card grammar-card--wide">
-          <span class="grammar-num">05</span>
-          <h3>La linea del tempo di Alessano</h3>
-          <p>Il passato remoto sostituisce il passato prossimo anche per ieri; per il futuro esiste una scala precisa di avverbi di derivazione latina:</p>
-          <div class="timeline" aria-label="Linea del tempo in alessanese">
-            <div class="timeline-step">
-              <span class="tl-word">l'otru giurnu</span>
-              <span class="tl-it">l'altro ieri</span>
+          <article class="grammar-card grammar-card--wide">
+            <span class="grammar-num">Famiglia</span>
+            <h3>Possessivi enclitici di parentela</h3>
+            <p>I possessivi si fondono in fondo al nome; dopo la <strong>r</strong> la <em>-t-</em> di <em>-ta</em> si sonorizza in <strong>-d-</strong> (<em>sirda, sorda</em>).</p>
+            <div class="table-wrap">
+              <table class="dialect-table">
+                <thead>
+                  <tr>
+                    <th>Italiano</th>
+                    <th>Mio / Mia</th>
+                    <th>Tuo / Tua</th>
+                    <th>Note</th>
+                  </tr>
+                </thead>
+                <tbody id="family-tbody"></tbody>
+              </table>
             </div>
-            <div class="timeline-step">
-              <span class="tl-word">ieri</span>
-              <span class="tl-it">ieri</span>
-            </div>
-            <div class="timeline-step timeline-step--now">
-              <span class="tl-word">moi · osci</span>
-              <span class="tl-it">adesso · oggi</span>
-            </div>
-            <div class="timeline-step">
-              <span class="tl-word">crai</span>
-              <span class="tl-it">domani</span>
-            </div>
-            <div class="timeline-step">
-              <span class="tl-word">pescrai</span>
-              <span class="tl-it">dopodomani</span>
-            </div>
-            <div class="timeline-step">
-              <span class="tl-word">perscriddi</span>
-              <span class="tl-it">fra 3 giorni</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="grammar-card grammar-card--wide">
-          <span class="grammar-num">06</span>
-          <h3>La famiglia ad Alessano</h3>
-          <p>
-            I possessivi si fondono alla fine del nome. Dopo la <strong>r</strong> la <em>-t-</em> di <em>-ta</em> si addolcisce in <strong>-d-</strong> (<em>sirda, sorda</em>). Nota la differenza anche coi paesi a 5 km: a Tricase si sente <em>fraima</em>, ad Alessano è <strong>fratama</strong>.
-          </p>
-          <div class="table-wrap">
-            <table class="dialect-table">
-              <thead>
-                <tr>
-                  <th>Italiano</th>
-                  <th>Mio / Mia</th>
-                  <th>Tuo / Tua</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Padre</td>
-                  <td><strong>sirma</strong></td>
-                  <td><strong>sirda</strong></td>
-                </tr>
-                <tr>
-                  <td>Madre</td>
-                  <td><strong>mama</strong></td>
-                  <td><strong>mammata</strong></td>
-                </tr>
-                <tr>
-                  <td>Fratello</td>
-                  <td><strong>fratama</strong></td>
-                  <td><strong>fravata</strong></td>
-                </tr>
-                <tr>
-                  <td>Sorella</td>
-                  <td><strong>sorma</strong></td>
-                  <td><strong>sorda</strong></td>
-                </tr>
-                <tr>
-                  <td>Cugino (1° / 2° grado)</td>
-                  <td colspan="2"><strong>cuscinu</strong> (1° grado) · <strong>cursupinu</strong> (2° grado)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== SEZIONE 3: CHIEDI ALLA NONNA ==================== -->
+    <!-- ==================== SEZIONE 3: CORPUS & PARLATO ==================== -->
+    <section id="panel-corpus" class="tab-panel" role="tabpanel" aria-labelledby="tab-corpus" hidden>
+      <div class="section-intro">
+        <h2>Corpus del Parlato Autentico (Testi Paralleli &amp; Glosse)</h2>
+        <p>
+          Per ricostruire davvero una lingua orale — oggi o fra un secolo, con studiosi o con l'IA — le parole isolate non bastano: servono <strong>frasi vere, dialoghi naturali, proverbi e racconti</strong> completi di traduzione, glossa parola per parola e (quando disponibile) <strong>registrazione audio reale</strong>.
+        </p>
+      </div>
+
+      <div id="corpus-grid" class="corpus-grid"></div>
+
+      <div class="corpus-add-box">
+        <div class="corpus-add-head">
+          <div>
+            <h3>Trascrivi una nuova frase, un dialogo o un racconto</h3>
+            <p>Perfetto per trascrivere un vocale di tua nonna o una frase ascoltata in paese. Viene salvata subito e inclusa nell'esportazione della Capsula AI.</p>
+          </div>
+        </div>
+        <form id="corpus-form" class="corpus-form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="c-titolo">Titolo breve *</label>
+              <input type="text" id="c-titolo" required placeholder="es. Racconto della raccolta delle olive" />
+            </div>
+            <div class="field">
+              <label for="c-contesto">Contesto / tema</label>
+              <input type="text" id="c-contesto" placeholder="es. Campagna, Cucina, Proverbio, Dialogo" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-alessanese">Testo esatto in alessanese *</label>
+            <textarea id="c-alessanese" rows="2" required placeholder="Scrivi la frase esattamente come viene pronunciata ad Alessano…"></textarea>
+          </div>
+          <div class="field">
+            <label for="c-italiano">Traduzione in italiano *</label>
+            <textarea id="c-italiano" rows="2" required placeholder="Traduzione fedele del significato…"></textarea>
+          </div>
+          <div class="field">
+            <label for="c-glossa">Glossa parola per parola (opzionale — utilissima per l'IA)</label>
+            <input type="text" id="c-glossa" placeholder="es. chiru [quello] vagnone [ragazzo] ete [è]" />
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="c-fonte">Fonte / parlante</label>
+              <input type="text" id="c-fonte" placeholder="es. Nonna (nata ad Alessano, 1938)" />
+            </div>
+            <div class="field">
+              <label for="c-audio">File audio (opzionale, es. audio/nonna-01.m4a)</label>
+              <input type="text" id="c-audio" placeholder="audio/nome-file.m4a" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-note">Note linguistiche o culturali</label>
+            <input type="text" id="c-note" placeholder="es. Modo di dire usato quando piove forte…" />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Aggiungi al Corpus</button>
+            <button type="button" class="btn-secondary" id="btn-export-corpus">Scarica corpus.json</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== SEZIONE 4: MAPPA DI RACCOLTA ==================== -->
+    <section id="panel-mappa" class="tab-panel" role="tabpanel" aria-labelledby="tab-mappa" hidden>
+      <div class="section-intro">
+        <h2>Mappa di Raccolta Fondamentale (Swadesh + Alessano)</h2>
+        <p>
+          Una lingua orale diventa davvero ricostruibile quando copre il suo <strong>nucleo essenziale</strong> (pronomi, verbi base, corpo, famiglia, numeri, natura, casa, cibo, proverbi). Questa mappa traccia automaticamente cosa è già salvo nell'archivio e cosa manca ancora da chiedere ai parlanti di Alessano.
+        </p>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-head">
+          <div>
+            <strong id="checklist-summary">0 / 80 concetti salvati</strong>
+            <span id="checklist-percent" class="progress-pct">0%</span>
+          </div>
+          <div class="segmented" role="group" aria-label="Filtro mappa">
+            <button type="button" class="seg-btn is-active" data-map-filter="all">Tutti</button>
+            <button type="button" class="seg-btn" data-map-filter="missing">Mancanti</button>
+            <button type="button" class="seg-btn" data-map-filter="done">Salvati</button>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="checklist-bar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="checklist-groups" class="checklist-groups"></div>
+    </section>
+
+    <!-- ==================== SEZIONE 5: CHIEDI ALLA NONNA ==================== -->
     <section id="panel-nonna" class="tab-panel" role="tabpanel" aria-labelledby="tab-nonna" hidden>
       <div class="nonna-hero">
         <div class="nonna-hero-text">
@@ -296,7 +320,7 @@
           <h2>Aiutaci a salvare le parole vere di Alessano</h2>
           <p>
             Questa pagina è pensata per essere semplicissima da usare dal telefono.
-            <strong>Non serve scrivere tanto:</strong> si può rispondere anche mandando un semplice <strong>messaggio vocale su WhatsApp</strong>!
+            <strong>Non serve scrivere tanto:</strong> si può rispondere anche mandando un semplice <strong>messaggio vocale su WhatsApp</strong> — così conserviamo anche la voce e l'accento veri!
           </p>
         </div>
         <div class="nonna-share-box">
@@ -314,14 +338,13 @@
           <button type="button" class="seg-btn is-active" data-nonna-view="single">Una domanda alla volta</button>
           <button type="button" class="seg-btn" data-nonna-view="all">Tutte le domande (intervista)</button>
         </div>
-        <span class="nonna-progress" id="nonna-progress">Domanda 1 di 12</span>
+        <span class="nonna-progress" id="nonna-progress">Domanda 1 di 10</span>
       </div>
 
-      <!-- Vista singola gigante per Nonna -->
       <div id="nonna-single-view" class="nonna-card">
         <div class="nonna-q-meta">
           <span class="tag-pill" id="nonna-q-cat">Categoria</span>
-          <span class="nonna-q-counter" id="nonna-q-num">1 / 12</span>
+          <span class="nonna-q-counter" id="nonna-q-num">1 / 10</span>
         </div>
         <h3 class="nonna-question" id="nonna-q-text">…</h3>
         <p class="nonna-hint" id="nonna-q-hint"></p>
@@ -351,16 +374,47 @@
         </div>
       </div>
 
-      <!-- Vista lista per intervista dal vivo -->
       <div id="nonna-all-view" class="nonna-list" hidden></div>
     </section>
 
-    <!-- ==================== SEZIONE 4: AGGIUNGI VOCE ==================== -->
-    <section id="panel-aggiungi" class="tab-panel" role="tabpanel" aria-labelledby="tab-aggiungi" hidden>
-      <div class="section-intro">
-        <h2>Aggiungi una nuova parola all'archivio</h2>
+    <!-- ==================== SEZIONE 6: ARCHIVIO & AI ==================== -->
+    <section id="panel-archivio" class="tab-panel" role="tabpanel" aria-labelledby="tab-archivio" hidden>
+      <!-- Capsula AI & Conservazione -->
+      <div class="capsule-hero">
+        <div class="capsule-text">
+          <span class="capsule-badge">Capsula Linguistica Autosufficiente</span>
+          <h2>Esporta l'intero dialetto di Alessano per il futuro e per l'IA</h2>
+          <p>
+            Tutti i dati di questo sito vivono in file aperti e leggibili senza alcun database proprietario.
+            Con un clic puoi scaricare la <strong>Capsula Completa</strong> (dizionario + IPA + grammatica + paradigmi + corpus parallelo) o il <strong>Manuale Markdown per IA</strong>, progettato per istruire qualsiasi modello linguistico presente o futuro a comprendere e ricostruire l'alessanese <em>usando esclusivamente le forme verificate</em>.
+          </p>
+          <div class="capsule-actions">
+            <button type="button" class="btn-primary btn-lg" id="btn-download-ai-md">
+              Scarica Manuale AI (.md)
+            </button>
+            <button type="button" class="btn-secondary btn-lg" id="btn-download-capsule-json">
+              Scarica Capsula Completa (.json)
+            </button>
+            <button type="button" class="btn-ghost" id="btn-copy-ai-md">
+              Copia Manuale AI negli appunti
+            </button>
+          </div>
+        </div>
+
+        <div class="capsule-audio-tip">
+          <h3>Come salvare anche la voce vera (Audio)</h3>
+          <ol>
+            <li>Quando tua nonna ti manda un <strong>vocale su WhatsApp</strong>, salvalo nella cartella <code>audio/</code> del progetto (es. <code>audio/sta-la-mina.ogg</code> o <code>.m4a</code>).</li>
+            <li>Inserisci quel percorso nel campo <strong>File audio</strong> della parola o della frase nel Corpus.</li>
+            <li>Sul sito comparirà automaticamente il lettore audio: <strong>anche 20 minuti di parlato reale trascritti bastano a future IA vocali per preservare l'accento autentico di Alessano</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="section-intro" style="margin-top: 28px;">
+        <h2>Aggiungi una nuova voce al dizionario</h2>
         <p>
-          Le voci salvate qui appaiono subito nel dizionario sul tuo dispositivo. Quando hai finito di raccoglierne un po' (magari dopo un pomeriggio con tua nonna!), clicca <strong>Scarica dizionario.json</strong> e sostituisci il file nella cartella <code>data/</code> del sito.
+          Le voci salvate qui compaiono subito nel dizionario del tuo browser e nella Capsula AI. Per renderle permanenti online, scarica <code>dizionario.json</code> e sostituisci il file in <code>data/</code>.
         </p>
       </div>
 
@@ -377,9 +431,15 @@
             </div>
           </div>
 
-          <div class="field">
-            <label for="f-italiano">Traduzione in italiano *</label>
-            <input type="text" id="f-italiano" required placeholder="es. quello (f. quella, pl. quelli)" />
+          <div class="form-row">
+            <div class="field">
+              <label for="f-italiano">Traduzione in italiano *</label>
+              <input type="text" id="f-italiano" required placeholder="es. quello (f. quella, pl. quelli)" />
+            </div>
+            <div class="field">
+              <label for="f-ipa">Trascrizione IPA (opzionale)</label>
+              <input type="text" id="f-ipa" placeholder="es. /ˈkiɾu/" />
+            </div>
           </div>
 
           <div class="form-row">
@@ -394,6 +454,7 @@
                 <option value="Dimostrativi e Pronomi">Dimostrativi e Pronomi</option>
                 <option value="Persone e Luoghi">Persone e Luoghi</option>
                 <option value="Cucina e Casa">Cucina e Casa</option>
+                <option value="Corpo e Numeri">Corpo e Numeri</option>
               </select>
             </div>
             <div class="field">
@@ -410,6 +471,17 @@
             <div class="field">
               <label for="f-esempio-it">Traduzione dell'esempio</label>
               <input type="text" id="f-esempio-it" placeholder="es. Oggi sta diluviando!" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="f-fonte">Fonte / parlante</label>
+              <input type="text" id="f-fonte" placeholder="es. Nonna (Alessano)" value="Parlante di Alessano" />
+            </div>
+            <div class="field">
+              <label for="f-audio">File audio (opzionale)</label>
+              <input type="text" id="f-audio" placeholder="es. audio/chiru.m4a" />
             </div>
           </div>
 
@@ -440,13 +512,13 @@
           </div>
 
           <div class="export-box">
-            <h3>Esporta e pubblica</h3>
+            <h3>File singoli dell'archivio</h3>
             <p>
-              Voci aggiunte in locale: <strong id="export-local-count">0</strong>
+              Voci locali: <strong id="export-local-count">0</strong> · Testi corpus locali: <strong id="export-corpus-count">0</strong>
             </p>
             <div class="export-actions">
-              <button type="button" class="btn-secondary" id="btn-export-json">Scarica dizionario.json</button>
-              <button type="button" class="btn-ghost btn-sm" id="btn-copy-json">Copia JSON</button>
+              <button type="button" class="btn-secondary btn-sm" id="btn-export-json">Scarica dizionario.json</button>
+              <button type="button" class="btn-ghost btn-sm" id="btn-copy-json">Copia dizionario JSON</button>
             </div>
             <div id="local-entries-list" class="local-entries-list"></div>
           </div>
@@ -458,10 +530,10 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>
-        <strong>Archivio del Dialetto Alessanese</strong> · Progetto culturale indipendente per preservare la parlata viva di <strong>Alessano (LE)</strong>.
+        <strong>Archivio del Dialetto Alessanese</strong> · Capsula linguistica aperta per custodire la parlata viva di <strong>Alessano (LE)</strong>.
       </p>
       <p class="footer-sub">
-        Archivio aperto e statico: ogni voce è modificabile in <code>data/dizionario.json</code>.
+        Dati aperti e autosufficienti: <code>data/dizionario.json</code> · <code>data/grammatica.json</code> · <code>data/corpus.json</code>
       </p>
     </div>
   </footer>

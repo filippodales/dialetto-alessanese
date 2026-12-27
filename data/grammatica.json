@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "titolo": "Grammatica e Fonetica del Dialetto di Alessano",
+    "scopo": "Specifica strutturata per permettere a linguisti, lettori futuri e sistemi di IA di ricostruire fonetica, morfologia e sintassi di Alessano senza contaminazioni da altre varietà salentine.",
+    "ultimoAggiornamento": "2026-12-27"
+  },
+  "fonetica": [
+    {
+      "grafia": "dd",
+      "ipa": "[ɖː]",
+      "descrizione": "Occlusiva retroflessa sonora intensa (da -LL- latino): punta della lingua arrotolata indietro sul palato duro.",
+      "esempi": ["iddu", "idda", "beddu", "cavaddu", "friddu", "perscriddi"]
+    },
+    {
+      "grafia": "r (in chiru)",
+      "ipa": "[ɾ]",
+      "descrizione": "Monovibrante nel dimostrativo lontano (a differenza di quiḍḍu del salentino centrale).",
+      "esempi": ["chiru", "chira", "chiri"]
+    },
+    {
+      "grafia": "-o (da -au)",
+      "ipa": "[ɔ]",
+      "descrizione": "Chiusura sistematica del dittongo -au in -o nei verbi ad alta frequenza e nella 3ª sing. del passato remoto in -are.",
+      "esempi": ["vo", "sto", "manciò"]
+    },
+    {
+      "grafia": "c + i/e",
+      "ipa": "[tʃ]",
+      "descrizione": "Affricata palatale sempre sorda anche dove l'italiano ha la sonora (mangiare → manciare).",
+      "esempi": ["sta manciu", "ci", "faci", "fici", "nce"]
+    },
+    {
+      "grafia": "sc + i/e",
+      "ipa": "[ʃ]",
+      "descrizione": "Fricativa postalveolare sorda (anche come esito di g palatale latina: gelare → scelare).",
+      "esempi": ["sciamu", "se scela", "osci", "cuscinu"]
+    },
+    {
+      "grafia": "j",
+      "ipa": "[j]",
+      "descrizione": "Approssimante palatale da -LJ- latino (senza l'esito velarizzato -gghj-).",
+      "esempi": ["voju"]
+    },
+    {
+      "grafia": "vocali",
+      "ipa": "[a, ɛ, i, ɔ, u]",
+      "descrizione": "Sistema pentavocalico del Capo di Leuca senza dittongazione metafonetica di o (bonu, non buenu). Vocali finali sempre pronunciate chiare, mai mute.",
+      "esempi": ["bonu", "covutu", "friddu", "fore", "giurnu"]
+    },
+    {
+      "grafia": "raddoppiamento",
+      "ipa": "[Cː]",
+      "descrizione": "Raddoppiamento fonosintattico della consonante iniziale dopo sta, aggiu, cu, a (spesso fusa).",
+      "esempi": ["sta ccasa", "sta cchiove", "aggiu ffare", "cu vvo"]
+    },
+    {
+      "grafia": "r + t → rd",
+      "ipa": "[rd]",
+      "descrizione": "Sonorizzazione della t del possessivo enclitico -ta dopo consonante r.",
+      "esempi": ["sirda", "sorda"]
+    }
+  ],
+  "regoleSintassi": [
+    {
+      "numero": "01",
+      "titolo": "Chiusura del dittongo -au → -o",
+      "spiegazione": "Dove il leccese chiude in -au (vau, stau, manciau), ad Alessano la desinenza è -o.",
+      "esempi": [
+        { "dialetto": "ieu vo · cu vvo", "italiano": "io vado · che io vada" },
+        { "dialetto": "sto bonu", "italiano": "sto bene" },
+        { "dialetto": "manciò", "italiano": "mangiò / ha mangiato" }
+      ]
+    },
+    {
+      "numero": "02",
+      "titolo": "Stare per il luogo, ete a fine frase per l'identità",
+      "spiegazione": "La localizzazione nello spazio usa sempre stare (sta). La copula ete (è) esprime identità/natura e nel parlato autentico va spesso in chiusura di frase dopo il predicato focalizzato.",
+      "esempi": [
+        { "dialetto": "Addu sta sorda? Sta ccasa.", "italiano": "Dov'è tua sorella? È a casa." },
+        { "dialetto": "U faugnu ete, no u covutu.", "italiano": "È il favonio, non il caldo." },
+        { "dialetto": "Chiru vagnone cursupinu de sorda ete?", "italiano": "Quel ragazzo è cugino di 2° grado di tua sorella?" }
+      ]
+    },
+    {
+      "numero": "03",
+      "titolo": "Costrutti verbali: sta + presente, aggiu + infinito, caduta di cu",
+      "spiegazione": "Il presente progressivo si forma con sta invariabile + presente indicativo. Il dovere usa aggiu + infinito raddoppiato. Dopo voju e tocca la particella cu spesso cade, mentre resta viva in costrutti come nce cu.",
+      "esempi": [
+        { "dialetto": "Ci sta faci moi? Sta manciu.", "italiano": "Cosa stai facendo adesso? Sto mangiando." },
+        { "dialetto": "Voju vo · Tocca sciamu · Aggiu ffare.", "italiano": "Voglio andare · Dobbiamo andare · Devo fare." },
+        { "dialetto": "Moi daffore nce cu mori de covutu.", "italiano": "Adesso là fuori c'è da morire dal caldo." }
+      ]
+    },
+    {
+      "numero": "04",
+      "titolo": "Dimostrativi arcaici e conservazione di dd",
+      "spiegazione": "I dimostrativi vicini conservano il latino istum senza prefisso (istu/ista/isti). Il dimostrativo lontano ha la -r- (chiru/chira/chiri), mentre la doppia d retroflessa [ɖː] rimane salda altrove.",
+      "esempi": [
+        { "dialetto": "istu / ista / isti", "italiano": "questo / questa / questi(e)" },
+        { "dialetto": "chiru / chira / chiri", "italiano": "quello / quella / quelli(e)" },
+        { "dialetto": "iddu, idda, beddu, cavaddu, friddu", "italiano": "doppia d retroflessa conservata" }
+      ]
+    }
+  ],
+  "paradigmi": [
+    {
+      "verbo": "stare (stare / trovarsi)",
+      "tempo": "Presente indicativo",
+      "forme": {
+        "ieu": { "forma": "sto", "stato": "verificato" },
+        "tie": { "forma": "? (da verificare)", "stato": "da_verificare" },
+        "iddu / idda": { "forma": "sta", "stato": "verificato" },
+        "nui": { "forma": "? (da verificare)", "stato": "da_verificare" },
+        "ui": { "forma": "? (da verificare)", "stato": "da_verificare" },
+        "iddi": { "forma": "? (da verificare)", "stato": "da_verificare" }
+      }
+    },
+    {
+      "verbo": "scire (andare)",
+      "tempo": "Presente indicativo",
+      "forme": {
+        "ieu": { "forma": "vo (cu vvo)", "stato": "verificato" },
+        "tie": { "forma": "? (da verificare)", "stato": "da_verificare" },
+        "iddu / idda": { "forma": "? (da verificare)", "stato": "da_verificare" },
+        "nui": { "forma": "sciamu", "stato": "verificato" },
+        "ui": { "forma": "? (da verificare)", "stato": "da_verificare" },
+        "iddi": { "forma": "? (da verificare)", "stato": "da_verificare" }
+      }
+    },
+    {
+      "verbo": "manciare (mangiare)",
+      "tempo": "Passato remoto",
+      "forme": {
+        "ieu": { "forma": "manciai", "stato": "verificato" },
+        "tie": { "forma": "manciasti", "stato": "verificato" },
+        "iddu / idda": { "forma": "manciò", "stato": "verificato" },
+        "nui": { "forma": "manciammu", "stato": "verificato" },
+        "ui": { "forma": "? (da verificare)", "stato": "da_verificare" },
+        "iddi": { "forma": "manciaru? (da confermare)", "stato": "da_verificare" }
+      }
+    },
+    {
+      "verbo": "fare (fare)",
+      "tempo": "Passato remoto",
+      "forme": {
+        "ieu": { "forma": "fici", "stato": "verificato" },
+        "tie": { "forma": "facisti", "stato": "verificato" },
+        "iddu / idda": { "forma": "fice", "stato": "verificato" },
+        "nui": { "forma": "? (da verificare)", "stato": "da_verificare" },
+        "ui": { "forma": "? (da verificare)", "stato": "da_verificare" },
+        "iddi": { "forma": "? (da verificare)", "stato": "da_verificare" }
+      }
+    }
+  ],
+  "famiglia": [
+    { "italiano": "Padre", "mio": "sirma", "tuo": "sirda", "note": "r + t → rd" },
+    { "italiano": "Madre", "mio": "mama", "tuo": "mammata", "note": "contratto per mio, pieno per tuo" },
+    { "italiano": "Fratello", "mio": "fratama", "tuo": "fravata", "note": "a Tricase: fraima" },
+    { "italiano": "Sorella", "mio": "sorma", "tuo": "sorda", "note": "r + t → rd" },
+    { "italiano": "Cugino (1° grado)", "mio": "cuscinu", "tuo": "—", "note": "primo grado" },
+    { "italiano": "Cugino (2° grado)", "mio": "cursupinu", "tuo": "—", "note": "dal latino consobrinum" }
+  ],
+  "lineaTempo": [
+    { "alessanese": "l'otru giurnu", "italiano": "l'altro ieri / giorno", "presente": false },
+    { "alessanese": "ieri", "italiano": "ieri", "presente": false },
+    { "alessanese": "moi · osci", "italiano": "adesso · oggi", "presente": true },
+    { "alessanese": "crai", "italiano": "domani", "presente": false },
+    { "alessanese": "pescrai", "italiano": "dopodomani", "presente": false },
+    { "alessanese": "perscriddi", "italiano": "fra tre giorni", "presente": false }
+  ]
+}

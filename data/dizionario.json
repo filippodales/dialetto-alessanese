@@ -2,938 +2,868 @@
   "meta": {
     "titolo": "Archivio del Dialetto Alessanese",
     "comune": "Alessano (LE)",
+    "coordinate": "39.8889, 18.3328",
     "area": "Capo di Leuca · Salento meridionale",
+    "linguaIso": "nap/scn-salentino-meridionale (varietà locale: Alessano)",
+    "principio": "Solo forme autentiche di Alessano: ogni lacuna resta esplicitamente segnata come da verificare, senza mai riempirla con forme del leccese o di altri comuni.",
     "ultimoAggiornamento": "2026-12-27",
-    "versione": "1.0"
+    "versione": "2.0"
   },
   "voci": [
     {
       "id": "istu",
       "alessanese": "istu",
       "varianti": ["ista", "isti"],
+      "ipa": "/ˈistu/",
       "categoria": "Dimostrativi e Pronomi",
       "tipo": "dimostrativo",
       "italiano": "questo (f. questa, pl. questi / queste)",
       "esempi": [
-        {
-          "dialetto": "Istu cavaddu beddu ete!",
-          "italiano": "Questo cavallo è bello!"
-        },
-        {
-          "dialetto": "Ista casa de sirma ete.",
-          "italiano": "Questa casa è di mio padre."
-        }
+        { "dialetto": "Istu cavaddu beddu ete!", "italiano": "Questo cavallo è bello!" },
+        { "dialetto": "Ista casa de sirma ete.", "italiano": "Questa casa è di mio padre." }
       ],
-      "note": "Forma arcaica che deriva direttamente dal latino istum / istam / isti, senza il prefisso qu- o ch- presente in altri dialetti (come quistu o chistu).",
+      "note": "Forma arcaica direttamente dal latino istum / istam / isti, senza prefisso qu- o ch- (a differenza di quistu o chistu di altre zone).",
       "correlate": ["chiru", "iddu", "cavaddu"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "chiru",
       "alessanese": "chiru",
       "varianti": ["chira", "chiri"],
+      "ipa": "/ˈkiɾu/",
       "categoria": "Dimostrativi e Pronomi",
       "tipo": "dimostrativo",
       "italiano": "quello (f. quella, pl. quelli / quelle)",
       "esempi": [
-        {
-          "dialetto": "Chiru vagnone cursupinu de sorda ete?",
-          "italiano": "Quel ragazzo è cugino di secondo grado di tua sorella?"
-        }
+        { "dialetto": "Chiru vagnone cursupinu de sorda ete?", "italiano": "Quel ragazzo è cugino di secondo grado di tua sorella?" }
       ],
-      "note": "Tratto distintivo di Alessano e del basso Salento rispetto al leccese quiḍḍu. Qui compare la -r-, mentre la doppia d retroflessa resta intatta in parole come iddu, beddu e cavaddu.",
+      "note": "Tratto distintivo di Alessano rispetto al leccese quiḍḍu: qui compare la -r-, mentre la doppia d retroflessa [ɖː] rimane intatta in iddu, beddu, cavaddu e friddu.",
       "correlate": ["istu", "iddu", "vagnone"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "iddu",
       "alessanese": "iddu",
       "varianti": ["idda"],
+      "ipa": "/ˈiɖːu/",
       "categoria": "Dimostrativi e Pronomi",
       "tipo": "pronome",
       "italiano": "lui / lei",
       "esempi": [
-        {
-          "dialetto": "Iddu ete fratama.",
-          "italiano": "Lui è mio fratello."
-        }
+        { "dialetto": "Iddu ete fratama.", "italiano": "Lui è mio fratello." }
       ],
-      "note": "Mantiene la caratteristica doppia d retroflessa salentina (punta della lingua arrotolata verso il palato).",
+      "note": "Conserva la doppia d retroflessa [ɖː] (punta della lingua arrotolata verso il palato duro).",
       "correlate": ["ieu", "ete", "beddu", "cavaddu"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "ieu",
       "alessanese": "ieu",
       "varianti": [],
+      "ipa": "/ˈjɛu/",
       "categoria": "Dimostrativi e Pronomi",
       "tipo": "pronome",
       "italiano": "io",
       "esempi": [
-        {
-          "dialetto": "Ieu vo ccasa.",
-          "italiano": "Io vado a casa."
-        }
+        { "dialetto": "Ieu vo fore.", "italiano": "Io vado fuori / in campagna." }
       ],
       "note": "Pronome personale soggetto di prima persona singolare.",
       "correlate": ["vo", "sto", "iddu"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "ete",
       "alessanese": "ete",
       "varianti": [],
+      "ipa": "/ˈɛte/",
       "categoria": "Verbi",
       "tipo": "verbo (essere · 3ª sing.)",
       "italiano": "è",
       "esempi": [
-        {
-          "dialetto": "U faugnu ete, no u covutu.",
-          "italiano": "È l'afa del favonio, non il caldo."
-        },
-        {
-          "dialetto": "Chiru vagnone cursupinu de sorda ete?",
-          "italiano": "Quel ragazzo è cugino di secondo grado di tua sorella?"
-        }
+        { "dialetto": "U faugnu ete, no u covutu.", "italiano": "È il favonio (l'afa), non il caldo." },
+        { "dialetto": "Chiru vagnone cursupinu de sorda ete?", "italiano": "Quel ragazzo è cugino di secondo grado di tua sorella?" }
       ],
-      "note": "Forma tipica del Salento meridionale (da est). Nella sintassi autentica di Alessano si colloca spesso a fine frase per dare risalto al predicato. Per indicare il luogo si usa invece il verbo stare (addu sta sorda? sta ccasa).",
+      "note": "Forma del Salento meridionale (da est). Nella sintassi autentica si pone spesso a fine frase dopo il predicato focalizzato. Per il luogo si usa invece stare (addu sta sorda? sta ccasa).",
       "correlate": ["sto", "faugnu", "chiru"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "vo",
       "alessanese": "vo",
       "varianti": ["cu vvo"],
+      "ipa": "/ˈvɔ/",
       "categoria": "Verbi",
       "tipo": "verbo (andare · 1ª sing.)",
       "italiano": "vado (che io vada)",
       "esempi": [
-        {
-          "dialetto": "Ieu vo fore.",
-          "italiano": "Io vado fuori / in campagna."
-        },
-        {
-          "dialetto": "Vo casa, ne vitimu crai.",
-          "italiano": "Vado a casa, ci vediamo domani."
-        },
-        {
-          "dialetto": "Voju vo ccasa.",
-          "italiano": "Voglio andare a casa."
-        }
+        { "dialetto": "Ieu vo fore.", "italiano": "Io vado fuori / in campagna." },
+        { "dialetto": "Vo casa, ne vitimu crai.", "italiano": "Vado a casa, ci vediamo domani." },
+        { "dialetto": "Voju vo.", "italiano": "Voglio andare." }
       ],
-      "note": "A differenza del leccese vau, ad Alessano il dittongo -au si chiude in -o (come in sto e manciò). Nelle subordinate può comparire come cu vvo, oppure senza cu dopo voju.",
+      "note": "Ad Alessano il dittongo -au (leccese vau) si chiude regolarmente in -o (come in sto e manciò). Nelle subordinate compare cu vvo oppure cade cu dopo voju.",
       "correlate": ["sto", "voju", "sciamu", "fore", "ccasa"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "sto",
       "alessanese": "sto",
       "varianti": ["sta"],
+      "ipa": "/ˈstɔ/",
       "categoria": "Verbi",
       "tipo": "verbo (stare · 1ª e 3ª sing.)",
       "italiano": "sto / sta (anche: si trova)",
       "esempi": [
-        {
-          "dialetto": "Sto bonu!",
-          "italiano": "Sto bene!"
-        },
-        {
-          "dialetto": "Addu sta sorda? Sta ccasa.",
-          "italiano": "Dov'è tua sorella? È a casa."
-        }
+        { "dialetto": "Sto bonu!", "italiano": "Sto bene!" },
+        { "dialetto": "Addu sta sorda? Sta ccasa.", "italiano": "Dov'è tua sorella? È a casa." }
       ],
-      "note": "Ad Alessano si dice sto (e non stau). Il verbo stare si usa sia per la salute/stato sia per indicare dove si trova qualcuno (mentre per l'identità si usa ete).",
+      "note": "Chiusura -au → -o (sto, non stau). Usato sia per stato/salute sia obbligatoriamente per indicare la posizione nello spazio.",
       "correlate": ["vo", "bonu", "sta-progressivo", "ete"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "sta-progressivo",
       "alessanese": "sta (+ verbo)",
       "varianti": [],
+      "ipa": "/sta/",
       "categoria": "Verbi",
       "tipo": "costrutto verbale",
       "italiano": "stare + gerundio (azione in corso)",
       "esempi": [
-        {
-          "dialetto": "Ci sta faci moi?",
-          "italiano": "Cosa stai facendo adesso?"
-        },
-        {
-          "dialetto": "Sta manciu.",
-          "italiano": "Sto mangiando."
-        },
-        {
-          "dialetto": "Sta cchiove.",
-          "italiano": "Sta piovendo."
-        }
+        { "dialetto": "Ci sta faci moi?", "italiano": "Cosa stai facendo adesso?" },
+        { "dialetto": "Sta manciu.", "italiano": "Sto mangiando." },
+        { "dialetto": "Sta cchiove.", "italiano": "Sta piovendo." }
       ],
-      "note": "Si costruisce con sta invariabile seguito direttamente dal verbo coniugato al presente indicativo, senza il gerundio.",
+      "note": "Costruzione progressiva tipica: sta invariabile seguito direttamente dal presente indicativo coniugato (mai il gerundio).",
       "correlate": ["manciare", "sta-cchiove", "sta-la-mina", "faci"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "voju",
       "alessanese": "voju",
       "varianti": ["vulia"],
+      "ipa": "/ˈvɔju/",
       "categoria": "Verbi",
       "tipo": "verbo (volere)",
       "italiano": "voglio (imperf./cond.: vorrei, volevo)",
       "esempi": [
-        {
-          "dialetto": "Voju vo.",
-          "italiano": "Voglio andare."
-        },
-        {
-          "dialetto": "Ci vulia vo ccasa!",
-          "italiano": "Quanto vorrei andare a casa!"
-        }
+        { "dialetto": "Voju vo.", "italiano": "Voglio andare." },
+        { "dialetto": "Ci vulia vo ccasa!", "italiano": "Quanto vorrei andare a casa!" }
       ],
-      "note": "Presenta l'esito in -j- (voju, non vogghiu). Nel parlato veloce di Alessano il complementatore cu spesso cade prima del secondo verbo (voju vo). L'imperfetto vulia svolge anche funzione di condizionale.",
+      "note": "Esito di -lj- in -j- (voju, non vogghiu). Il parlato naturale fa cadere cu davanti al verbo retto (voju vo). L'imperfetto vulia esprime anche desiderio/condizionale.",
       "correlate": ["vo", "tocca", "aggiu"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "aggiu",
       "alessanese": "aggiu (+ infinito)",
       "varianti": ["aggiu ffare"],
+      "ipa": "/ˈadːʒu/",
       "categoria": "Verbi",
       "tipo": "verbo (dovere / avere)",
       "italiano": "devo (fare qualcosa)",
       "esempi": [
-        {
-          "dialetto": "Aggiu ffare.",
-          "italiano": "Devo fare."
-        }
+        { "dialetto": "Aggiu ffare.", "italiano": "Devo fare." }
       ],
-      "note": "Esprime dovere o necessità reggendo direttamente l'infinito con raddoppiamento consonantico iniziale (aggiu ffare).",
+      "note": "Regge direttamente l'infinito provocando raddoppiamento fonosintattico sulla consonante iniziale del verbo (aggiu ffare).",
       "correlate": ["tocca", "faci", "voju"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "tocca",
       "alessanese": "tocca",
       "varianti": [],
+      "ipa": "/ˈtɔkːa/",
       "categoria": "Verbi",
       "tipo": "verbo impersonale",
       "italiano": "bisogna, occorre, dobbiamo",
       "esempi": [
-        {
-          "dialetto": "Tocca sciamu.",
-          "italiano": "Dobbiamo andare / Bisogna andare."
-        }
+        { "dialetto": "Tocca sciamu.", "italiano": "Dobbiamo andare / Bisogna andare." }
       ],
-      "note": "Nel parlato quotidiano di Alessano regge spesso il verbo direttamente senza cu (tocca sciamu).",
+      "note": "Nel parlato naturale di Alessano regge direttamente il verbo finito senza la particella cu.",
       "correlate": ["sciamu", "aggiu", "voju"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "sciamu",
       "alessanese": "sciamu",
       "varianti": [],
+      "ipa": "/ˈʃamu/",
       "categoria": "Verbi",
       "tipo": "verbo (andare · 1ª pl.)",
       "italiano": "andiamo",
       "esempi": [
-        {
-          "dialetto": "Tocca sciamu.",
-          "italiano": "Dobbiamo andare."
-        }
+        { "dialetto": "Tocca sciamu.", "italiano": "Dobbiamo andare." }
       ],
       "note": "Prima persona plurale del verbo scire (andare, dal latino exire).",
       "correlate": ["vo", "tocca", "scire-passato"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "faci",
       "alessanese": "faci",
       "varianti": ["ffare", "fici", "facisti", "fice"],
+      "ipa": "/ˈfatʃi/",
       "categoria": "Verbi",
       "tipo": "verbo (fare)",
       "italiano": "fai (inf. fare; pass. rem.: feci, facesti, fece)",
       "esempi": [
-        {
-          "dialetto": "Ci sta faci moi?",
-          "italiano": "Cosa stai facendo adesso?"
-        },
-        {
-          "dialetto": "Aggiu ffare.",
-          "italiano": "Devo fare."
-        },
-        {
-          "dialetto": "Ieri fice covutu.",
-          "italiano": "Ieri ha fatto caldo."
-        }
+        { "dialetto": "Ci sta faci moi?", "italiano": "Cosa stai facendo adesso?" },
+        { "dialetto": "Aggiu ffare.", "italiano": "Devo fare." }
       ],
-      "note": "Seconda persona presente regolare faci (non fai). Passato remoto confermato: fici, facisti, fice.",
+      "note": "Seconda persona presente faci (non fai). Passato remoto confermato: fici, facisti, fice.",
       "correlate": ["ci", "aggiu", "sta-progressivo", "moi"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "manciare",
       "alessanese": "manciare",
       "varianti": ["manciu", "manciai", "manciasti", "manciò", "manciammu"],
+      "ipa": "/manˈtʃaɾe/",
       "categoria": "Verbi",
       "tipo": "verbo",
       "italiano": "mangiare",
       "esempi": [
-        {
-          "dialetto": "Sta manciu.",
-          "italiano": "Sto mangiando."
-        },
-        {
-          "dialetto": "Ieri manciai ccasa.",
-          "italiano": "Ieri ho mangiato a casa."
-        }
+        { "dialetto": "Sta manciu.", "italiano": "Sto mangiando." },
+        { "dialetto": "Ieri manciai ccasa.", "italiano": "Ieri ho mangiato a casa." }
       ],
-      "note": "Si pronuncia con la c sorda (manciu, non mangiu). Passato remoto ad Alessano: manciai, manciasti, manciò (con chiusura -au → -ò, come vo e sto), manciammu.",
+      "note": "Affricata palatale sempre sorda [tʃ] (manciu, non mangiu). Passato remoto verificato: manciai, manciasti, manciò (-au → -ò), manciammu.",
       "correlate": ["sta-progressivo", "manciaru", "vo", "sto"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "ne-vitimu",
       "alessanese": "ne vitimu",
       "varianti": [],
+      "ipa": "/ne viˈtimu/",
       "categoria": "Frasi e Modi di dire",
       "tipo": "espressione",
       "italiano": "ci vediamo",
       "esempi": [
-        {
-          "dialetto": "Vo casa, ne vitimu crai.",
-          "italiano": "Vado a casa, ci vediamo domani."
-        }
+        { "dialetto": "Vo casa, ne vitimu crai.", "italiano": "Vado a casa, ci vediamo domani." }
       ],
-      "note": "Saluto quotidiano molto usato. La d di vedere diventa t (vitimu) secondo la tipica desonorizzazione salentina.",
+      "note": "Pronome riflessivo/reciproco ne (ci) + vitimu (vediamo, con passaggio d → t).",
       "correlate": ["crai", "vo", "statte-ccortu"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "ci",
       "alessanese": "ci",
       "varianti": [],
+      "ipa": "/tʃi/",
       "categoria": "Dimostrativi e Pronomi",
       "tipo": "pronome / congiunzione",
       "italiano": "che cosa, chi, se, quanto",
       "esempi": [
-        {
-          "dialetto": "Ci sta faci moi?",
-          "italiano": "Cosa stai facendo adesso?"
-        },
-        {
-          "dialetto": "E ci sai a siccarizza!",
-          "italiano": "E se sapessi che arsura!"
-        },
-        {
-          "dialetto": "Ci vulia vo ccasa.",
-          "italiano": "Quanto vorrei andare a casa."
-        }
+        { "dialetto": "Ci sta faci moi?", "italiano": "Cosa stai facendo adesso?" },
+        { "dialetto": "E ci sai a siccarizza!", "italiano": "E se sapessi che arsura!" },
+        { "dialetto": "Ci vulia vo ccasa.", "italiano": "Quanto vorrei andare a casa." }
       ],
-      "note": "Particella polivalente tipica di Alessano (al posto di ce usato in altre zone del Salento).",
+      "note": "Forma alessanese (in altre zone salentine si usa ce).",
       "correlate": ["faci", "siccarizza", "voju"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "addu",
       "alessanese": "addu",
       "varianti": ["addù"],
+      "ipa": "/aˈdːu/",
       "categoria": "Dimostrativi e Pronomi",
       "tipo": "avverbio",
       "italiano": "dove",
       "esempi": [
-        {
-          "dialetto": "Addu sta sorda?",
-          "italiano": "Dov'è tua sorella?"
-        }
+        { "dialetto": "Addu sta sorda?", "italiano": "Dov'è tua sorella?" }
       ],
-      "note": "Si costruisce con il verbo stare per chiedere dove si trova una persona o una cosa.",
+      "note": "Si usa insieme al verbo stare per chiedere dove si trova qualcuno.",
       "correlate": ["sto", "sorma", "ccasa"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "de",
       "alessanese": "de",
       "varianti": [],
+      "ipa": "/de/",
       "categoria": "Dimostrativi e Pronomi",
       "tipo": "preposizione",
       "italiano": "di, dal",
       "esempi": [
-        {
-          "dialetto": "Chiru vagnone cursupinu de sorda ete?",
-          "italiano": "Quel ragazzo è cugino di secondo grado di tua sorella?"
-        },
-        {
-          "dialetto": "Moi daffore nce cu mori de covutu.",
-          "italiano": "Adesso là fuori c'è da morire dal caldo."
-        }
+        { "dialetto": "Chiru vagnone cursupinu de sorda ete?", "italiano": "Quel ragazzo è cugino di secondo grado di tua sorella?" },
+        { "dialetto": "Moi daffore nce cu mori de covutu.", "italiano": "Adesso là fuori c'è da morire dal caldo." }
       ],
-      "note": "Ad Alessano si mantiene la d sonora (de, non te).",
+      "note": "Ad Alessano mantiene la d sonora (de, non te).",
       "correlate": ["cursupinu", "covutu", "nce-cu"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "u-a",
       "alessanese": "u / a",
       "varianti": ["lu", "la"],
+      "ipa": "/u/, /a/",
       "categoria": "Dimostrativi e Pronomi",
       "tipo": "articolo determinativo",
       "italiano": "il, lo / la",
       "esempi": [
-        {
-          "dialetto": "U faugnu ete, no u covutu.",
-          "italiano": "È il favonio, non il caldo."
-        },
-        {
-          "dialetto": "E ci sai a siccarizza.",
-          "italiano": "E sapessi l'arsura."
-        }
+        { "dialetto": "U faugnu ete, no u covutu.", "italiano": "È il favonio, non il caldo." },
+        { "dialetto": "E ci sai a siccarizza.", "italiano": "E sapessi l'arsura." }
       ],
-      "note": "Nel parlato spontaneo di Alessano gli articoli lu e la si riducono molto frequentemente in u e a.",
+      "note": "Nel parlato naturale gli articoli determinativi singolari si riducono spesso a u e a.",
       "correlate": ["faugnu", "covutu", "siccarizza"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "sirma",
       "alessanese": "sirma",
       "varianti": ["sirda"],
+      "ipa": "/ˈsirma/, /ˈsirda/",
       "categoria": "Famiglia",
       "tipo": "sostantivo",
       "italiano": "mio padre (tuo padre: sirda)",
       "esempi": [
-        {
-          "dialetto": "Sirma sta fore.",
-          "italiano": "Mio padre è in campagna."
-        },
-        {
-          "dialetto": "Comu sta sirda?",
-          "italiano": "Come sta tuo padre?"
-        }
+        { "dialetto": "Sirma sta fore.", "italiano": "Mio padre è in campagna." },
+        { "dialetto": "Comu sta sirda?", "italiano": "Come sta tuo padre?" }
       ],
-      "note": "Possessivo enclitico fuso al nome (da sire + ma / ta). Dopo la r, la -t- di -ta si sonorizza in -d-: sirda.",
+      "note": "Possessivo enclitico fuso al nome (sire + ma/ta). Dopo r, la -t- si sonorizza in -d-: sirda.",
       "correlate": ["mama", "fratama", "sorma"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "mama",
       "alessanese": "mama",
       "varianti": ["mammata"],
+      "ipa": "/ˈmama/, /ˈmamːata/",
       "categoria": "Famiglia",
       "tipo": "sostantivo",
       "italiano": "mia madre (tua madre: mammata)",
       "esempi": [
-        {
-          "dialetto": "Mama sta ccasa.",
-          "italiano": "Mia madre è a casa."
-        },
-        {
-          "dialetto": "Comu sta mammata?",
-          "italiano": "Come sta tua madre?"
-        }
+        { "dialetto": "Mama sta ccasa.", "italiano": "Mia madre è a casa." },
+        { "dialetto": "Comu sta mammata?", "italiano": "Come sta tua madre?" }
       ],
-      "note": "Forma contratta per mia madre (mama), mentre per tua madre si usa la forma piena mammata.",
+      "note": "Forma contratta mama per mia madre; forma piena mammata per tua madre.",
       "correlate": ["sirma", "fratama", "sorma"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "fratama",
       "alessanese": "fratama",
       "varianti": ["fravata"],
+      "ipa": "/ˈfratama/, /ˈfravata/",
       "categoria": "Famiglia",
       "tipo": "sostantivo",
       "italiano": "mio fratello (tuo fratello: fravata)",
       "esempi": [
-        {
-          "dialetto": "Vo fore cu fratama.",
-          "italiano": "Vado in campagna con mio fratello."
-        },
-        {
-          "dialetto": "Addu sta fravata?",
-          "italiano": "Dov'è tuo fratello?"
-        }
+        { "dialetto": "Vo fore cu fratama.", "italiano": "Vado in campagna con mio fratello." },
+        { "dialetto": "Addu sta fravata?", "italiano": "Dov'è tuo fratello?" }
       ],
-      "note": "Differenza micro-territoriale preziosa nel Capo di Leuca: a Tricase si sente fraima, mentre ad Alessano si dice fratama (e fravata per tuo fratello).",
+      "note": "Marcatore micro-geografico prezioso: a Tricase si dice fraima, ad Alessano fratama (e fravata per tuo fratello).",
       "correlate": ["sirma", "mama", "sorma", "cuscinu"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "sorma",
       "alessanese": "sorma",
       "varianti": ["sorda"],
+      "ipa": "/ˈsɔrma/, /ˈsɔrda/",
       "categoria": "Famiglia",
       "tipo": "sostantivo",
       "italiano": "mia sorella (tua sorella: sorda)",
       "esempi": [
-        {
-          "dialetto": "Addu sta sorda? Sta ccasa.",
-          "italiano": "Dov'è tua sorella? È a casa."
-        },
-        {
-          "dialetto": "Chiru vagnone cursupinu de sorda ete?",
-          "italiano": "Quel ragazzo è cugino di secondo grado di tua sorella?"
-        }
+        { "dialetto": "Addu sta sorda? Sta ccasa.", "italiano": "Dov'è tua sorella? È a casa." },
+        { "dialetto": "Chiru vagnone cursupinu de sorda ete?", "italiano": "Quel ragazzo è cugino di secondo grado di tua sorella?" }
       ],
-      "note": "Come in sirma / sirda, dopo la r il suffisso possessivo -ta si sonorizza in -d-: sorda.",
+      "note": "Come in sirma/sirda, dopo la r il suffisso -ta diventa -da: sorda.",
       "correlate": ["sirma", "mama", "fratama", "cursupinu"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "cuscinu",
       "alessanese": "cuscinu",
       "varianti": [],
+      "ipa": "/kuʃˈʃinu/",
       "categoria": "Famiglia",
       "tipo": "sostantivo",
       "italiano": "cugino di primo grado",
       "esempi": [
-        {
-          "dialetto": "Cuscinu sta ccasa.",
-          "italiano": "Mio cugino è a casa."
-        }
+        { "dialetto": "Cuscinu sta ccasa.", "italiano": "Mio cugino è a casa." }
       ],
-      "note": "Si distingue con precisione da cursupinu, usato invece per il cugino di secondo grado.",
+      "note": "Distinto da cursupinu, che ad Alessano indica il cugino di secondo grado.",
       "correlate": ["cursupinu", "fratama", "sorma"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "cursupinu",
       "alessanese": "cursupinu",
       "varianti": [],
+      "ipa": "/kursuˈpinu/",
       "categoria": "Famiglia",
       "tipo": "sostantivo",
       "italiano": "cugino di secondo grado",
       "esempi": [
-        {
-          "dialetto": "Chiru vagnone cursupinu de sorda ete?",
-          "italiano": "Quel ragazzo è cugino di secondo grado di tua sorella?"
-        }
+        { "dialetto": "Chiru vagnone cursupinu de sorda ete?", "italiano": "Quel ragazzo è cugino di secondo grado di tua sorella?" }
       ],
-      "note": "Termine di origine antichissima dal latino consobrinum. Ad Alessano indica specificamente il cugino di secondo grado (distinto da cuscinu, di primo grado).",
+      "note": "Dal latino consobrinum. Ad Alessano indica specificamente il cugino di secondo grado.",
       "correlate": ["cuscinu", "vagnone", "sorma"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "vagnone",
       "alessanese": "vagnone",
       "varianti": [],
+      "ipa": "/vaɲˈɲɔne/",
       "categoria": "Persone e Luoghi",
       "tipo": "sostantivo",
       "italiano": "ragazzo",
       "esempi": [
-        {
-          "dialetto": "Chiru vagnone cursupinu de sorda ete?",
-          "italiano": "Quel ragazzo è cugino di secondo grado di tua sorella?"
-        }
+        { "dialetto": "Chiru vagnone cursupinu de sorda ete?", "italiano": "Quel ragazzo è cugino di secondo grado di tua sorella?" }
       ],
-      "note": "Con la v- iniziale ben distinta.",
+      "note": "Mantiene la v- iniziale (vagnone).",
       "correlate": ["chiru", "cursupinu"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "moi",
       "alessanese": "moi",
       "varianti": [],
+      "ipa": "/ˈmɔi/",
       "categoria": "Tempo",
       "tipo": "avverbio",
       "italiano": "adesso, ora",
       "esempi": [
-        {
-          "dialetto": "Ci sta faci moi?",
-          "italiano": "Cosa stai facendo adesso?"
-        },
-        {
-          "dialetto": "Moi daffore nce cu mori de covutu.",
-          "italiano": "Adesso là fuori c'è da morire dal caldo."
-        }
+        { "dialetto": "Ci sta faci moi?", "italiano": "Cosa stai facendo adesso?" },
+        { "dialetto": "Moi daffore nce cu mori de covutu.", "italiano": "Adesso là fuori c'è da morire dal caldo." }
       ],
-      "note": "Dal latino modo (con epentesi/chiusura tipica salentina).",
+      "note": "Dal latino modo.",
       "correlate": ["osci", "crai", "ieri", "fore"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "osci",
       "alessanese": "osci",
       "varianti": [],
+      "ipa": "/ˈɔʃi/",
       "categoria": "Tempo",
       "tipo": "avverbio",
       "italiano": "oggi",
       "esempi": [
-        {
-          "dialetto": "Osci sta la mina.",
-          "italiano": "Oggi sta diluviando."
-        }
+        { "dialetto": "Osci sta la mina.", "italiano": "Oggi sta diluviando." }
       ],
-      "note": "Forma alessanese per oggi (a differenza di osce o oi usati in altri paesi del Salento).",
+      "note": "Forma propria di Alessano (in altre zone salentine: osce o oi).",
       "correlate": ["moi", "ieri", "crai", "l-otru-giurnu"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "ieri",
       "alessanese": "ieri",
       "varianti": [],
+      "ipa": "/ˈjɛri/",
       "categoria": "Tempo",
       "tipo": "avverbio",
       "italiano": "ieri",
       "esempi": [
-        {
-          "dialetto": "Ieri manciai ccasa.",
-          "italiano": "Ieri ho mangiato a casa."
-        }
+        { "dialetto": "Ieri manciai ccasa.", "italiano": "Ieri ho mangiato a casa." }
       ],
-      "note": "Usato normalmente insieme al passato remoto.",
+      "note": "Si accompagna di norma al passato remoto.",
       "correlate": ["l-otru-giurnu", "osci", "crai"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "l-otru-giurnu",
       "alessanese": "l'otru giurnu",
       "varianti": [],
+      "ipa": "/ˈlɔtru ˈdʒurnu/",
       "categoria": "Tempo",
       "tipo": "locuzione avverbiale",
       "italiano": "l'altro giorno / l'altro ieri",
       "esempi": [
-        {
-          "dialetto": "L'otru giurnu fice friddu.",
-          "italiano": "L'altro giorno ha fatto freddo."
-        }
+        { "dialetto": "L'otru giurnu fice friddu.", "italiano": "L'altro giorno ha fatto freddo." }
       ],
-      "note": "Mostra l'esito alessanese otru per altro (come in covutu da caldo) e la chiusura vocalica in giurnu.",
+      "note": "Mostra l'esito locale otru per altro (parallelo a covutu da caldo) e chiusura in giurnu.",
       "correlate": ["ieri", "osci", "crai"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "crai",
       "alessanese": "crai",
       "varianti": [],
+      "ipa": "/ˈkrai/",
       "categoria": "Tempo",
       "tipo": "avverbio",
       "italiano": "domani",
       "esempi": [
-        {
-          "dialetto": "Vo casa, ne vitimu crai.",
-          "italiano": "Vado a casa, ci vediamo domani."
-        }
+        { "dialetto": "Vo casa, ne vitimu crai.", "italiano": "Vado a casa, ci vediamo domani." }
       ],
-      "note": "Direttamente dal latino cras. Fa parte della scala temporale futura: crai, pescrai, perscriddi.",
+      "note": "Dal latino cras. Primo gradino della serie futura crai → pescrai → perscriddi.",
       "correlate": ["pescrai", "perscriddi", "osci", "ne-vitimu"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "pescrai",
       "alessanese": "pescrai",
       "varianti": [],
+      "ipa": "/pesˈkrai/",
       "categoria": "Tempo",
       "tipo": "avverbio",
       "italiano": "dopodomani",
       "esempi": [
-        {
-          "dialetto": "Pescrai vo fore cu fratama.",
-          "italiano": "Dopodomani vado in campagna con mio fratello."
-        }
+        { "dialetto": "Pescrai vo fore cu fratama.", "italiano": "Dopodomani vado in campagna con mio fratello." }
       ],
-      "note": "Dal latino post cras (dopo domani). Secondo gradino della scala temporale alessanese.",
+      "note": "Dal latino post cras. Secondo gradino della scala futura di Alessano.",
       "correlate": ["crai", "perscriddi", "osci"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "perscriddi",
       "alessanese": "perscriddi",
       "varianti": [],
+      "ipa": "/persˈkriɖːi/",
       "categoria": "Tempo",
       "tipo": "avverbio",
       "italiano": "fra tre giorni (dopodopodomani)",
       "esempi": [
-        {
-          "dialetto": "Ne vitimu crai, pescrai o perscriddi!",
-          "italiano": "Ci vediamo domani, dopodomani o fra tre giorni!"
-        }
+        { "dialetto": "Ne vitimu crai, pescrai o perscriddi!", "italiano": "Ci vediamo domani, dopodomani o fra tre giorni!" }
       ],
-      "note": "Dal latino post cras illud. Terzo gradino della celebre scala temporale futura (crai → pescrai → perscriddi).",
+      "note": "Dal latino post cras illud. Terzo gradino della serie temporale futura.",
       "correlate": ["crai", "pescrai", "osci"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "covutu",
       "alessanese": "covutu",
       "varianti": [],
+      "ipa": "/ˈkɔvutu/",
       "categoria": "Meteo",
       "tipo": "sostantivo / aggettivo",
       "italiano": "caldo",
       "esempi": [
-        {
-          "dialetto": "Moi daffore nce cu mori de covutu.",
-          "italiano": "Adesso là fuori c'è da morire dal caldo."
-        },
-        {
-          "dialetto": "U faugnu ete, no u covutu.",
-          "italiano": "È il favonio, non il caldo."
-        }
+        { "dialetto": "Moi daffore nce cu mori de covutu.", "italiano": "Adesso là fuori c'è da morire dal caldo." },
+        { "dialetto": "U faugnu ete, no u covutu.", "italiano": "È il favonio, non il caldo." }
       ],
-      "note": "Tipico esito del Capo di Leuca dal latino calidum (con vocalizzazione di l davanti a dentale).",
+      "note": "Esito del Capo di Leuca dal latino calidum (documentato anche nelle registrazioni fonetiche LFSAG di Alessano-Montesardo).",
       "correlate": ["friddu", "faugnu", "siccarizza", "nce-cu"],
+      "fonte": "Parlante di Alessano + LFSAG",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "friddu",
       "alessanese": "friddu",
       "varianti": [],
+      "ipa": "/ˈfriɖːu/",
       "categoria": "Meteo",
       "tipo": "sostantivo / aggettivo",
       "italiano": "freddo",
       "esempi": [
-        {
-          "dialetto": "Osci face friddu.",
-          "italiano": "Oggi fa freddo."
-        }
+        { "dialetto": "Osci face friddu.", "italiano": "Oggi fa freddo." }
       ],
-      "note": "Dal latino frigidum, con la tipica i chiusa e la doppia d retroflessa.",
+      "note": "Dal latino frigidum, con vocale i chiusa e doppia d retroflessa [ɖː].",
       "correlate": ["covutu", "se-scela", "sta-la-mina"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "faugnu",
       "alessanese": "faugnu",
       "varianti": [],
+      "ipa": "/faˈuɲːu/",
       "categoria": "Meteo",
       "tipo": "sostantivo",
       "italiano": "favonio, afa umida e soffocante portata dal vento caldo",
       "esempi": [
-        {
-          "dialetto": "U faugnu ete, no u covutu.",
-          "italiano": "È il favonio (l'afa), non il caldo."
-        }
+        { "dialetto": "U faugnu ete, no u covutu.", "italiano": "È il favonio (l'afa), non il caldo." }
       ],
-      "note": "Dal latino favonium. Nel Salento indica il caldo umido, pesante e spossante che toglie il respiro, ben distinto dal semplice caldo (covutu).",
+      "note": "Dal latino favonium. Indica il caldo umido, pesante e spossante tipico dello scirocco, distinto dal caldo secco (covutu).",
       "correlate": ["covutu", "siccarizza", "ete"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "siccarizza",
       "alessanese": "siccarizza",
       "varianti": [],
+      "ipa": "/sikːaˈritːsa/",
       "categoria": "Meteo",
       "tipo": "sostantivo",
       "italiano": "arsura, secchezza intensa, grande sete",
       "esempi": [
-        {
-          "dialetto": "E ci sai a siccarizza!",
-          "italiano": "E se sapessi che arsura!"
-        }
+        { "dialetto": "E ci sai a siccarizza!", "italiano": "E se sapessi che arsura!" }
       ],
-      "note": "Descrive tanto la secchezza dell'aria rovente quanto la gola riarsa dal caldo o dalla fatica.",
+      "note": "Descrive l'arsura dell'aria o la gola riarsa dal caldo.",
       "correlate": ["covutu", "faugnu", "ci"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "se-scela",
       "alessanese": "se scela",
       "varianti": ["scelare"],
+      "ipa": "/se ˈʃɛla/",
       "categoria": "Meteo",
       "tipo": "verbo",
       "italiano": "si gela, fa un freddo pungente",
       "esempi": [
-        {
-          "dialetto": "Sta ccasa, ca fore se scela e sta la mina.",
-          "italiano": "È a casa, perché fuori si gela e sta diluviando."
-        }
+        { "dialetto": "Sta ccasa, ca fore se scela e sta la mina.", "italiano": "È a casa, perché fuori si gela e sta diluviando." }
       ],
-      "note": "Dal latino gelare con esito salentino di g palatale in sc-.",
+      "note": "Dal latino gelare con esito di g palatale in [ʃ].",
       "correlate": ["friddu", "sta-la-mina", "fore"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "sta-cchiove",
       "alessanese": "sta cchiove",
       "varianti": [],
+      "ipa": "/sta ˈcːɔve/",
       "categoria": "Meteo",
       "tipo": "espressione verbale",
       "italiano": "sta piovendo",
       "esempi": [
-        {
-          "dialetto": "Tocca sciamu ca sta cchiove.",
-          "italiano": "Dobbiamo andare perché sta piovendo."
-        }
+        { "dialetto": "Tocca sciamu ca sta cchiove.", "italiano": "Dobbiamo andare perché sta piovendo." }
       ],
-      "note": "Costruito direttamente con sta + presente (senza cu). Quando la pioggia diventa un vero diluvio si usa invece sta la mina.",
+      "note": "Costrutto diretto senza cu. Quando piove a dirotto si usa sta la mina.",
       "correlate": ["sta-la-mina", "sta-progressivo", "tocca"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "sta-la-mina",
       "alessanese": "sta la mina",
       "varianti": [],
+      "ipa": "/sta la ˈmina/",
       "categoria": "Meteo",
       "tipo": "espressione",
       "italiano": "sta diluviando, piove a dirotto",
       "esempi": [
-        {
-          "dialetto": "Fore se scela e sta la mina.",
-          "italiano": "Fuori si gela e sta diluviando."
-        }
+        { "dialetto": "Fore se scela e sta la mina.", "italiano": "Fuori si gela e sta diluviando." }
       ],
-      "note": "Espressione vivissima ad Alessano per indicare un acquazzone o diluvio violento (letteralmente «la sta buttando giù forte», dal verbo minare).",
+      "note": "Da minare (buttare giù con forza): indica un acquazzone violento o diluvio.",
       "correlate": ["sta-cchiove", "se-scela", "fore"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "fore",
       "alessanese": "fore",
-      "varianti": ["fore"],
+      "varianti": ["daffore"],
+      "ipa": "/ˈfɔɾe/, /dafˈfɔɾe/",
       "categoria": "Persone e Luoghi",
       "tipo": "avverbio",
       "italiano": "fuori, in campagna (daffore: là fuori)",
       "esempi": [
-        {
-          "dialetto": "Vo fore.",
-          "italiano": "Vado fuori / Vado in campagna."
-        },
-        {
-          "dialetto": "Moi daffore nce cu mori de covutu.",
-          "italiano": "Adesso là fuori c'è da morire dal caldo."
-        }
+        { "dialetto": "Vo fore.", "italiano": "Vado fuori / Vado in campagna." },
+        { "dialetto": "Moi daffore nce cu mori de covutu.", "italiano": "Adesso là fuori c'è da morire dal caldo." }
       ],
-      "note": "Ad Alessano termina in -e (fore, non fora). Come in tutto il Salento, indica sia l'esterno sia la campagna / i campi fuori dal paese.",
+      "note": "Ad Alessano termina in -e (fore, non fora). Indica sia l'esterno sia la campagna.",
       "correlate": ["ccasa", "vo", "covutu", "se-scela"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "ccasa",
       "alessanese": "ccasa",
       "varianti": ["casa"],
+      "ipa": "/ˈkːasa/",
       "categoria": "Persone e Luoghi",
       "tipo": "locuzione avverbiale",
       "italiano": "a casa",
       "esempi": [
-        {
-          "dialetto": "Addu sta sorda? Sta ccasa.",
-          "italiano": "Dov'è tua sorella? È a casa."
-        },
-        {
-          "dialetto": "Vo casa, ne vitimu crai.",
-          "italiano": "Vado a casa, ci vediamo domani."
-        },
-        {
-          "dialetto": "Ci vulia vo ccasa.",
-          "italiano": "Quanto vorrei andare a casa."
-        }
+        { "dialetto": "Addu sta sorda? Sta ccasa.", "italiano": "Dov'è tua sorella? È a casa." },
+        { "dialetto": "Vo casa, ne vitimu crai.", "italiano": "Vado a casa, ci vediamo domani." },
+        { "dialetto": "Ci vulia vo ccasa.", "italiano": "Quanto vorrei andare a casa." }
       ],
-      "note": "La preposizione a si fonde spesso con il verbo precedente lasciando il raddoppiamento consonantico (sta ccasa, vo ccasa) oppure cade del tutto (vo casa).",
+      "note": "La preposizione a si fonde producendo raddoppiamento fonosintattico (sta ccasa, vo ccasa) oppure scompare (vo casa).",
       "correlate": ["fore", "vo", "sto"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "beddu",
       "alessanese": "beddu",
       "varianti": ["bedda"],
+      "ipa": "/ˈbɛɖːu/",
       "categoria": "Frasi e Modi di dire",
       "tipo": "aggettivo",
       "italiano": "bello / bella",
       "esempi": [
-        {
-          "dialetto": "Istu cavaddu beddu ete!",
-          "italiano": "Questo cavallo è bello!"
-        }
+        { "dialetto": "Istu cavaddu beddu ete!", "italiano": "Questo cavallo è bello!" }
       ],
-      "note": "Conserva pienamente la doppia d retroflessa salentina (da -ll- latino).",
+      "note": "Conserva la doppia d retroflessa [ɖː] da -ll- latino.",
       "correlate": ["cavaddu", "iddu", "bonu"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "cavaddu",
       "alessanese": "cavaddu",
       "varianti": [],
+      "ipa": "/kaˈvaɖːu/",
       "categoria": "Persone e Luoghi",
       "tipo": "sostantivo",
       "italiano": "cavallo",
       "esempi": [
-        {
-          "dialetto": "Chiru cavaddu beddu ete.",
-          "italiano": "Quel cavallo è bello."
-        }
+        { "dialetto": "Chiru cavaddu beddu ete.", "italiano": "Quel cavallo è bello." }
       ],
-      "note": "Conserva la doppia d retroflessa tipica di Alessano (non subisce rotacismo come chiru).",
+      "note": "Conserva la doppia d retroflessa [ɖː] tipica di Alessano.",
       "correlate": ["beddu", "iddu", "chiru"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "bonu",
       "alessanese": "bonu",
       "varianti": [],
+      "ipa": "/ˈbɔnu/",
       "categoria": "Frasi e Modi di dire",
       "tipo": "aggettivo / avverbio",
       "italiano": "bene, buono",
       "esempi": [
-        {
-          "dialetto": "Sto bonu!",
-          "italiano": "Sto bene!"
-        }
+        { "dialetto": "Sto bonu!", "italiano": "Sto bene!" }
       ],
-      "note": "Nessuna dittongazione metafonetica della o (a differenza del leccese buenu), tratto classico del Capo di Leuca.",
+      "note": "Nessuna dittongazione metafonetica della o (a differenza del leccese buenu).",
       "correlate": ["sto", "beddu"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "statte-ccortu",
       "alessanese": "statte ccortu",
       "varianti": [],
+      "ipa": "/ˈstatːe ˈkːɔrtu/",
       "categoria": "Frasi e Modi di dire",
       "tipo": "espressione",
       "italiano": "stai attento!",
       "esempi": [
-        {
-          "dialetto": "Statte ccortu ca fore se scela!",
-          "italiano": "Stai attento che fuori si gela!"
-        }
+        { "dialetto": "Statte ccortu ca fore se scela!", "italiano": "Stai attento che fuori si gela!" }
       ],
       "note": "Presenta l'aferesi (caduta della a- iniziale) di accortu.",
       "correlate": ["ne-vitimu", "sto"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "nce-cu",
       "alessanese": "nce cu (+ presente)",
       "varianti": [],
+      "ipa": "/ntʃe ku/",
       "categoria": "Frasi e Modi di dire",
       "tipo": "costrutto",
       "italiano": "c'è da (+ infinito)",
       "esempi": [
-        {
-          "dialetto": "Moi daffore nce cu mori de covutu.",
-          "italiano": "Adesso là fuori c'è da morire dal caldo."
-        }
+        { "dialetto": "Moi daffore nce cu mori de covutu.", "italiano": "Adesso là fuori c'è da morire dal caldo." }
       ],
-      "note": "Mostra l'uso vitale del complementatore cu seguito dal verbo finito (mori) laddove l'italiano usa l'infinito (morire).",
+      "note": "Mostra l'uso vitale di cu seguito dal verbo finito (mori) laddove l'italiano richiede l'infinito.",
       "correlate": ["covutu", "de", "fore"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
       "stato": "verificato"
     },
     {
       "id": "manciaru",
       "alessanese": "manciaru",
       "varianti": [],
+      "ipa": "/manˈtʃaɾu/",
       "categoria": "Verbi",
       "tipo": "verbo (manciare · 3ª pl. pass. rem.)",
       "italiano": "mangiarono / hanno mangiato",
       "esempi": [
-        {
-          "dialetto": "Ieri manciaru ccasa.",
-          "italiano": "Ieri hanno mangiato a casa."
-        }
+        { "dialetto": "Ieri manciaru ccasa.", "italiano": "Ieri hanno mangiato a casa." }
       ],
-      "note": "Voce in attesa di conferma da parte di parlanti anziani o esperti di Alessano (le altre persone del passato remoto sono verificate: manciai, manciasti, manciò, manciammu).",
+      "note": "Da confermare con gli anziani di Alessano (le altre persone sono confermate: manciai, manciasti, manciò, manciammu).",
       "correlate": ["manciare", "ieri"],
+      "fonte": "Da confermare con anziani",
+      "audio": "",
       "stato": "da_verificare"
     },
     {
       "id": "scire-passato",
       "alessanese": "scire (passato remoto)",
-      "varianti": ["scii?", "sciu?"],
+      "varianti": ["?"],
+      "ipa": "",
       "categoria": "Verbi",
       "tipo": "verbo (andare · pass. rem.)",
       "italiano": "andai / andò (forme del passato remoto di andare)",
       "esempi": [
-        {
-          "dialetto": "Ieri [scii?] fore.",
-          "italiano": "Ieri sono andato in campagna."
-        }
+        { "dialetto": "Ieri [?] fore.", "italiano": "Ieri sono andato in campagna." }
       ],
-      "note": "Scheda aperta alla comunità di Alessano: da raccogliere e confermare con gli anziani del paese la coniugazione esatta al passato remoto di andare.",
+      "note": "Lacuna esplicita da raccogliere con i parlanti nativi anziani di Alessano senza importare forme da altri comuni.",
       "correlate": ["vo", "sciamu", "ieri"],
+      "fonte": "Da raccogliere",
+      "audio": "",
       "stato": "da_verificare"
     }
   ]
