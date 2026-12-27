@@ -1477,15 +1477,16 @@
       "italiano": "niente, nulla",
       "esempi": [
         {
-          "dialetto": "Uh c'è bedda chira fia, tutta simula e nenzi cania!",
-          "italiano": "Oh com'è bella quella ragazza, tutta semola fine e niente crusca!"
+          "dialetto": "Nu capisciu nenzi!",
+          "italiano": "Non capisco niente!"
         }
       ],
       "note": "Dal latino nec entem. Forma autentica di Alessano per niente.",
       "correlate": [
         "nu-sacciu",
-        "simula",
-        "cania"
+        "ciuveddi",
+        "mutu",
+        "picca"
       ],
       "fonte": "Parlante di Alessano",
       "audio": "",
@@ -1501,7 +1502,7 @@
       "italiano": "figlia, ragazza",
       "esempi": [
         {
-          "dialetto": "Uh c'è bedda chira fia, tutta simula e nenzi cania!",
+          "dialetto": "Uh c'è bedda chira fia, tutta simula e filu cania!",
           "italiano": "Oh com'è bella quella ragazza, tutta semola fine e niente crusca!"
         }
       ],
@@ -1526,14 +1527,14 @@
       "italiano": "semola fine, fior di farina",
       "esempi": [
         {
-          "dialetto": "Uh c'è bedda chira fia, tutta simula e nenzi cania!",
+          "dialetto": "Uh c'è bedda chira fia, tutta simula e filu cania!",
           "italiano": "Oh com'è bella quella ragazza, tutta semola fine e niente crusca!"
         }
       ],
       "note": "Dal latino simila. Nel proverbio indica bellezza pura e senza difetti, contrapposta alla crusca (cania).",
       "correlate": [
         "cania",
-        "nenzi",
+        "nu-me-codda",
         "fia",
         "pane"
       ],
@@ -1551,14 +1552,14 @@
       "italiano": "crusca (scarto della macinatura del grano)",
       "esempi": [
         {
-          "dialetto": "Uh c'è bedda chira fia, tutta simula e nenzi cania!",
+          "dialetto": "Uh c'è bedda chira fia, tutta simula e filu cania!",
           "italiano": "Oh com'è bella quella ragazza, tutta semola fine e niente crusca!"
         }
       ],
       "note": "Dal latino canilia (lo scarto del grano dato ai cani). Usata nel proverbio in contrasto con simula.",
       "correlate": [
         "simula",
-        "nenzi",
+        "nu-me-codda",
         "pane"
       ],
       "fonte": "Parlante di Alessano",

@@ -35,7 +35,7 @@
     },
     {
       domanda: "Raccontami in 30 secondi con un vocale un altro proverbio di Alessano o una domenica di quando eri giovane!",
-      suggerimento: "Abbiamo già salvato la volpe e l'uva («urpe, ua, resta») e «simula e nenzi cania»!"
+      suggerimento: "Abbiamo già salvato la volpe e l'uva («urpe, ua, resta») e «simula e filu cania»!"
     }
   ];
 
