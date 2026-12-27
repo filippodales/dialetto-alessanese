@@ -4,6 +4,7 @@
   const STORAGE_DICT_KEY = "dialetto_alessanese_local_v1";
   const STORAGE_DYN_Q_KEY = "dialetto_alessanese_dynamic_q_v1";
   const STORAGE_DONE_Q_KEY = "dialetto_alessanese_done_q_v1";
+  const PROXY_ENDPOINT = "https://dialetto-alessanese-ai-28911462862.europe-west1.run.app/api/elab";
 
   const OPEN_QUESTIONS = [
     {
@@ -75,9 +76,11 @@
     baseIpotesi: [],
     dynamicQuestions: [],
     doneQuestions: [],
+    recentConfirmed: [],
     qIndex: 0,
     query: "",
-    view: "parole"
+    view: "parole",
+    busy: false
   };
 
   function esc(str) {
@@ -179,12 +182,16 @@
     toast(msg);
   }
 
+  function canUseProxy() {
+    return (window.location.protocol === "https:" || window.location.protocol === "http:") && Boolean(PROXY_ENDPOINT);
+  }
+
   // ==================== DIZIONARIO & PROVERBI ====================
 
   function renderCounts() {
     const entries = allEntries();
     const dubbi = entries.filter((e) => e.stato !== "verificato").length;
-    document.getElementById("site-meta").textContent = `Alessano (LE) · ${entries.length} parole · ${state.corpus.length} proverbi e frasi`;
+    document.getElementById("site-meta").textContent = `Alessano (LE) · ${entries.length} parole · ${state.corpus.length} proverbi`;
     document.getElementById("count-parole").textContent = String(entries.length);
     document.getElementById("count-proverbi").textContent = String(state.corpus.length);
     document.getElementById("count-dubbi").textContent = String(dubbi);
@@ -211,12 +218,12 @@
       listEl.innerHTML = filtered
         .map(
           (c) => `
-          <details class="word-row">
+          <details class="word-row is-quote">
             <summary>
               <div class="word-main">
                 <span class="word-term">«${esc(c.alessanese)}»</span>
               </div>
-              <p class="word-ex" style="font-style:normal; color:var(--ink);">${esc(c.italiano)}</p>
+              <p class="word-quote-it">${esc(c.italiano)}</p>
             </summary>
             <div class="word-details">
               ${c.audio ? `<audio class="audio-player" controls preload="none" src="${esc(c.audio)}"></audio>` : ""}
@@ -229,7 +236,9 @@
       return;
     }
 
-    const entries = allEntries().filter((e) => {
+    const all = allEntries();
+    const byId = new Map(all.map((e) => [e.id, e]));
+    const entries = all.filter((e) => {
       if (state.view === "dubbi" && e.stato === "verificato") return false;
       if (!q) return true;
       const fields = [e.alessanese, ...(e.varianti || []), e.italiano, e.note, ...(e.esempi || []).map((x) => `${x.dialetto} ${x.italiano}`)];
@@ -250,6 +259,18 @@
       .map((e) => {
         const ex = e.esempi && e.esempi[0];
         const pending = e.stato !== "verificato" ? `<span class="badge-pending">da confermare</span>` : "";
+        const chips = [];
+        if (e.ipa) chips.push(`<span class="meta-chip">IPA <code>${esc(e.ipa)}</code></span>`);
+        if (e.tipo) chips.push(`<span class="meta-chip">${esc(e.tipo)}</span>`);
+        if (e.varianti && e.varianti.length) chips.push(`<span class="meta-chip">Forme: ${e.varianti.map(esc).join(", ")}</span>`);
+
+        const rels = (e.correlate || [])
+          .map((rid) => byId.get(rid))
+          .filter(Boolean)
+          .slice(0, 5)
+          .map((r) => `<button type="button" class="rel-chip" data-jump-id="${esc(r.id)}">${esc(r.alessanese)}</button>`)
+          .join("");
+
         return `
           <details class="word-row" id="voce-${esc(e.id)}">
             <summary>
@@ -261,9 +282,9 @@
               ${ex ? `<p class="word-ex">«${esc(ex.dialetto)}»${ex.italiano ? ` — ${esc(ex.italiano)}` : ""}</p>` : ""}
             </summary>
             <div class="word-details">
-              ${e.varianti && e.varianti.length ? `<p><strong>Forme / varianti:</strong> ${e.varianti.map(esc).join(", ")}</p>` : ""}
-              ${e.ipa ? `<p><strong>Pronuncia IPA:</strong> <code>${esc(e.ipa)}</code></p>` : ""}
+              ${chips.length ? `<div class="meta-chips">${chips.join("")}</div>` : ""}
               ${e.note ? `<p>${esc(e.note)}</p>` : ""}
+              ${rels ? `<div class="rel-chips"><span class="meta-chip" style="border:none;background:none;padding-left:0;">Collegate:</span>${rels}</div>` : ""}
               ${e.audio ? `<audio class="audio-player" controls preload="none" src="${esc(e.audio)}"></audio>` : ""}
               <div class="word-actions">
                 <button type="button" class="btn-link" data-copy-id="${esc(e.id)}">Copia link</button>
@@ -281,7 +302,13 @@
     if (!state.grammar) return;
 
     document.getElementById("rules-list").innerHTML = (state.grammar.regoleSintassi || [])
-      .map((r) => `<li><strong>${esc(r.titolo)}:</strong> ${esc(r.spiegazione)}</li>`)
+      .map(
+        (r, i) => `<div class="rule-card">
+          <span class="rule-num">0${i + 1}</span>
+          <strong>${esc(r.titolo)}</strong>
+          <p>${esc(r.spiegazione)}</p>
+        </div>`
+      )
       .join("");
 
     document.getElementById("timeline-container").innerHTML = (state.grammar.lineaTempo || [])
@@ -318,7 +345,7 @@
         else if (g.startsWith("-o")) n = 4;
         else if (g.startsWith("chi-")) n = verified.filter((e) => /(^|\s)c?chi/.test(norm(e.alessanese))).length;
         else if (g.startsWith("-nn-")) n = verified.filter((e) => /nn/.test(norm(e.alessanese))).length;
-        const badge = n ? ` <em>(${n} voci)</em>` : "";
+        const badge = n ? ` <em>(${n})</em>` : "";
         return `<tr><td><strong>${esc(f.grafia)}</strong>${badge}</td><td><code>${esc(f.ipa)}</code></td><td>${esc(f.descrizione)}<br/>${(f.esempi || []).slice(0, 6).map((x) => `<code>${esc(x)}</code>`).join(" ")}</td></tr>`;
       })
       .join("");
@@ -404,14 +431,12 @@
       return true;
     };
 
-    // 1. Nuove domande generate dinamicamente dall'ultima interazione (sempre in cima!)
     const fresh = [];
     for (const q of state.dynamicQuestions) {
       const normalized = q.modo === "conferma" ? toConfirmationQuestion(q, true) : { ...q, modo: "aperta", fresh: true };
       if (accept(normalized)) fresh.push(normalized);
     }
 
-    // 2. Conferme/smentite dal moltiplicatore + voci da_verificare
     const confirmations = [];
     for (const it of state.baseIpotesi) {
       const q = toConfirmationQuestion(it, false);
@@ -432,7 +457,6 @@
       if (accept(q)) confirmations.push(q);
     }
 
-    // 3. Domande aperte + eventuali concetti mancanti della checklist
     const open = [];
     for (const q of OPEN_QUESTIONS) {
       if (accept(q)) open.push(q);
@@ -453,7 +477,6 @@
       }
     }
 
-    // Interleave 2 conferme : 1 domanda aperta dopo le domande fresche
     const mixed = [...fresh];
     let ci = 0;
     let oi = 0;
@@ -470,7 +493,7 @@
     const existingWords = new Set(allEntries().filter((e) => e.stato === "verificato").map((e) => norm(e.alessanese)));
     const added = [];
     for (const raw of newList) {
-      if (!raw || !raw.domanda && !raw.alessanese) continue;
+      if (!raw || (!raw.domanda && !raw.alessanese)) continue;
       const modo = raw.modo === "aperta" ? "aperta" : "conferma";
       const id = raw.id || `dyn-${slug(raw.alessanese || raw.domanda)}`;
       if (existingIds.has(id)) continue;
@@ -507,7 +530,7 @@
     return added.length;
   }
 
-  // Moltiplicatore locale istantaneo: collega i puntini subito dopo ogni input
+  // Moltiplicatore locale istantaneo: collega i puntini subito dopo ogni input (e fa da fallback offline)
   function localMultiply(savedEntries) {
     if (!savedEntries.length) return 0;
     const generated = [];
@@ -517,7 +540,6 @@
       const w = norm(entry.alessanese);
       const it = norm(entry.italiano);
 
-      // 1. Verbo in -are -> deduci presente/passato
       if (/^[a-z']{5,}are$/.test(w)) {
         const stem = w.slice(0, -3);
         const s3p = stem.endsWith("c") || stem.endsWith("g") ? `${stem}h` : stem;
@@ -535,8 +557,7 @@
         });
       }
 
-      // 2. Parentela -ma -> deduci possessivo tuo/tua -ta
-      if (/^[a-z]{3,}ma$/.test(w) && !w.endsWith("ama") || /(nonna|zi|marita|muiera|fi)ma$/.test(w)) {
+      if ((/^[a-z]{3,}ma$/.test(w) && !w.endsWith("ama")) || /(nonna|zi|marita|muiera|fi)ma$/.test(w)) {
         const counterpart = `${w.slice(0, -2)}ta`;
         if (!verifiedNorms.has(counterpart)) {
           generated.push({
@@ -554,7 +575,6 @@
         }
       }
 
-      // 3. Promuovi subito ipotesi correlate dall'archivio (fonetica o campo semantico)
       const traits = [];
       if (/dd/.test(w)) traits.push("dd");
       if (/^chi|cchi/.test(w)) traits.push("chi");
@@ -607,6 +627,7 @@
       counter.textContent = "0 in coda";
       textEl.textContent = "Hai completato tutte le domande in coda! Scrivi qui sotto nuove parole o una domanda per generarne altre.";
       hintEl.textContent = "";
+      hintEl.hidden = true;
       quickRow.hidden = true;
       return;
     }
@@ -689,7 +710,61 @@
     return lines.join("\n");
   }
 
-  // ==================== PARSER LOCALE & INTERAZIONE UNICO INPUT ====================
+  // ==================== PROXY SICURO + FALLBACK LOCALE ====================
+
+  async function callSecureProxy(text, activeCard, mode = "input") {
+    if (!canUseProxy()) return null;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 50000);
+    try {
+      const res = await fetch(PROXY_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: ctrl.signal,
+        body: JSON.stringify({
+          mode,
+          text: text.slice(0, 400),
+          activeCard: activeCard
+            ? {
+                modo: activeCard.modo,
+                domanda: activeCard.domanda,
+                alessanese: activeCard.alessanese || "",
+                italiano: activeCard.italiano || activeCard.concetto || ""
+              }
+            : null,
+          localWords: state.localEntries.slice(-30).map((e) => e.alessanese)
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.error || `HTTP ${res.status}`);
+        err.status = res.status;
+        throw err;
+      }
+      return data;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function maybeBackgroundMultiply() {
+    if (!canUseProxy() || state.recentConfirmed.length < 3 || state.busy) return;
+    const batch = state.recentConfirmed.splice(0, 3);
+    try {
+      const summary = batch.map((e) => `${e.alessanese} = ${e.italiano}`).join("; ");
+      const parsed = await callSecureProxy(summary, null, "multiply");
+      if (parsed?.nuoveDomande?.length) {
+        const added = pushDynamicQuestions(parsed.nuoveDomande);
+        if (added) {
+          persistLocal();
+          renderContribute();
+          toast(added === 1 ? "Elaborata 1 nuova domanda collegata!" : `Elaborate ${added} nuove domande collegate!`);
+        }
+      }
+    } catch {
+      // Silenzioso: non interrompe mai la navigazione
+    }
+  }
 
   function isQuestionText(raw) {
     const t = norm(raw);
@@ -709,7 +784,6 @@
       const c = rawChunk.trim();
       if (!c) continue;
       let m;
-      // "sopra si dice susu" / "sopra di sice susu"
       if ((m = c.match(/^(.+?)\s+(?:si dice|di sice|si chiama)\s+(.+)$/i))) {
         found.push({ italiano: m[1].trim(), alessanese: m[2].trim() });
       } else if ((m = c.match(/^(.+?)\s+(?:significa|vuol dire)\s+(.+)$/i))) {
@@ -717,7 +791,6 @@
       } else if ((m = c.match(/^([^=:–—]+?)\s*(?:=|:|–|—)\s*(.+)$/))) {
         found.push({ alessanese: m[1].trim(), italiano: m[2].trim() });
       } else if (found.length > 0 && (m = c.match(/^([a-zàèéìòù']+)\s+([a-zàèéìòù']+)$/i))) {
-        // Es. "... e sotto sutta" subito dopo "sopra si dice susu"
         found.push({ italiano: m[1].trim(), alessanese: m[2].trim() });
       }
     }
@@ -770,22 +843,17 @@
 
     state.doneQuestions.push(q.id);
     const addedQ = entry ? localMultiply([entry]) : 0;
+    if (entry) state.recentConfirmed.push(entry);
     persistLocal();
 
     state.qIndex = 0;
     renderAll();
-    const suffix = addedQ ? ` · +${addedQ} nuove domande` : "";
+    const suffix = addedQ === 1 ? " · +1 nuova domanda" : addedQ > 1 ? ` · +${addedQ} nuove domande` : "";
     toast(wasFixed ? `Salvata forma vera «${finalWord}»${suffix}` : `Confermata «${finalWord}»${suffix}`);
+    maybeBackgroundMultiply();
   }
 
-  function handleSingleInput() {
-    const input = document.getElementById("main-input");
-    const raw = input.value.trim();
-    if (!raw) return;
-
-    const queue = buildQuestionQueue();
-    const activeCard = queue.length ? queue[state.qIndex] : null;
-
+  function handleLocalFallback(raw, activeCard, input) {
     if (isQuestionText(raw)) {
       localAnswerQuestion(raw);
       return;
@@ -802,10 +870,7 @@
       const names = saved.map((s) => `«${s.alessanese}»`).join(", ");
       const savedTxt = saved.length === 1 ? `Salvata 1 voce (${names}).` : `Salvate ${saved.length} voci (${names}).`;
       const addedTxt = addedQ === 1 ? " Creata 1 nuova domanda collegata." : addedQ > 1 ? ` Create ${addedQ} nuove domande collegate.` : "";
-      showFeedback(
-        `${savedTxt}${addedTxt}`,
-        `<button type="button" class="btn-link" data-copy-mult-prompt="${esc(raw)}">Copia prompt per moltiplicare con IA</button>`
-      );
+      showFeedback(`${savedTxt}${addedTxt}`);
       return;
     }
 
@@ -836,10 +901,7 @@
       state.qIndex = 0;
       renderAll();
       const addedTxt = addedQ === 1 ? " Creata 1 nuova domanda collegata." : addedQ > 1 ? ` Create ${addedQ} nuove domande collegate.` : "";
-      showFeedback(
-        `Risposta salvata nel dizionario!${addedTxt}`,
-        `<button type="button" class="btn-link" data-copy-mult-prompt="${esc(`${activeCard.domanda} -> ${raw}`)}">Copia prompt per approfondire con IA</button>`
-      );
+      showFeedback(`Risposta salvata nel dizionario!${addedTxt}`);
       return;
     }
 
@@ -849,6 +911,60 @@
     input.value = "";
     renderAll();
     toast("Contributo salvato!");
+  }
+
+  async function handleSingleInput() {
+    const input = document.getElementById("main-input");
+    const raw = input.value.trim();
+    if (!raw || state.busy) return;
+
+    const queue = buildQuestionQueue();
+    const activeCard = queue.length ? queue[state.qIndex] : null;
+
+    if (canUseProxy()) {
+      state.busy = true;
+      const btn = document.getElementById("btn-submit");
+      btn.disabled = true;
+      btn.textContent = "Elaboro…";
+      try {
+        const parsed = await callSecureProxy(raw, activeCard, "input");
+        if (parsed) {
+          const saved = [];
+          for (const v of parsed.vociDaSalvare || []) {
+            const s = upsertLocalEntry(v);
+            if (s) saved.push(s);
+          }
+          if (parsed.chiudiCardCorrente && activeCard) {
+            state.doneQuestions.push(activeCard.id);
+          }
+          const addedFromAi = pushDynamicQuestions(parsed.nuoveDomande || []);
+          const addedLocal = addedFromAi ? 0 : localMultiply(saved);
+          const totalAdded = addedFromAi + addedLocal;
+          persistLocal();
+          input.value = "";
+          if (totalAdded > 0 || parsed.chiudiCardCorrente) state.qIndex = 0;
+          renderAll();
+          const extraNote = totalAdded === 1
+            ? "\n(+1 nuova domanda collegata aggiunta alla coda)"
+            : totalAdded > 1
+              ? `\n(+${totalAdded} nuove domande collegate aggiunte alla coda)`
+              : "";
+          showFeedback(`${parsed.risposta || "Salvato e collegato nell'archivio."}${extraNote}`);
+          return;
+        }
+      } catch (err) {
+        // Fallback silenzioso al motore locale se offline o limite raggiunto
+        if (err && err.status === 429) {
+          toast("Limite giornaliero IA raggiunto: elaboro in locale.");
+        }
+      } finally {
+        state.busy = false;
+        btn.disabled = false;
+        btn.textContent = "Invia";
+      }
+    }
+
+    handleLocalFallback(raw, activeCard, input);
   }
 
   // ==================== NAVIGATION ====================
@@ -880,6 +996,24 @@
       : "https://filippodales.github.io/dialetto-alessanese/";
   }
 
+  function jumpToEntry(id) {
+    state.view = "parole";
+    state.query = "";
+    const si = document.getElementById("search-input");
+    si.value = "";
+    document.getElementById("search-clear").hidden = true;
+    document.querySelectorAll("[data-view]").forEach((x) => x.classList.toggle("is-active", x.dataset.view === "parole"));
+    renderDictionary();
+    switchTab("dizionario", false, false);
+    setTimeout(() => {
+      const el = document.getElementById(`voce-${id}`);
+      if (el) {
+        el.open = true;
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }, 60);
+  }
+
   function handleHash() {
     const h = window.location.hash;
     if (h === "#domande" || h === "#chiedi-alla-nonna") {
@@ -889,20 +1023,18 @@
     } else if (h === "#grammatica") {
       switchTab("grammatica", false, false);
     } else if (h.startsWith("#voce-")) {
-      switchTab("dizionario", false, false);
-      setTimeout(() => {
-        const el = document.getElementById(h.slice(1));
-        if (el) {
-          el.open = true;
-          el.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
-      }, 80);
+      jumpToEntry(h.slice(6));
     }
   }
 
   // ==================== EVENTS ====================
 
   function bindEvents() {
+    document.getElementById("brand-home").addEventListener("click", (e) => {
+      e.preventDefault();
+      switchTab("dizionario", true, false);
+    });
+
     document.querySelectorAll(".nav-tab").forEach((b) => {
       b.addEventListener("click", () => switchTab(b.dataset.tab, true, false));
     });
@@ -933,6 +1065,8 @@
     });
 
     document.getElementById("entries-list").addEventListener("click", (e) => {
+      const jump = e.target.closest("[data-jump-id]");
+      if (jump) return jumpToEntry(jump.dataset.jumpId);
       const cp = e.target.closest("[data-copy-id]");
       if (cp) return copy(`${publicBaseUrl()}#voce-${cp.dataset.copyId}`, "Link copiato!");
       const wa = e.target.closest("[data-wa-id]");
@@ -1015,16 +1149,7 @@
       if (cpAi) {
         return copy(`${buildAiMarkdown()}\n\n---\nRICHIESTA:\n${cpAi.dataset.copyAiPrompt}`, "Contesto copiato!");
       }
-      const cpMult = e.target.closest("[data-copy-mult-prompt]");
-      if (cpMult) {
-        return copy(
-          `${buildAiMarkdown()}\n\n---\nNuove informazioni: «${cpMult.dataset.copyMultPrompt}».\nCollega i puntini e genera 20 nuove domande (conferme o domande aperte) per il dialetto di Alessano.`,
-          "Prompt copiato!"
-        );
-      }
     });
-
-    // Salvataggi locali & Backup
 
     document.getElementById("local-list").addEventListener("click", (e) => {
       const del = e.target.closest("[data-del-local]");

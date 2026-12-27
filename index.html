@@ -8,15 +8,16 @@
     name="description"
     content="Dizionario semplice e archivio vivo del dialetto di Alessano (Lecce): parole, proverbi, grammatica e raccolta collaborativa."
   />
+  <meta name="theme-color" content="#faf7f1" />
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B84A27'/%3E%3Ccircle cx='32' cy='25' r='10' fill='%23FAF6EE'/%3E%3Cpath d='M16 46c4-6 10-9 16-9s12 3 16 9' stroke='%23FAF6EE' stroke-width='4.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23B84A27'/%3E%3Ccircle cx='32' cy='25' r='10' fill='%23FAF6EE'/%3E%3Cpath d='M16 46c4-6 10-9 16-9s12 3 16 9' stroke='%23FAF6EE' stroke-width='4.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -24,10 +25,18 @@
 <body>
   <header class="site-header">
     <div class="container header-row">
-      <div>
-        <h1 class="site-title">Dialetto Alessanese</h1>
-        <p class="site-meta" id="site-meta">Alessano (LE)</p>
-      </div>
+      <a href="#dizionario" class="brand" id="brand-home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <circle cx="16" cy="12" r="5" fill="currentColor" />
+            <path d="M7 24c2.4-3.6 5.5-5.2 9-5.2s6.6 1.6 9 5.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="site-title">Dialetto Alessanese</h1>
+          <p class="site-meta" id="site-meta">Alessano (LE)</p>
+        </div>
+      </a>
 
       <nav class="nav-tabs" role="tablist" aria-label="Sezioni">
         <button class="nav-tab is-active" role="tab" aria-selected="true" data-tab="dizionario">Dizionario</button>
@@ -41,6 +50,10 @@
     <!-- ==================== 1. DIZIONARIO ==================== -->
     <section id="panel-dizionario" class="tab-panel" role="tabpanel">
       <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
         <input
           type="search"
           id="search-input"
@@ -49,14 +62,20 @@
           autocomplete="off"
           aria-label="Cerca nel dizionario"
         />
-        <button type="button" id="search-clear" class="search-clear" aria-label="Cancella" hidden>×</button>
+        <button type="button" id="search-clear" class="search-clear" aria-label="Cancella ricerca" hidden>×</button>
       </div>
 
       <div class="filter-strip">
         <div class="filter-pills" role="group" aria-label="Vista">
-          <button type="button" class="pill is-active" data-view="parole">Parole (<span id="count-parole">—</span>)</button>
-          <button type="button" class="pill" data-view="proverbi">Proverbi e frasi (<span id="count-proverbi">—</span>)</button>
-          <button type="button" class="pill" data-view="dubbi">Da confermare (<span id="count-dubbi">—</span>)</button>
+          <button type="button" class="pill is-active" data-view="parole">
+            Parole <span class="pill-count" id="count-parole">—</span>
+          </button>
+          <button type="button" class="pill" data-view="proverbi">
+            Proverbi e frasi <span class="pill-count" id="count-proverbi">—</span>
+          </button>
+          <button type="button" class="pill" data-view="dubbi">
+            Da confermare <span class="pill-count" id="count-dubbi">—</span>
+          </button>
         </div>
         <span class="results-note" id="results-note"></span>
       </div>
@@ -65,23 +84,28 @@
 
       <div id="empty-state" class="empty-state" hidden>
         <p id="empty-text">Parola non ancora presente.</p>
-        <button type="button" class="btn-primary btn-sm" id="btn-empty-add">Aggiungila</button>
-        <button type="button" class="btn-whatsapp btn-sm" id="btn-empty-wa">Chiedila su WhatsApp</button>
+        <div class="empty-actions">
+          <button type="button" class="btn-primary btn-sm" id="btn-empty-add">Aggiungila</button>
+          <button type="button" class="btn-whatsapp btn-sm" id="btn-empty-wa">Chiedila su WhatsApp</button>
+        </div>
       </div>
     </section>
 
     <!-- ==================== 2. GRAMMATICA ==================== -->
     <section id="panel-grammatica" class="tab-panel" role="tabpanel" hidden>
-      <div class="rules-box">
-        <h2>Le 4 regole chiave di Alessano</h2>
-        <ul class="clean-list" id="rules-list"></ul>
+      <div class="rules-section">
+        <h2 class="section-heading">Le 4 regole chiave di Alessano</h2>
+        <div class="rules-grid" id="rules-list"></div>
       </div>
 
       <details class="accordion" open>
-        <summary>Famiglia e linea del tempo</summary>
+        <summary>
+          <span>Famiglia e linea del tempo</span>
+          <span class="acc-chevron" aria-hidden="true"></span>
+        </summary>
         <div class="accordion-body">
           <div class="timeline" id="timeline-container"></div>
-          <div class="table-wrap" style="margin-top: 14px;">
+          <div class="table-wrap" style="margin-top: 16px;">
             <table class="simple-table">
               <thead>
                 <tr>
@@ -97,7 +121,10 @@
       </details>
 
       <details class="accordion">
-        <summary>Verbi coniugati (<span id="paradigms-count">0</span>) e predittore</summary>
+        <summary>
+          <span>Verbi coniugati (<span id="paradigms-count">0</span>) e predittore</span>
+          <span class="acc-chevron" aria-hidden="true"></span>
+        </summary>
         <div class="accordion-body">
           <div class="paradigms-grid" id="paradigms-grid"></div>
           <div class="mini-tool">
@@ -112,7 +139,10 @@
       </details>
 
       <details class="accordion">
-        <summary>Pronuncia (IPA) e pattern automatici</summary>
+        <summary>
+          <span>Pronuncia (IPA) e pattern automatici</span>
+          <span class="acc-chevron" aria-hidden="true"></span>
+        </summary>
         <div class="accordion-body">
           <div class="table-wrap">
             <table class="simple-table">
@@ -130,7 +160,10 @@
       </details>
 
       <details class="accordion">
-        <summary>Fonti storiche, libri e video su Alessano (<span id="sources-count">0</span>)</summary>
+        <summary>
+          <span>Fonti storiche, libri e video su Alessano (<span id="sources-count">0</span>)</span>
+          <span class="acc-chevron" aria-hidden="true"></span>
+        </summary>
         <div class="accordion-body">
           <div class="sources-list" id="sources-list"></div>
         </div>
@@ -139,69 +172,84 @@
 
     <!-- ==================== 3. CONTRIBUISCI (UN SOLO INPUT) ==================== -->
     <section id="panel-contribuisci" class="tab-panel" role="tabpanel" hidden>
-      <div class="simple-card" id="block-contribute">
-        <div class="card-head-row">
-          <span class="q-badge" id="q-badge">Domanda</span>
-          <span class="q-counter" id="q-counter">1 / —</span>
-        </div>
+      <div class="contribute-shell">
+        <div class="simple-card contribute-card" id="block-contribute">
+          <div class="card-head-row">
+            <span class="q-badge" id="q-badge">Domanda</span>
+            <span class="q-counter" id="q-counter">1 / —</span>
+          </div>
 
-        <p class="q-prompt" id="q-text">Caricamento…</p>
-        <p class="muted q-hint" id="q-hint"></p>
+          <p class="q-prompt" id="q-text">Caricamento…</p>
+          <p class="q-hint" id="q-hint"></p>
 
-        <div class="q-quick-row" id="q-quick-row" hidden>
-          <button type="button" class="btn-primary" id="btn-q-yes">✓ Sì, si dice così</button>
-        </div>
+          <div class="q-quick-row" id="q-quick-row" hidden>
+            <button type="button" class="btn-confirm" id="btn-q-yes">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" /></svg>
+              Sì, si dice così
+            </button>
+          </div>
 
-        <div class="single-input-wrap">
-          <textarea
-            id="main-input"
-            rows="2"
-            class="main-input"
-            placeholder="Rispondi, correggi, scrivi nuove parole (es. sopra = susu) oppure fai una domanda sul dialetto…"
-            aria-label="Scrivi una risposta, una correzione, nuove parole o una domanda"
-          ></textarea>
+          <div class="composer">
+            <textarea
+              id="main-input"
+              rows="2"
+              class="main-input"
+              placeholder="Rispondi, correggi, scrivi nuove parole (es. sopra = susu) oppure fai una domanda…"
+              aria-label="Scrivi una risposta, una correzione, nuove parole o una domanda"
+            ></textarea>
 
-          <div class="input-actions">
-            <button type="button" class="btn-primary" id="btn-submit">Invia</button>
-            <button type="button" class="btn-whatsapp" id="btn-wa-reply">WhatsApp (vocale o testo)</button>
-            <div class="nav-mini">
-              <button type="button" class="btn-ghost btn-sm" id="btn-q-prev" aria-label="Domanda precedente">←</button>
-              <button type="button" class="btn-ghost btn-sm" id="btn-q-next">Salta →</button>
+            <div class="composer-bar">
+              <div class="composer-left">
+                <button type="button" class="btn-primary" id="btn-submit">Invia</button>
+                <button type="button" class="btn-whatsapp" id="btn-wa-reply">
+                  <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="2.5" width="5" height="9" rx="2.5" /><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5" /></svg>
+                  WhatsApp
+                </button>
+              </div>
+              <div class="nav-mini">
+                <button type="button" class="btn-ghost btn-sm" id="btn-q-prev" aria-label="Domanda precedente">←</button>
+                <button type="button" class="btn-ghost btn-sm" id="btn-q-next">Salta →</button>
+              </div>
             </div>
+          </div>
+
+          <div id="input-feedback" class="ai-output" hidden></div>
+
+          <div class="share-row" id="share-row">
+            <button type="button" class="btn-link" id="btn-copy-share-link">Copia link domande</button>
+            <span class="share-dot" aria-hidden="true">·</span>
+            <button type="button" class="btn-link" id="btn-wa-invite">Invita su WhatsApp</button>
+            <span class="share-dot" aria-hidden="true">·</span>
+            <button type="button" class="btn-link" id="btn-wa-batch">Manda 5 domande</button>
+          </div>
+
+          <div class="focus-exit" id="focus-exit" hidden>
+            <button type="button" class="btn-link" id="btn-exit-focus">Apri tutto il dizionario →</button>
           </div>
         </div>
 
-        <div id="input-feedback" class="ai-output" hidden></div>
+        <details class="accordion" id="block-settings">
+          <summary>
+            <span>Salvataggi locali (<span id="local-count">0</span>) e backup archivio</span>
+            <span class="acc-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="accordion-body">
+            <div id="local-section" hidden>
+              <p class="settings-label">Voci aggiunte o confermate su questo dispositivo</p>
+              <div id="local-list" class="local-list"></div>
+            </div>
 
-        <div class="share-row" id="share-row">
-          <button type="button" class="btn-link" id="btn-copy-share-link">Copia link diretto alle domande</button>
-          <button type="button" class="btn-link" id="btn-wa-invite">Invita su WhatsApp</button>
-          <button type="button" class="btn-link" id="btn-wa-batch">Manda 5 domande su WhatsApp</button>
-        </div>
-
-        <div class="focus-exit" id="focus-exit" hidden>
-          <button type="button" class="btn-link" id="btn-exit-focus">Apri tutto il dizionario →</button>
-        </div>
+            <div class="settings-group">
+              <p class="settings-label">Esporta archivio (<span id="missing-count">0</span> concetti base ancora da coprire)</p>
+              <div class="btn-row" style="margin-top: 8px;">
+                <button type="button" class="btn-primary btn-sm" id="btn-dl-dict">Scarica dizionario.json</button>
+                <button type="button" class="btn-ghost btn-sm" id="btn-dl-md">Manuale AI (.md)</button>
+                <button type="button" class="btn-ghost btn-sm" id="btn-dl-json">Capsula completa (.json)</button>
+              </div>
+            </div>
+          </div>
+        </details>
       </div>
-
-      <details class="accordion" id="block-settings">
-        <summary>Salvataggi locali (<span id="local-count">0</span>) e backup archivio</summary>
-        <div class="accordion-body">
-          <div id="local-section" hidden>
-            <p class="settings-label">Voci aggiunte o confermate su questo dispositivo</p>
-            <div id="local-list" class="local-list"></div>
-          </div>
-
-          <div class="settings-group" style="margin-top: 10px;">
-            <p class="settings-label">Esporta archivio (<span id="missing-count">0</span> concetti base ancora da coprire)</p>
-            <div class="btn-row" style="margin-top: 6px;">
-              <button type="button" class="btn-primary btn-sm" id="btn-dl-dict">Scarica dizionario.json</button>
-              <button type="button" class="btn-ghost btn-sm" id="btn-dl-md">Manuale AI (.md)</button>
-              <button type="button" class="btn-ghost btn-sm" id="btn-dl-json">Capsula completa (.json)</button>
-            </div>
-          </div>
-        </div>
-      </details>
     </section>
   </main>
 
