@@ -8,40 +8,32 @@
 
   const NONNA_QUESTIONS = [
     {
-      domanda: "Nonna, come si conta da 1 a 10 (e 20, 100) ad Alessano?",
-      suggerimento: "Puoi contarli tranquillamente in un vocale su WhatsApp!"
+      domanda: "Nonna, puoi confermare i numeri da 1 a 10 (e 20, 100)? Si dice davvero «una, doi, tre, quattru, cinque, sei, sette, ottu, nove, dieci, vinti, centu»?",
+      suggerimento: "Puoi contarli tranquillamente in un vocale su WhatsApp così sentiamo la pronuncia vera!"
     },
     {
-      domanda: "Come si dicono martedì, mercoledì, giovedì, venerdì e le stagioni?",
-      suggerimento: "Abbiamo già lunadia, sabbutu e duminaca."
+      domanda: "Come si dicono martedì (martedia?), i mesi e le 4 stagioni ad Alessano?",
+      suggerimento: "Abbiamo già lunadia, merculedia, sciuvadia, vennardia, sabbutu e duminaca!"
     },
     {
-      domanda: "Come si pronunciano davvero Montesardo, Tricase, Corsano, Marina Serra e Novaglie?",
-      suggerimento: "Ipotesi da confermare: Muntasardu, Cicase, Cursanu, a Serra, Nuvaie."
+      domanda: "Come si dicono «luna, stelle, cielo, acqua, mare» nel dialetto più stretto di una volta?",
+      suggerimento: "Vogliamo capire se ad Alessano sono uguali all'italiano o se ci sono sfumature antiche."
     },
     {
-      domanda: "Si dice «vui» o «ui» per «voi»? E «tu sei, noi siamo, loro sono»?",
-      suggerimento: "Sappiamo già «ieu su» e «iddu ete»."
+      domanda: "Come si dice «voi siete» (vui siti?) e «voi state» ad Alessano?",
+      suggerimento: "Abbiamo già: ieu su, tie sinti, iddu ete, nui simu, iddi suntu!"
     },
     {
-      domanda: "Come si dice «ieri è andato», «siamo andati» e «ieri hanno mangiato»?",
-      suggerimento: "Sappiamo già «ieri su sciutu alla cisura» e «manciai, manciasti, manciò, manciammu»."
+      domanda: "Per «ieri hanno mangiato» oltre a «annu manciatu», gli anziani dicevano anche «manciaru»?",
+      suggerimento: "Abbiamo già manciai, manciasti, manciò, manciammu."
     },
     {
-      domanda: "Come si dicono «brutto, cattivo, giovane»?",
-      suggerimento: "Abbiamo già beddu, bonu, ranne, piccinnu, novu, vecchia."
+      domanda: "Oltre a «tiraturu» (cassetto) e «banca» (tavola), quali parole antiche di casa o campagna ricordi?",
+      suggerimento: "Attrezzi, pentole, vestiti o giochi di quando eri bambina."
     },
     {
-      domanda: "Come si dicono «occhi, naso, orecchie» e «luna, stelle, cielo, mare»?",
-      suggerimento: "Abbiamo già capu, mucca, mani, pedi, core, spadda e sule, terra, petra, focu."
-    },
-    {
-      domanda: "Oltre a «tiraturu» e «banca», quali parole vecchie di casa o campagna ricordi?",
-      suggerimento: "Attrezzi, pentole, vestiti o giochi di una volta."
-    },
-    {
-      domanda: "Raccontami in 30 secondi con un vocale un proverbio o una domenica di quando eri giovane!",
-      suggerimento: "La tua voce vale più di qualsiasi pagina scritta."
+      domanda: "Raccontami in 30 secondi con un vocale un altro proverbio di Alessano o una domenica di quando eri giovane!",
+      suggerimento: "Abbiamo già salvato la volpe e l'uva («urpe, ua, resta») e «simula e nenzi cania»!"
     }
   ];
 

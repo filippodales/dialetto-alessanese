@@ -7,7 +7,7 @@
     "linguaIso": "nap/scn-salentino-meridionale (varietà locale: Alessano)",
     "principio": "Solo forme autentiche di Alessano: ogni lacuna resta esplicitamente segnata come da verificare, senza mai riempirla con forme del leccese o di altri comuni.",
     "ultimoAggiornamento": "2026-12-27",
-    "versione": "2.3"
+    "versione": "2.4"
   },
   "voci": [
     {
@@ -735,11 +735,13 @@
     {
       "id": "vagnone",
       "alessanese": "vagnone",
-      "varianti": [],
+      "varianti": [
+        "vannione"
+      ],
       "ipa": "/vaɲˈɲɔne/",
       "categoria": "Persone e Luoghi",
       "tipo": "sostantivo",
-      "italiano": "ragazzo",
+      "italiano": "ragazzo, giovane",
       "esempi": [
         {
           "dialetto": "Chiru vagnone cursupinu de sorda ete?",
@@ -1304,7 +1306,7 @@
           "italiano": "Ieri hanno mangiato a casa."
         }
       ],
-      "note": "Da confermare con gli anziani di Alessano (le altre persone sono confermate: manciai, manciasti, manciò, manciammu).",
+      "note": "Forma di passato remoto ancora da confermare con gli anziani; nell'uso vivo ad Alessano si usa correntemente il passato prossimo: ieri annu manciatu.",
       "correlate": [
         "manciare",
         "ieri"
@@ -1315,30 +1317,36 @@
     },
     {
       "id": "scire-passato",
-      "alessanese": "scire (3ª pers. / pass. rem.)",
+      "alessanese": "è sciutu",
       "varianti": [
-        "su sciutu (1ª sing. pass. pross.)"
+        "su sciutu",
+        "simu sciuti",
+        "su sciuti"
       ],
-      "ipa": "",
+      "ipa": "/ɛ ˈʃutu/",
       "categoria": "Verbi",
       "tipo": "verbo (andare · passato)",
-      "italiano": "è andato / andai / andò (altre persone al passato)",
+      "italiano": "è andato (siamo andati: simu sciuti; sono andati: su sciuti)",
       "esempi": [
         {
-          "dialetto": "Ieri su sciutu fore / allu fore / alla cisura.",
-          "italiano": "Ieri sono andato in campagna."
+          "dialetto": "Ieri è sciutu fore.",
+          "italiano": "Ieri è andato in campagna."
+        },
+        {
+          "dialetto": "Ieri simu sciuti / su sciuti alla cisura.",
+          "italiano": "Ieri siamo andati / sono andati al podere."
         }
       ],
-      "note": "Confermato il passato prossimo 1ª sing. (su sciutu). Restano da raccogliere con gli anziani le altre persone (es. lui è andato / passato remoto).",
+      "note": "Passato prossimo di andare (scire) confermato per 1ª sing. (su sciutu), 3ª sing. (è sciutu), 1ª pl. (simu sciuti) e 3ª pl. (su sciuti).",
       "correlate": [
         "su-sciutu",
         "vo",
         "sciamu",
         "ieri"
       ],
-      "fonte": "Parziale · da completare",
+      "fonte": "Madre (Alessano)",
       "audio": "",
-      "stato": "da_verificare"
+      "stato": "verificato"
     },
     {
       "id": "su-sciutu",
@@ -2214,42 +2222,44 @@
     },
     {
       "id": "muntasardu",
-      "alessanese": "Muntasardu",
-      "varianti": [],
+      "alessanese": "Muntasardo",
+      "varianti": [
+        "Muntasardu"
+      ],
       "ipa": "/muntaˈsardu/",
       "categoria": "Persone e Luoghi",
       "tipo": "toponimo",
       "italiano": "Montesardo (frazione di Alessano)",
       "esempi": [],
-      "note": "Forma ipotizzata: da confermare con gli anziani di Alessano e Montesardo.",
+      "note": "Frazione di Alessano. Confermata dalla madre (con eventuale chiusura finale in -u negli anziani).",
       "correlate": [
         "cicase",
         "cursanu",
         "a-serra",
         "nuvaie"
       ],
-      "fonte": "Da confermare con anziani",
+      "fonte": "Madre (Alessano)",
       "audio": "",
-      "stato": "da_verificare"
+      "stato": "verificato"
     },
     {
       "id": "cicase",
-      "alessanese": "Cicase",
+      "alessanese": "Tricase",
       "varianti": [],
-      "ipa": "/tʃiˈkase/",
+      "ipa": "/triˈkase/",
       "categoria": "Persone e Luoghi",
       "tipo": "toponimo",
       "italiano": "Tricase",
       "esempi": [],
-      "note": "Forma ipotizzata (esito tipico di tr- in affricata): da confermare con gli anziani di Alessano.",
+      "note": "Confermata la forma Tricase nel parlato di Alessano (corretta la precedente ipotesi Cicase).",
       "correlate": [
         "muntasardu",
         "cursanu",
         "fratama"
       ],
-      "fonte": "Da confermare con anziani",
+      "fonte": "Madre (Alessano)",
       "audio": "",
-      "stato": "da_verificare"
+      "stato": "verificato"
     },
     {
       "id": "cursanu",
@@ -2260,34 +2270,36 @@
       "tipo": "toponimo",
       "italiano": "Corsano",
       "esempi": [],
-      "note": "Forma ipotizzata: da confermare con gli anziani di Alessano.",
+      "note": "Nome dialettale di Corsano, confermato.",
       "correlate": [
         "muntasardu",
         "cicase",
         "nuvaie"
       ],
-      "fonte": "Da confermare con anziani",
+      "fonte": "Madre (Alessano)",
       "audio": "",
-      "stato": "da_verificare"
+      "stato": "verificato"
     },
     {
       "id": "a-serra",
-      "alessanese": "a Serra",
-      "varianti": [],
-      "ipa": "/a ˈsɛrːa/",
+      "alessanese": "la Serra",
+      "varianti": [
+        "a Serra"
+      ],
+      "ipa": "/la ˈsɛrːa/",
       "categoria": "Persone e Luoghi",
       "tipo": "toponimo",
       "italiano": "Marina Serra",
       "esempi": [],
-      "note": "Forma ipotizzata: da confermare con gli anziani di Alessano.",
+      "note": "Nome locale di Marina Serra, confermato.",
       "correlate": [
         "nuvaie",
         "cicase",
         "muntasardu"
       ],
-      "fonte": "Da confermare con anziani",
+      "fonte": "Madre (Alessano)",
       "audio": "",
-      "stato": "da_verificare"
+      "stato": "verificato"
     },
     {
       "id": "nuvaie",
@@ -2298,15 +2310,15 @@
       "tipo": "toponimo",
       "italiano": "Marina di Novaglie",
       "esempi": [],
-      "note": "Forma ipotizzata (coerente con l'esito alessanese -lj- → -i-/-j-): da confermare con gli anziani di Alessano.",
+      "note": "Nome locale di Marina di Novaglie, confermato (esito -lj- → -i- tipico di Alessano).",
       "correlate": [
         "a-serra",
         "cursanu",
         "muntasardu"
       ],
-      "fonte": "Da confermare con anziani",
+      "fonte": "Madre (Alessano)",
       "audio": "",
-      "stato": "da_verificare"
+      "stato": "verificato"
     },
     {
       "id": "tie",
@@ -2368,9 +2380,7 @@
     {
       "id": "vui",
       "alessanese": "vui",
-      "varianti": [
-        "ui?"
-      ],
+      "varianti": [],
       "ipa": "/ˈvui/",
       "categoria": "Dimostrativi e Pronomi",
       "tipo": "pronome",
@@ -2381,15 +2391,15 @@
           "italiano": "Voi dite bene."
         }
       ],
-      "note": "Da confermare con gli anziani se ad Alessano prevale vui (con v- iniziale) o ui.",
+      "note": "Pronome personale soggetto di 2ª persona plurale, confermato con v- iniziale (vui).",
       "correlate": [
         "nui",
         "tie",
         "iddi"
       ],
-      "fonte": "Da confermare con anziani",
+      "fonte": "Madre (Alessano)",
       "audio": "",
-      "stato": "da_verificare"
+      "stato": "verificato"
     },
     {
       "id": "iddi",
@@ -4420,14 +4430,14 @@
       "ipa": "/stɔ ˈfjakːu/",
       "categoria": "Frasi e Modi di dire",
       "tipo": "espressione / aggettivo",
-      "italiano": "sto male, mi sento debole / giù di corda (fiaccu = fiacco, malandato)",
+      "italiano": "sto male; fiaccu = cattivo, malandato, fiacco",
       "esempi": [
         {
           "dialetto": "Osci sto fiaccu, nu me codda filu.",
           "italiano": "Oggi sto male, non ho voglia di niente."
         }
       ],
-      "note": "L'opposto naturale di sto bonu per parlare della salute o dell'umore.",
+      "note": "Opposto di bonu sia per la salute (sto fiaccu = sto male) sia come aggettivo (cattivo / scadente).",
       "correlate": [
         "sto",
         "bonu",
@@ -4437,6 +4447,430 @@
       "fonte": "Parlante di Alessano",
       "audio": "",
       "stato": "verificato"
+    },
+    {
+      "id": "sinti-simu-suntu",
+      "alessanese": "sinti / simu / suntu",
+      "varianti": [
+        "su",
+        "ete"
+      ],
+      "ipa": "/ˈsinti/, /ˈsimu/, /ˈsuntu/",
+      "categoria": "Verbi",
+      "tipo": "verbo (essere · presente)",
+      "italiano": "sei / siamo / sono (3ª pl.)",
+      "esempi": [
+        {
+          "dialetto": "Tie sinti, nui simu, iddi suntu.",
+          "italiano": "Tu sei, noi siamo, loro sono."
+        }
+      ],
+      "note": "Conferma quasi l'intero presente di essere ad Alessano: ieu su, tie sinti, iddu ete, nui simu, iddi suntu.",
+      "correlate": [
+        "ete",
+        "su-sciutu",
+        "vui"
+      ],
+      "fonte": "Madre (Alessano)",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "annu-manciatu",
+      "alessanese": "annu manciatu",
+      "varianti": [],
+      "ipa": "/ˈanːu manˈtʃatu/",
+      "categoria": "Verbi",
+      "tipo": "verbo (manciare · 3ª pl. pass. pross.)",
+      "italiano": "hanno mangiato",
+      "esempi": [
+        {
+          "dialetto": "Ieri annu manciatu ccasa.",
+          "italiano": "Ieri hanno mangiato a casa."
+        }
+      ],
+      "note": "Mostra l'uso vivo del passato prossimo alla 3ª plurale accanto al passato remoto (manciai, manciasti, manciò, manciammu).",
+      "correlate": [
+        "manciare",
+        "manciaru",
+        "ieri"
+      ],
+      "fonte": "Madre (Alessano)",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "martedia",
+      "alessanese": "martedia",
+      "varianti": [],
+      "ipa": "/marteˈdia/",
+      "categoria": "Tempo",
+      "tipo": "sostantivo",
+      "italiano": "martedì",
+      "esempi": [],
+      "note": "Coerente con la serie alessanese in -dia (lunadia, merculedia, sciuvadia, vennardia); da confermare con gli anziani.",
+      "correlate": [
+        "lunadia",
+        "merculedia",
+        "sciuvadia",
+        "vennardia"
+      ],
+      "fonte": "Madre (Alessano) · da confermare",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "merculedia",
+      "alessanese": "merculedia",
+      "varianti": [],
+      "ipa": "/merkuleˈdia/",
+      "categoria": "Tempo",
+      "tipo": "sostantivo",
+      "italiano": "mercoledì",
+      "esempi": [],
+      "note": "Fa parte della serie arcaica dei giorni feriali in -dia.",
+      "correlate": [
+        "lunadia",
+        "martedia",
+        "sciuvadia",
+        "vennardia"
+      ],
+      "fonte": "Madre (Alessano)",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "sciuvadia",
+      "alessanese": "sciuvadia",
+      "varianti": [],
+      "ipa": "/ʃuvaˈdia/",
+      "categoria": "Tempo",
+      "tipo": "sostantivo",
+      "italiano": "giovedì",
+      "esempi": [],
+      "note": "Dal latino Jovis dies con regolare esito di J- in sc- [ʃ] e desinenza -dia.",
+      "correlate": [
+        "lunadia",
+        "merculedia",
+        "vennardia",
+        "sabbutu"
+      ],
+      "fonte": "Madre (Alessano)",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "vennardia",
+      "alessanese": "vennardia",
+      "varianti": [],
+      "ipa": "/venːarˈdia/",
+      "categoria": "Tempo",
+      "tipo": "sostantivo",
+      "italiano": "venerdì",
+      "esempi": [],
+      "note": "Dal latino Veneris dies, con sincope e desinenza -dia.",
+      "correlate": [
+        "sciuvadia",
+        "sabbutu",
+        "duminaca"
+      ],
+      "fonte": "Madre (Alessano)",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "tiscianu",
+      "alessanese": "Tiscianu",
+      "varianti": [],
+      "ipa": "/tiʃˈʃanu/",
+      "categoria": "Persone e Luoghi",
+      "tipo": "toponimo",
+      "italiano": "Tiggiano",
+      "esempi": [],
+      "note": "Nome dialettale di Tiggiano (comune confinante con Alessano), con caratteristico esito -gg- → -sc-.",
+      "correlate": [
+        "cursanu",
+        "cicase",
+        "muntasardu"
+      ],
+      "fonte": "Madre (Alessano)",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "bruttu",
+      "alessanese": "bruttu",
+      "varianti": [],
+      "ipa": "/ˈbrutːu/",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "aggettivo",
+      "italiano": "brutto",
+      "esempi": [],
+      "note": "Opposto di beddu.",
+      "correlate": [
+        "beddu",
+        "sto-fiaccu"
+      ],
+      "fonte": "Madre (Alessano)",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "occhi",
+      "alessanese": "occhi",
+      "varianti": [],
+      "ipa": "/ˈɔkːi/",
+      "categoria": "Corpo e Numeri",
+      "tipo": "sostantivo (pl.)",
+      "italiano": "occhi",
+      "esempi": [],
+      "note": "Parte del lessico anatomico di base.",
+      "correlate": [
+        "nasu",
+        "ricchie",
+        "mucca",
+        "capu-tosta"
+      ],
+      "fonte": "Madre (Alessano)",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "nasu",
+      "alessanese": "nasu / nasca",
+      "varianti": [
+        "nasca"
+      ],
+      "ipa": "/ˈnasu/, /ˈnaska/",
+      "categoria": "Corpo e Numeri",
+      "tipo": "sostantivo",
+      "italiano": "naso (nasca: forma tradizionale / espressiva)",
+      "esempi": [],
+      "note": "Coesistono la forma piana nasu e la forma tipica salentina nasca.",
+      "correlate": [
+        "occhi",
+        "ricchie",
+        "mucca"
+      ],
+      "fonte": "Madre (Alessano)",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "ricchie",
+      "alessanese": "ricchie",
+      "varianti": [],
+      "ipa": "/ˈrikːje/",
+      "categoria": "Corpo e Numeri",
+      "tipo": "sostantivo (pl.)",
+      "italiano": "orecchie",
+      "esempi": [],
+      "note": "Aferesi di o- iniziale (da auriculas); la stessa parola dà il nome alle orecchiette (ricchie e maccarruni).",
+      "correlate": [
+        "ricchie-e-maccarruni",
+        "occhi",
+        "nasu"
+      ],
+      "fonte": "Madre (Alessano)",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "urpe",
+      "alessanese": "urpe",
+      "varianti": [],
+      "ipa": "/ˈurpe/",
+      "categoria": "Persone e Luoghi",
+      "tipo": "sostantivo (f.)",
+      "italiano": "volpe",
+      "esempi": [
+        {
+          "dialetto": "Quannu la urpe no rria all'ua, dice che è resta.",
+          "italiano": "Quando la volpe non arriva all'uva, dice che è acerba."
+        }
+      ],
+      "note": "Dal latino vulpem: combina due leggi fonetiche chiave di Alessano — dileguo di v- iniziale (come ientu) e rotacismo l + cons. → r (come sordi, furmine).",
+      "correlate": [
+        "ua",
+        "rria",
+        "resta"
+      ],
+      "fonte": "Madre (Alessano)",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "ua",
+      "alessanese": "ua",
+      "varianti": [],
+      "ipa": "/ˈua/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo",
+      "italiano": "uva",
+      "esempi": [
+        {
+          "dialetto": "Quannu la urpe no rria all'ua, dice che è resta.",
+          "italiano": "Quando la volpe non arriva all'uva, dice che è acerba."
+        }
+      ],
+      "note": "Dileguo della -v- intervocalica (uva → ua, parallelo a rria e vie).",
+      "correlate": [
+        "urpe",
+        "mieru",
+        "resta"
+      ],
+      "fonte": "Madre (Alessano)",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "rria",
+      "alessanese": "rria",
+      "varianti": [],
+      "ipa": "/ˈrːia/",
+      "categoria": "Verbi",
+      "tipo": "verbo (arrivare · 3ª sing.)",
+      "italiano": "arriva",
+      "esempi": [
+        {
+          "dialetto": "Quannu la urpe no rria all'ua, dice che è resta.",
+          "italiano": "Quando la volpe non arriva all'uva, dice che è acerba."
+        }
+      ],
+      "note": "Aferesi della a- iniziale e caduta della -v- intervocalica (arriva → rria).",
+      "correlate": [
+        "urpe",
+        "ua",
+        "venire"
+      ],
+      "fonte": "Madre (Alessano)",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "resta",
+      "alessanese": "resta",
+      "varianti": [
+        "reste"
+      ],
+      "ipa": "/ˈrɛsta/",
+      "categoria": "Cucina e Casa",
+      "tipo": "aggettivo (f.)",
+      "italiano": "acerba, aspra, selvatica",
+      "esempi": [
+        {
+          "dialetto": "Quannu la urpe no rria all'ua, dice che è resta.",
+          "italiano": "Quando la volpe non arriva all'uva, dice che è acerba."
+        }
+      ],
+      "note": "Stessa parola di foje reste (erbe selvatiche); riferita ai frutti vale «acerba / aspra».",
+      "correlate": [
+        "foje-reste",
+        "urpe",
+        "ua"
+      ],
+      "fonte": "Madre (Alessano)",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "numeri-base",
+      "alessanese": "una, doi, tre, quattru…",
+      "varianti": [
+        "cinque",
+        "sei",
+        "sette",
+        "ottu",
+        "nove",
+        "dieci",
+        "vinti",
+        "centu"
+      ],
+      "ipa": "/ˈdoi/, /ˈkwatːru/, /ˈɔtːu/, /ˈvinti/, /ˈtʃɛntu/",
+      "categoria": "Corpo e Numeri",
+      "tipo": "numerali (1–10, 20, 100)",
+      "italiano": "uno/una, due, tre, quattro, cinque, sei, sette, otto, nove, dieci, venti, cento",
+      "esempi": [],
+      "note": "Raccolti con la madre (Alessano): forme come doi, quattru, ottu, vinti, centu seguono fedelmente il vocalismo del Capo di Leuca; da riverificare con Nonna eventuali sfumature (es. unu/una, dece/dieci).",
+      "correlate": [
+        "mutu",
+        "picca"
+      ],
+      "fonte": "Madre (Alessano) · da confermare",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "catta",
+      "alessanese": "catta",
+      "varianti": [],
+      "ipa": "/ˈkatːa/",
+      "categoria": "Persone e Luoghi",
+      "tipo": "sostantivo (f.)",
+      "italiano": "gatta",
+      "esempi": [
+        {
+          "dialetto": "Quannu la catta va allu lardu llassa lu zampinu.",
+          "italiano": "Quando la gatta va al lardo ci lascia lo zampino."
+        }
+      ],
+      "note": "Stessa desonorizzazione iniziale g- → c- vista in caddina (gallina).",
+      "correlate": [
+        "caddina",
+        "urpe",
+        "lardu"
+      ],
+      "fonte": "Madre (Alessano)",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "lardu",
+      "alessanese": "lardu",
+      "varianti": [
+        "zampinu"
+      ],
+      "ipa": "/ˈlardu/, /tsamˈpinu/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo",
+      "italiano": "lardo (zampinu = zampino)",
+      "esempi": [
+        {
+          "dialetto": "Quannu la catta va allu lardu llassa lu zampinu.",
+          "italiano": "Quando la gatta va al lardo ci lascia lo zampino."
+        }
+      ],
+      "note": "Documentati nel proverbio tradizionale sulla tentazione e sulle conseguenze.",
+      "correlate": [
+        "catta",
+        "llassa",
+        "vo"
+      ],
+      "fonte": "Madre (Alessano)",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "luna-stelle-cielu",
+      "alessanese": "luna / stelle / cielu",
+      "varianti": [
+        "acqua",
+        "mare"
+      ],
+      "ipa": "",
+      "categoria": "Meteo",
+      "tipo": "sostantivi",
+      "italiano": "luna, stelle, cielo, acqua, mare",
+      "esempi": [],
+      "note": "Molto vicini all'italiano (normale nel salentino meridionale dove le vocali finali restano chiare); da confermare con Nonna per eventuali varianti locali più strette (es. cielu/celu).",
+      "correlate": [
+        "sule",
+        "ientu",
+        "terra"
+      ],
+      "fonte": "Madre (Alessano) · da confermare",
+      "audio": "",
+      "stato": "da_verificare"
     }
   ]
 }

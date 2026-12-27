@@ -24,7 +24,7 @@
           "idCollegato": "nui"
         },
         {
-          "concetto": "voi (da confermare: vui?)",
+          "concetto": "voi",
           "idCollegato": "vui"
         },
         {
@@ -219,8 +219,8 @@
           "idCollegato": "mmane"
         },
         {
-          "concetto": "giorni della settimana (lun/sab/dom)",
-          "idCollegato": "lunadia"
+          "concetto": "giorni della settimana",
+          "idCollegato": "sciuvadia"
         },
         {
           "concetto": "mesi e stagioni",
@@ -256,8 +256,8 @@
           "idCollegato": "sule"
         },
         {
-          "concetto": "luna / stelle / cielo",
-          "idCollegato": ""
+          "concetto": "luna / stelle / cielo (da confermare)",
+          "idCollegato": "luna-stelle-cielu"
         },
         {
           "concetto": "vento / tramontana / scirocco",
@@ -276,8 +276,8 @@
           "idCollegato": "cisura"
         },
         {
-          "concetto": "toponimi locali (da confermare)",
-          "idCollegato": ""
+          "concetto": "toponimi locali (Tricase, Tiscianu, la Serra…)",
+          "idCollegato": "tiscianu"
         }
       ]
     },
@@ -323,11 +323,11 @@
         },
         {
           "concetto": "occhi / naso / orecchie",
-          "idCollegato": ""
+          "idCollegato": "nasu"
         },
         {
-          "concetto": "numeri da 1 a 20 (e 100)",
-          "idCollegato": ""
+          "concetto": "numeri (da confermare con Nonna)",
+          "idCollegato": "numeri-base"
         },
         {
           "concetto": "colori base (bianco, rosso, nero)",
@@ -339,7 +339,7 @@
         },
         {
           "concetto": "brutto / cattivo",
-          "idCollegato": ""
+          "idCollegato": "bruttu"
         },
         {
           "concetto": "grande / piccolo",

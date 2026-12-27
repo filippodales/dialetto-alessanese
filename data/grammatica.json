@@ -95,13 +95,16 @@
       ]
     },
     {
-      "grafia": "dileguo iniziale (b-, v-, g-)",
+      "grafia": "dileguo di b-, v-, g- (e -v-)",
       "ipa": "∅",
-      "descrizione": "Caduta della consonante iniziale in parole specifiche ad alta frequenza.",
+      "descrizione": "Caduta di b-, v-, g- iniziali e della -v- intervocalica in parole ad alta frequenza.",
       "esempi": [
         "iancu (bianco)",
         "ientu (vento)",
-        "ranne (grande)"
+        "ranne (grande)",
+        "urpe (volpe)",
+        "ua (uva)",
+        "rria (arriva)"
       ]
     },
     {
@@ -114,7 +117,8 @@
         "cisura",
         "sciamu",
         "su sciutu",
-        "se scela"
+        "se scela",
+        "sciuvadia"
       ]
     },
     {
@@ -126,7 +130,8 @@
         "covutu",
         "l'otru giurnu",
         "mutu",
-        "sordi"
+        "sordi",
+        "urpe"
       ]
     },
     {
@@ -189,10 +194,10 @@
     {
       "numero": "03",
       "titolo": "Pronomi, cortesia (signuria), interrogativi e negazione",
-      "spiegazione": "I pronomi soggetto sono ieu, tie (cortesia: signuria), iddu/idda, nui, vui(?), iddi. La negazione è nu (nu sacciu, nu me codda filu), accompagnata da nenzi (niente) e ciuveddi (nessuno).",
+      "spiegazione": "I pronomi soggetto sono ieu, tie (cortesia: signuria), iddu/idda, nui, vui, iddi. La negazione è nu (nu sacciu, nu me codda filu), accompagnata da nenzi (niente) e ciuveddi (nessuno).",
       "esempi": [
         {
-          "dialetto": "ieu · tie / signuria · iddu / idda · nui · vui(?) · iddi",
+          "dialetto": "ieu · tie / signuria · iddu / idda · nui · vui · iddi",
           "italiano": "io · tu / Lei · lui / lei · noi · voi · loro"
         },
         {
@@ -235,24 +240,24 @@
           "stato": "verificato"
         },
         "tie": {
-          "forma": "? (da verificare)",
-          "stato": "da_verificare"
+          "forma": "sinti",
+          "stato": "verificato"
         },
         "iddu / idda": {
           "forma": "ete",
           "stato": "verificato"
         },
         "nui": {
-          "forma": "? (da verificare)",
-          "stato": "da_verificare"
+          "forma": "simu",
+          "stato": "verificato"
         },
-        "vui (?)": {
+        "vui": {
           "forma": "? (da verificare)",
           "stato": "da_verificare"
         },
         "iddi": {
-          "forma": "? (da verificare)",
-          "stato": "da_verificare"
+          "forma": "suntu",
+          "stato": "verificato"
         }
       }
     },
@@ -276,7 +281,7 @@
           "forma": "? (da verificare)",
           "stato": "da_verificare"
         },
-        "vui (?)": {
+        "vui": {
           "forma": "? (da verificare)",
           "stato": "da_verificare"
         },
@@ -303,16 +308,20 @@
           "stato": "verificato"
         },
         "iddu (pass.)": {
-          "forma": "? (da verificare)",
-          "stato": "da_verificare"
+          "forma": "è sciutu",
+          "stato": "verificato"
         },
         "nui (pass.)": {
-          "forma": "? (da verificare)",
-          "stato": "da_verificare"
+          "forma": "simu sciuti",
+          "stato": "verificato"
         },
         "iddi (pass.)": {
-          "forma": "? (da verificare)",
-          "stato": "da_verificare"
+          "forma": "su sciuti",
+          "stato": "verificato"
+        },
+        "iddu (pres.)": {
+          "forma": "va",
+          "stato": "verificato"
         }
       }
     },
@@ -336,7 +345,7 @@
           "forma": "vanimu",
           "stato": "verificato"
         },
-        "vui (?)": {
+        "vui": {
           "forma": "vaniti",
           "stato": "verificato"
         },
@@ -366,7 +375,7 @@
           "forma": "dicimu",
           "stato": "verificato"
         },
-        "vui (?)": {
+        "vui": {
           "forma": "diciti",
           "stato": "verificato"
         },
@@ -396,7 +405,7 @@
           "forma": "cuntamu",
           "stato": "verificato"
         },
-        "vui (?)": {
+        "vui": {
           "forma": "cuntati",
           "stato": "verificato"
         },
@@ -426,7 +435,7 @@
           "forma": "vavimu",
           "stato": "verificato"
         },
-        "vui (?)": {
+        "vui": {
           "forma": "vaviti",
           "stato": "verificato"
         },
@@ -490,7 +499,7 @@
           "forma": "sapimu",
           "stato": "verificato"
         },
-        "vui (?)": {
+        "vui": {
           "forma": "sapiti",
           "stato": "verificato"
         },
@@ -520,7 +529,7 @@
           "forma": "capimu",
           "stato": "verificato"
         },
-        "vui (?)": {
+        "vui": {
           "forma": "capiti",
           "stato": "verificato"
         },
@@ -550,7 +559,7 @@
           "forma": "putimu",
           "stato": "verificato"
         },
-        "vui (?)": {
+        "vui": {
           "forma": "putiti",
           "stato": "verificato"
         },
@@ -580,7 +589,7 @@
           "forma": "damu",
           "stato": "verificato"
         },
-        "vui (?)": {
+        "vui": {
           "forma": "dati",
           "stato": "verificato"
         },
@@ -614,7 +623,7 @@
           "forma": "piamu",
           "stato": "verificato"
         },
-        "vui (?)": {
+        "vui": {
           "forma": "piati",
           "stato": "verificato"
         },
@@ -644,7 +653,7 @@
           "forma": "faticamu",
           "stato": "verificato"
         },
-        "vui (?)": {
+        "vui": {
           "forma": "faticati",
           "stato": "verificato"
         },
@@ -656,7 +665,7 @@
     },
     {
       "verbo": "manciare (mangiare)",
-      "tempo": "Passato remoto",
+      "tempo": "Passato remoto & prossimo",
       "forme": {
         "ieu": {
           "forma": "manciai",
@@ -674,13 +683,17 @@
           "forma": "manciammu",
           "stato": "verificato"
         },
-        "vui (?)": {
+        "vui": {
           "forma": "? (da verificare)",
           "stato": "da_verificare"
         },
         "iddi": {
           "forma": "manciaru? (da confermare)",
           "stato": "da_verificare"
+        },
+        "iddi (pass. pross.)": {
+          "forma": "annu manciatu",
+          "stato": "verificato"
         }
       }
     },
@@ -704,7 +717,7 @@
           "forma": "? (da verificare)",
           "stato": "da_verificare"
         },
-        "vui (?)": {
+        "vui": {
           "forma": "? (da verificare)",
           "stato": "da_verificare"
         },

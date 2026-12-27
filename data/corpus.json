@@ -136,6 +136,30 @@
       "fonte": "Parlante di Alessano",
       "audio": "",
       "stato": "verificato"
+    },
+    {
+      "id": "corpus-urpe-ua",
+      "titolo": "La volpe e l'uva acerba",
+      "contesto": "Proverbio tradizionale · Saggezza popolare",
+      "alessanese": "Quannu la urpe no rria all'ua, dice che è resta.",
+      "italiano": "Quando la volpe non arriva all'uva, dice che è acerba.",
+      "glossa": "quannu [quando] la urpe [la volpe] no [non] rria [arriva] all'ua [all'uva] | dice [dice] che è resta [che è acerba/aspra].",
+      "note": "Concentrato fonetico di Alessano: -nd- → -nn- (quannu), dileguo di v- e rotacismo in urpe (volpe), dileguo di -v- intervocalica in rria (arriva) e ua (uva), aggettivo resta (acerba/selvatica).",
+      "fonte": "Madre (Alessano)",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "corpus-catta-lardu",
+      "titolo": "La gatta al lardo",
+      "contesto": "Proverbio tradizionale · Saggezza popolare",
+      "alessanese": "Quannu la catta va allu lardu, llassa lu zampinu.",
+      "italiano": "Quando la gatta va al lardo, ci lascia lo zampino.",
+      "glossa": "quannu [quando] la catta [la gatta] va [va] allu [al] lardu [lardo] | llassa [lascia] lu [lo] zampinu [zampino].",
+      "note": "Conferma la desonorizzazione g- → c- (catta come caddina), la 3ª sing. va di andare, la preposizione articolata allu e il raddoppiamento iniziale llassa.",
+      "fonte": "Madre (Alessano)",
+      "audio": "",
+      "stato": "verificato"
     }
   ]
 }
