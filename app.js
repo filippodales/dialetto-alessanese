@@ -2,11 +2,8 @@
   "use strict";
 
   const STORAGE_DICT_KEY = "dialetto_alessanese_local_v1";
-  const STORAGE_AI_KEY = "dialetto_alessanese_gemini_key_v1";
   const STORAGE_DYN_Q_KEY = "dialetto_alessanese_dynamic_q_v1";
   const STORAGE_DONE_Q_KEY = "dialetto_alessanese_done_q_v1";
-  const GEMINI_MODEL = "gemini-helium";
-  const GEMINI_THINKING_LEVEL = "high";
 
   const OPEN_QUESTIONS = [
     {
@@ -78,11 +75,9 @@
     baseIpotesi: [],
     dynamicQuestions: [],
     doneQuestions: [],
-    recentConfirmed: [],
     qIndex: 0,
     query: "",
-    view: "parole",
-    busy: false
+    view: "parole"
   };
 
   function esc(str) {
@@ -512,7 +507,7 @@
     return added.length;
   }
 
-  // Moltiplicatore locale istantaneo (zero chiave API): collega i puntini subito dopo ogni input
+  // Moltiplicatore locale istantaneo: collega i puntini subito dopo ogni input
   function localMultiply(savedEntries) {
     if (!savedEntries.length) return 0;
     const generated = [];
@@ -564,17 +559,25 @@
       if (/dd/.test(w)) traits.push("dd");
       if (/^chi|cchi/.test(w)) traits.push("chi");
       if (/nn/.test(w)) traits.push("nn");
+      if (/^c[aou]/.test(w)) traits.push("c_da_g");
       if (/(sopra|sotto|su|giu|fuori|dentro|davanti|dietro|qui|la)/.test(it)) traits.push("spazio");
       if (/(pieno|vuoto|grande|piccolo|caldo|freddo|alto|basso)/.test(it)) traits.push("opposti");
+      if (/(pane|olio|vino|uovo|aglio|coltello|tavola|cucina|mangiare|bere)/.test(it)) traits.push("cucina");
+      if (/(inverno|estate|gennaio|mese|tempo|vento|pioggia|sole|freddo|caldo)/.test(it)) traits.push("tempo");
+      if (/(padre|madre|nonno|nonna|zio|zia|marito|moglie|figlio|figlia|fratello|sorella)/.test(it)) traits.push("famiglia");
 
       for (const ipo of state.baseIpotesi) {
-        const txt = norm(`${ipo.alessanese} ${ipo.italiano} ${ipo.spiegazione || ""} ${(ipo.puntiniCollegati || []).join(" ")}`);
+        const txt = norm(`${ipo.alessanese} ${ipo.italiano} ${ipo.categoria || ""} ${ipo.spiegazione || ""} ${(ipo.puntiniCollegati || []).join(" ")}`);
         const match =
           (traits.includes("spazio") && /(spazi|dietro|davanti|qui|la|susu|sutta)/.test(txt)) ||
           (traits.includes("opposti") && /(oppost|vacante|chinu)/.test(txt)) ||
+          (traits.includes("cucina") && /(cucina|cibo|curteddu|aiu|ovu|fuculare)/.test(txt)) ||
+          (traits.includes("tempo") && /(tempo|stagion|scennaru|mbernu)/.test(txt)) ||
+          (traits.includes("famiglia") && /(famiglia|nonnata|muierata|maritata|vagnona|piccinneddu)/.test(txt)) ||
           (traits.includes("dd") && /dd/.test(norm(ipo.alessanese))) ||
           (traits.includes("chi") && /chi/.test(norm(ipo.alessanese))) ||
-          (traits.includes("nn") && /nn/.test(norm(ipo.alessanese)));
+          (traits.includes("nn") && /nn/.test(norm(ipo.alessanese))) ||
+          (traits.includes("c_da_g") && /(caddu|cattu|g-→c-)/.test(txt));
         if (match && !verifiedNorms.has(norm(ipo.alessanese)) && !state.doneQuestions.includes(ipo.id)) {
           generated.push({
             ...ipo,
@@ -686,19 +689,6 @@
     return lines.join("\n");
   }
 
-  function refreshKeyUi() {
-    const saved = localStorage.getItem(STORAGE_AI_KEY) || "";
-    const sum = document.getElementById("ai-key-summary");
-    const clr = document.getElementById("btn-clear-key");
-    if (saved) {
-      sum.textContent = `Chiave API Gemini attiva (…${saved.slice(-4)}) · elaborazione automatica con ${GEMINI_MODEL} (${GEMINI_THINKING_LEVEL})`;
-      clr.hidden = false;
-    } else {
-      sum.textContent = "Chiave API Gemini (facoltativa · attiva elaborazione e nuove domande automatiche con gemini-helium high)";
-      clr.hidden = true;
-    }
-  }
-
   // ==================== PARSER LOCALE & INTERAZIONE UNICO INPUT ====================
 
   function isQuestionText(raw) {
@@ -751,75 +741,11 @@
     const top = hits.slice(0, 6);
     const lines = top.length
       ? ["Corrispondenze trovate nell'archivio di Alessano:", ...top.map((h) => `• ${h.alessanese} = ${h.italiano}`)]
-      : ["Non trovo corrispondenze dirette nel dizionario per questa richiesta."];
-    lines.push("Inserisci una chiave Gemini nelle impostazioni qui sotto per risposte complete e traduzioni automatiche, oppure copia il prompt pronto.");
+      : ["Non trovo ancora questa parola nell'archivio di Alessano. Puoi chiederla su WhatsApp oppure aggiungerla direttamente qui!"];
     showFeedback(
       lines.join("\n"),
-      `<button type="button" class="btn-link" data-copy-ai-prompt="${esc(raw)}">Copia prompt pronto per IA</button>
-       <button type="button" class="btn-link" data-open-settings="1">Imposta chiave Gemini</button>`
+      `<button type="button" class="btn-link" data-copy-ai-prompt="${esc(raw)}">Copia contesto archivio</button>`
     );
-  }
-
-  async function callGeminiUnderlying(userText, activeCard) {
-    const key = localStorage.getItem(STORAGE_AI_KEY) || "";
-    if (!key) return null;
-
-    const existingList = allEntries().map((e) => e.alessanese).join(", ");
-    const cardCtx = activeCard
-      ? `DOMANDA ATTUALMENTE VISIBILE ALL'UTENTE:\n- modo: ${activeCard.modo}\n- testo: ${activeCard.domanda}\n- alessanese ipotizzato: ${activeCard.alessanese || ""}\n- italiano: ${activeCard.italiano || activeCard.concetto || ""}\n`
-      : "Nessuna domanda attiva.\n";
-
-    const prompt =
-      `${cardCtx}\n` +
-      `INPUT DELL'UTENTE:\n«${userText}»\n\n` +
-      `COMPITO (motore sottostante del dizionario di Alessano):\n` +
-      `1. Capisci l'intento dell'utente: può aver confermato o corretto la domanda visibile, risposto a una domanda aperta, fornito 1 o più parole/correzioni libere, oppure chiesto una traduzione/spiegazione.\n` +
-      `2. Estrai in "vociDaSalvare" TUTTE le parole o espressioni nuove/corrette fornite dall'utente (solo forme autentiche che l'utente ha confermato/fornito).\n` +
-      `3. Imposta "chiudiCardCorrente": true se l'utente ha risposto/confermato/corretto la domanda visibile, false se ha scritto qualcosa di scollegato o ha fatto una domanda.\n` +
-      `4. MOLTIPLICA LA CONOSCENZA: collega i puntini tra ciò che l'utente ha appena scritto e l'intero archivio (leggi fonetiche, serie chiuse, verbi, famiglia, opposti, collocazioni) e genera 3 o 4 "nuoveDomande" (mix di modo "conferma" e modo "aperta") NON presenti tra le parole già esistenti (${existingList}).\n` +
-      `5. Scrivi in "risposta" un messaggio breve, chiaro e utile in italiano (se ha fatto una domanda rispondi bene usando solo forme alessanesi; se ha dato nuove parole riassumi cosa hai salvato e collegato).\n\n` +
-      `Rispondi SOLO in JSON valido:\n` +
-      `{"risposta":"...","chiudiCardCorrente":true,"vociDaSalvare":[{"alessanese":"...","italiano":"...","categoria":"...","tipo":"...","esempio":"...","note":"..."}],"nuoveDomande":[{"modo":"conferma","alessanese":"...","italiano":"...","domanda":"Ad Alessano si dice «...» per dire «...»?","suggerimento":"...","esempio":"...","puntiniCollegati":["...","..."],"categoria":"...","tipo":"..."}]}`;
-
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: buildAiMarkdown() }] },
-          contents: [{ role: "user", parts: [{ text: prompt }] }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            thinkingConfig: { thinkingLevel: GEMINI_THINKING_LEVEL }
-          }
-        })
-      }
-    );
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
-    const txt = data.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || "{}";
-    return JSON.parse(txt);
-  }
-
-  async function maybeBackgroundMultiply() {
-    const key = localStorage.getItem(STORAGE_AI_KEY) || "";
-    if (!key || state.recentConfirmed.length < 3 || state.busy) return;
-    const batch = state.recentConfirmed.splice(0, 3);
-    try {
-      const summary = batch.map((e) => `${e.alessanese} = ${e.italiano}`).join("; ");
-      const parsed = await callGeminiUnderlying(`Ho appena confermato queste parole: ${summary}. Genera nuove domande collegate.`, null);
-      if (parsed?.nuoveDomande?.length) {
-        const added = pushDynamicQuestions(parsed.nuoveDomande);
-        if (added) {
-          persistLocal();
-          renderContribute();
-          toast(`Elaborate ${added} nuove domande collegate!`);
-        }
-      }
-    } catch {
-      // Silenzioso: non interrompe mai il flusso
-    }
   }
 
   function confirmCurrentCard(correctedWord = "") {
@@ -844,60 +770,22 @@
 
     state.doneQuestions.push(q.id);
     const addedQ = entry ? localMultiply([entry]) : 0;
-    if (entry) state.recentConfirmed.push(entry);
     persistLocal();
 
     state.qIndex = 0;
     renderAll();
     const suffix = addedQ ? ` · +${addedQ} nuove domande` : "";
     toast(wasFixed ? `Salvata forma vera «${finalWord}»${suffix}` : `Confermata «${finalWord}»${suffix}`);
-    maybeBackgroundMultiply();
   }
 
-  async function handleSingleInput() {
+  function handleSingleInput() {
     const input = document.getElementById("main-input");
     const raw = input.value.trim();
-    if (!raw || state.busy) return;
+    if (!raw) return;
 
     const queue = buildQuestionQueue();
     const activeCard = queue.length ? queue[state.qIndex] : null;
-    const key = localStorage.getItem(STORAGE_AI_KEY) || "";
 
-    // Se la chiave Gemini è presente, lascia elaborare l'intero input al motore sottostante Gemini Helium
-    if (key) {
-      state.busy = true;
-      const btn = document.getElementById("btn-submit");
-      btn.disabled = true;
-      btn.textContent = "Elaboro…";
-      try {
-        const parsed = await callGeminiUnderlying(raw, activeCard);
-        const saved = [];
-        for (const v of parsed?.vociDaSalvare || []) {
-          const s = upsertLocalEntry(v);
-          if (s) saved.push(s);
-        }
-        if (parsed?.chiudiCardCorrente && activeCard) {
-          state.doneQuestions.push(activeCard.id);
-        }
-        const addedFromAi = pushDynamicQuestions(parsed?.nuoveDomande || []);
-        const addedLocal = addedFromAi ? 0 : localMultiply(saved);
-        persistLocal();
-        input.value = "";
-        state.qIndex = 0;
-        renderAll();
-        const extraNote = addedFromAi + addedLocal > 0 ? `\n(+${addedFromAi + addedLocal} nuove domande generate dai collegamenti)` : "";
-        showFeedback(`${parsed?.risposta || "Salvato e collegato nell'archivio."}${extraNote}`);
-        return;
-      } catch (err) {
-        showFeedback(`Errore Gemini (${err.message}) — salvo comunque in locale.`);
-      } finally {
-        state.busy = false;
-        btn.disabled = false;
-        btn.textContent = "Invia";
-      }
-    }
-
-    // Modalità locale (senza chiave API): smart intent + parser + moltiplicatore locale
     if (isQuestionText(raw)) {
       localAnswerQuestion(raw);
       return;
@@ -1125,7 +1013,7 @@
     document.getElementById("input-feedback").addEventListener("click", (e) => {
       const cpAi = e.target.closest("[data-copy-ai-prompt]");
       if (cpAi) {
-        return copy(`${buildAiMarkdown()}\n\n---\nRICHIESTA:\n${cpAi.dataset.copyAiPrompt}`, "Prompt copiato!");
+        return copy(`${buildAiMarkdown()}\n\n---\nRICHIESTA:\n${cpAi.dataset.copyAiPrompt}`, "Contesto copiato!");
       }
       const cpMult = e.target.closest("[data-copy-mult-prompt]");
       if (cpMult) {
@@ -1134,27 +1022,9 @@
           "Prompt copiato!"
         );
       }
-      if (e.target.closest("[data-open-settings]")) {
-        const det = document.getElementById("block-settings");
-        det.open = true;
-        document.getElementById("ai-key-input").focus();
-      }
     });
 
-    // Impostazioni & Backup
-    document.getElementById("btn-save-key").addEventListener("click", () => {
-      const v = document.getElementById("ai-key-input").value.trim();
-      if (!v) return toast("Inserisci una chiave valida.");
-      localStorage.setItem(STORAGE_AI_KEY, v);
-      document.getElementById("ai-key-input").value = "";
-      refreshKeyUi();
-      toast("Chiave Gemini attiva!");
-    });
-    document.getElementById("btn-clear-key").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_AI_KEY);
-      refreshKeyUi();
-      toast("Chiave rimossa.");
-    });
+    // Salvataggi locali & Backup
 
     document.getElementById("local-list").addEventListener("click", (e) => {
       const del = e.target.closest("[data-del-local]");
@@ -1264,7 +1134,6 @@
     state.baseIpotesi = (loaded.ipotesi || {}).ipotesi || [];
 
     bindEvents();
-    refreshKeyUi();
     renderAll();
     predictVerb("scasciare");
     handleHash();

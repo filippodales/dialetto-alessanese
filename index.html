@@ -185,25 +185,14 @@
       </div>
 
       <details class="accordion" id="block-settings">
-        <summary>Impostazioni IA (Gemini Helium), salvataggi locali (<span id="local-count">0</span>) e backup</summary>
+        <summary>Salvataggi locali (<span id="local-count">0</span>) e backup archivio</summary>
         <div class="accordion-body">
-          <div class="settings-group">
-            <label class="settings-label" for="ai-key-input" id="ai-key-summary">
-              Chiave API Gemini (facoltativa · attiva elaborazione e nuove domande automatiche con gemini-helium high)
-            </label>
-            <div class="inline-row">
-              <input type="password" id="ai-key-input" placeholder="Incolla chiave API (AIza…)" autocomplete="off" />
-              <button type="button" class="btn-primary btn-sm" id="btn-save-key">Salva</button>
-              <button type="button" class="btn-ghost btn-sm" id="btn-clear-key" hidden>Rimuovi</button>
-            </div>
-          </div>
-
-          <div id="local-section" hidden style="margin-top: 16px;">
+          <div id="local-section" hidden>
             <p class="settings-label">Voci aggiunte o confermate su questo dispositivo</p>
             <div id="local-list" class="local-list"></div>
           </div>
 
-          <div class="settings-group" style="margin-top: 16px;">
+          <div class="settings-group" style="margin-top: 10px;">
             <p class="settings-label">Esporta archivio (<span id="missing-count">0</span> concetti base ancora da coprire)</p>
             <div class="btn-row" style="margin-top: 6px;">
               <button type="button" class="btn-primary btn-sm" id="btn-dl-dict">Scarica dizionario.json</button>
