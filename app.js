@@ -3,41 +3,42 @@
 
   const STORAGE_DICT_KEY = "dialetto_alessanese_local_v1";
   const STORAGE_CORPUS_KEY = "dialetto_alessanese_corpus_v1";
+  const STORAGE_AI_KEY = "dialetto_alessanese_gemini_key_v1";
   const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
   const NONNA_QUESTIONS = [
     {
       id: "q-numeri",
-      categoria: "Numeri (mancanti!)",
+      categoria: "Numeri",
       domanda: "Nonna, come si conta da 1 a 10 (e 20, 100) nel dialetto stretto di Alessano?",
-      suggerimento: "Puoi contarli tranquillamente in un messaggio vocale su WhatsApp!",
+      suggerimento: "Puoi contarli direttamente in un messaggio vocale su WhatsApp!",
       prefillIt: "numeri da 1 a 10",
       prefillCat: "Corpo e Numeri",
       prefillTipo: "numerale"
     },
     {
       id: "q-giorni-mesi",
-      categoria: "Giorni e Mesi",
-      domanda: "Abbiamo già «lunadia», «sabbutu» e «duminaca». Come si dicono martedì, mercoledì, giovedì, venerdì e i mesi/stagioni?",
-      suggerimento: "Anche solo i 4 giorni che mancano o le stagioni (inverno, primavera, estate, autunno)!",
-      prefillIt: "giorni della settimana / mesi / stagioni",
+      categoria: "Giorni e Stagioni",
+      domanda: "Abbiamo già «lunadia», «sabbutu» e «duminaca». Come si dicono martedì, mercoledì, giovedì, venerdì e le stagioni?",
+      suggerimento: "Anche solo i 4 giorni che mancano o le 4 stagioni!",
+      prefillIt: "giorni della settimana / stagioni",
       prefillCat: "Tempo",
       prefillTipo: "sostantivo"
     },
     {
       id: "q-toponimi",
-      categoria: "Conferma nomi dei paesi",
-      domanda: "Come si pronunciano davvero in alessanese Alessano, Montesardo, Tricase, Corsano, Marina Serra e Novaglie?",
-      suggerimento: "Abbiamo segnato come ipotesi: Muntasardu, Cicase, Cursanu, a Serra, Nuvaie — sono giusti?",
-      prefillIt: "nomi dialettali dei paesi del Capo di Leuca",
+      categoria: "Nomi dei paesi",
+      domanda: "Come si pronunciano davvero ad Alessano: Montesardo, Tricase, Corsano, Marina Serra e Novaglie?",
+      suggerimento: "Ipotesi da confermare: Muntasardu, Cicase, Cursanu, a Serra, Nuvaie.",
+      prefillIt: "toponimi del Capo di Leuca",
       prefillCat: "Persone e Luoghi",
       prefillTipo: "toponimo"
     },
     {
       id: "q-conferme-verbi",
-      categoria: "Conferme grammaticali",
+      categoria: "Conferme verbi",
       domanda: "Si dice «vui» o «ui» per «voi»? E come si dice «tu sei, noi siamo, loro sono» e «ieri hanno mangiato»?",
-      suggerimento: "Sappiamo già «ieu su» e «iddu ete», e «manciai, manciasti, manciò, manciammu».",
+      suggerimento: "Sappiamo già «ieu su», «iddu ete» e «manciai, manciasti, manciò, manciammu».",
       prefillIt: "voi / verbo essere / passato remoto",
       prefillCat: "Verbi",
       prefillTipo: "verbo"
@@ -46,17 +47,17 @@
       id: "q-scire-passato",
       categoria: "Verbi al passato",
       domanda: "Sappiamo già «ieri su sciutu alla cisura». Come si dice «ieri è andato», «siamo andati» e «sono andati»?",
-      suggerimento: "Dille come le diresti parlando di tuo fratello o dei vicini!",
+      suggerimento: "Dille come le diresti parlando in famiglia.",
       prefillIt: "è andato / siamo andati / sono andati",
       prefillCat: "Verbi",
-      prefillTipo: "verbo (andare · passato)"
+      prefillTipo: "verbo"
     },
     {
-      id: "q-aggettivi-opposti",
-      categoria: "Aggettivi mancanti",
-      domanda: "Abbiamo già «beddu, bonu, ranne, piccinnu, novu». Come si dicono «brutto, cattivo, vecchio, giovane»?",
-      suggerimento: "Gli aggettivi opposti servono tantissimo per completare la mappa della lingua!",
-      prefillIt: "brutto / cattivo / vecchio / giovane",
+      id: "q-aggettivi",
+      categoria: "Aggettivi",
+      domanda: "Abbiamo già «beddu, bonu, ranne, piccinnu, novu, vecchia». Come si dicono «brutto, cattivo, giovane»?",
+      suggerimento: "Anche dentro una frasetta corta.",
+      prefillIt: "brutto / cattivo / giovane",
       prefillCat: "Frasi e Modi di dire",
       prefillTipo: "aggettivo"
     },
@@ -64,7 +65,7 @@
       id: "q-viso-cielo",
       categoria: "Corpo e Cielo",
       domanda: "Come si dicono «occhi, naso, orecchie» e «luna, stelle, cielo, acqua, mare» ad Alessano?",
-      suggerimento: "Abbiamo già capu, mucca, mani, pedi, core, spadda e sule, terra, petra, focu!",
+      suggerimento: "Abbiamo già capu, mucca, mani, pedi, core, spadda e sule, terra, petra, focu.",
       prefillIt: "occhi / naso / luna / stelle / mare",
       prefillCat: "Corpo e Numeri",
       prefillTipo: "sostantivo"
@@ -72,18 +73,18 @@
     {
       id: "q-oggetti-vecchi",
       categoria: "Memoria viva",
-      domanda: "Oltre al «tiraturu» (cassetto) e alla «banca» (tavola), quali parole antiche di casa o campagna ricordi?",
-      suggerimento: "Attrezzi da campagna, vestiti, pentole, giochi di quando eri bambina!",
-      prefillIt: "parola antica di Alessano",
+      domanda: "Oltre a «tiraturu» (cassetto) e «banca» (tavola), quali parole antiche di casa o campagna ricordi?",
+      suggerimento: "Attrezzi, pentole, vestiti, giochi di una volta.",
+      prefillIt: "parola tradizionale di Alessano",
       prefillCat: "Cucina e Casa",
       prefillTipo: "sostantivo"
     },
     {
-      id: "q-proverbi-racconto",
-      categoria: "Racconto libero (Audio)",
-      domanda: "Raccontami in 30 secondi con un vocale un altro proverbio di Alessano o com'era una domenica quando eri giovane!",
-      suggerimento: "Un vocale naturale vale oro: conserva per sempre l'accento e il ritmo veri di Alessano.",
-      prefillIt: "proverbio o racconto in alessanese",
+      id: "q-racconto",
+      categoria: "Racconto vocale",
+      domanda: "Raccontami in 30 secondi con un vocale un altro proverbio o com'era una domenica ad Alessano da giovane!",
+      suggerimento: "La tua voce conserva pronuncia e cadenza meglio di qualunque pagina scritta.",
+      prefillIt: "proverbio o racconto",
       prefillCat: "Frasi e Modi di dire",
       prefillTipo: "proverbio"
     }
@@ -98,18 +99,20 @@
     baseCorpus: [],
     localCorpus: [],
     checklist: null,
+    sources: [],
     query: "",
     dir: "all",
-    status: "all",
+    onlyPending: false,
     category: "Tutte",
     letter: "ALL",
-    mapFilter: "all",
-    featuredId: null,
+    mapFilter: "missing",
     nonnaIndex: 0,
-    nonnaView: "single"
+    nonnaView: "single",
+    activeSub: "nonna",
+    aiMode: "translate"
   };
 
-  // ==================== UTILITIES ====================
+  // ==================== UTILS ====================
 
   function escapeHtml(str) {
     return String(str ?? "")
@@ -130,11 +133,7 @@
   }
 
   function slugify(str) {
-    return (
-      normalize(str)
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "") || `voce-${Date.now()}`
-    );
+    return normalize(str).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || `voce-${Date.now()}`;
   }
 
   function firstLetter(word) {
@@ -158,32 +157,25 @@
     return Array.from(map.values());
   }
 
-  function showToast(message) {
+  function showToast(msg) {
     const el = document.getElementById("toast");
-    el.textContent = message;
+    el.textContent = msg;
     el.hidden = false;
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => {
-      el.hidden = true;
-    }, 2800);
+    showToast._t = setTimeout(() => { el.hidden = true; }, 2600);
   }
 
-  function loadStorage(key) {
+  function loadStorage(key, fallback = []) {
     try {
       const raw = localStorage.getItem(key);
-      const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
+      return raw ? JSON.parse(raw) : fallback;
     } catch {
-      return [];
+      return fallback;
     }
   }
 
-  function saveStorage(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch {
-      showToast("Impossibile salvare nel browser.");
-    }
+  function saveStorage(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
   }
 
   function buildWhatsAppUrl(text) {
@@ -217,13 +209,14 @@
     }
   }
 
-  // ==================== CHECKLIST COVERAGE ====================
+  // ==================== CHECKLIST ====================
 
   function isChecklistItemCovered(item, entryMap, entries) {
     if (item.idCollegato && entryMap.has(item.idCollegato)) {
       const e = entryMap.get(item.idCollegato);
       return e.stato === "verificato" ? e : null;
     }
+    if (item.idCollegato) return null;
     const tokens = normalize(item.concetto)
       .split(/[\/,()]+/)
       .map((t) => t.trim())
@@ -254,7 +247,7 @@
     return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
   }
 
-  // ==================== DICTIONARY ====================
+  // ==================== DIZIONARIO ====================
 
   function matchesQuery(entry, normQ) {
     if (!normQ) return true;
@@ -280,7 +273,7 @@
   function getFilteredEntries() {
     const normQ = normalize(state.query);
     return allEntries().filter((entry) => {
-      if (state.status !== "all" && entry.stato !== state.status) return false;
+      if (state.onlyPending && entry.stato === "verificato") return false;
       if (state.category !== "Tutte" && entry.categoria !== state.category) return false;
       if (state.letter !== "ALL" && firstLetter(entry.alessanese) !== state.letter) return false;
       return matchesQuery(entry, normQ);
@@ -291,101 +284,60 @@
     return (
       state.query.trim() !== "" ||
       state.dir !== "all" ||
-      state.status !== "all" ||
+      state.onlyPending ||
       state.category !== "Tutte" ||
       state.letter !== "ALL"
     );
   }
 
-  function renderStats() {
+  function renderHeaderMeta() {
     const entries = allEntries();
-    const corpus = allCorpus();
+    const pending = entries.filter((e) => e.stato !== "verificato").length;
+    const corpusCount = allCorpus().length;
     const cov = computeChecklistStats();
 
-    document.getElementById("stat-voci").textContent = String(entries.length);
-    document.getElementById("stat-corpus").textContent = String(corpus.length);
-    document.getElementById("stat-copertura").textContent = `${cov.pct}%`;
+    document.getElementById("site-meta").textContent =
+      `Alessano (LE) · ${entries.length} voci · ${corpusCount} testi · ${cov.pct}% mappa base`;
+    document.getElementById("pending-count").textContent = String(pending);
+    document.getElementById("subtab-map-pct").textContent = `${cov.pct}%`;
 
     const totalLocal = state.localEntries.length + state.localCorpus.length;
     document.getElementById("local-count").textContent = String(totalLocal);
-    document.getElementById("export-local-count").textContent = String(state.localEntries.length);
-    document.getElementById("export-corpus-count").textContent = String(state.localCorpus.length);
     document.getElementById("local-banner").hidden = totalLocal === 0;
   }
 
-  function renderCategories() {
+  function renderCategorySelect() {
     const entries = allEntries();
     const counts = new Map();
     for (const e of entries) counts.set(e.categoria, (counts.get(e.categoria) || 0) + 1);
-    const cats = ["Tutte", ...Array.from(counts.keys()).sort((a, b) => a.localeCompare(b, "it"))];
-    document.getElementById("category-bar").innerHTML = cats
-      .map((cat) => {
-        const count = cat === "Tutte" ? entries.length : counts.get(cat) || 0;
-        const active = state.category === cat ? "is-active" : "";
-        return `<button type="button" class="cat-pill ${active}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)} (${count})</button>`;
-      })
-      .join("");
+    const cats = Array.from(counts.keys()).sort((a, b) => a.localeCompare(b, "it"));
+    const select = document.getElementById("category-select");
+    select.innerHTML =
+      `<option value="Tutte">Tutte (${entries.length})</option>` +
+      cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)} (${counts.get(c)})</option>`).join("");
+    select.value = state.category;
   }
 
   function renderAlphaBar() {
     const lettersPresent = new Set(allEntries().map((e) => firstLetter(e.alessanese)));
     const allBtn = `<button type="button" class="alpha-btn ${state.letter === "ALL" ? "is-active" : ""}" data-letter="ALL">Tutte</button>`;
-    const letterBtns = ALPHABET.map((ch) => {
+    const btns = ALPHABET.map((ch) => {
       const present = lettersPresent.has(ch);
       const active = state.letter === ch ? "is-active" : "";
       return `<button type="button" class="alpha-btn ${active}" data-letter="${ch}" ${present ? "" : "disabled"}>${ch}</button>`;
     }).join("");
-    document.getElementById("alpha-bar").innerHTML = allBtn + letterBtns;
-  }
-
-  function pickDailyWord() {
-    const verified = allEntries().filter((e) => e.stato === "verificato");
-    if (!verified.length) return null;
-    if (state.featuredId) {
-      const found = verified.find((e) => e.id === state.featuredId);
-      if (found) return found;
-    }
-    const daySeed = Math.floor(Date.now() / 86400000);
-    const chosen = verified[daySeed % verified.length];
-    state.featuredId = chosen.id;
-    return chosen;
-  }
-
-  function renderFeatured() {
-    const card = document.getElementById("featured-card");
-    if (hasActiveFilters()) {
-      card.hidden = true;
-      return;
-    }
-    const word = pickDailyWord();
-    if (!word) {
-      card.hidden = true;
-      return;
-    }
-    card.hidden = false;
-    const firstEx = word.esempi && word.esempi[0];
-    document.getElementById("featured-body").innerHTML = `
-      <div>
-        <div class="entry-head-line">
-          <p class="featured-word">${escapeHtml(word.alessanese)}</p>
-          ${word.ipa ? `<span class="ipa-chip">${escapeHtml(word.ipa)}</span>` : ""}
-        </div>
-        <p class="featured-it">${escapeHtml(word.italiano)}</p>
-        ${firstEx ? `<p class="featured-quote">«${escapeHtml(firstEx.dialetto)}» — ${escapeHtml(firstEx.italiano)}</p>` : ""}
-      </div>
-      <button type="button" class="btn-secondary btn-sm" data-jump-id="${escapeHtml(word.id)}">Vai alla scheda</button>
-    `;
+    document.getElementById("alpha-bar").innerHTML = allBtn + btns;
   }
 
   function buildEntryCardHtml(entry, isPreview = false) {
     const variantsHtml =
       entry.varianti && entry.varianti.length
-        ? `<p class="entry-variants">Anche: <strong>${entry.varianti.map(escapeHtml).join(", ")}</strong></p>`
+        ? `<p class="entry-variants">${entry.varianti.map(escapeHtml).join(" · ")}</p>`
         : "";
 
-    let badgeHtml = `<span class="status-badge status-badge--ok">Verificato · Alessano</span>`;
+    let badgeHtml = "";
     if (entry._local) {
-      badgeHtml = `<span class="status-badge status-badge--local">Bozza locale</span>`;
+      badgeHtml = `<span class="status-badge status-badge--local">Locale</span>`;
     } else if (entry.stato !== "verificato") {
       badgeHtml = `<span class="status-badge status-badge--pending">Da confermare</span>`;
     }
@@ -395,8 +347,7 @@
         ? `<div class="entry-examples">
             ${entry.esempi
               .map(
-                (ex) => `
-                <p class="example-item">
+                (ex) => `<p class="example-item">
                   <span class="example-dial">«${escapeHtml(ex.dialetto)}»</span>
                   ${ex.italiano ? `<span class="example-it">${escapeHtml(ex.italiano)}</span>` : ""}
                 </p>`
@@ -410,21 +361,21 @@
       : "";
 
     const noteHtml = entry.note ? `<p class="entry-note">${escapeHtml(entry.note)}</p>` : "";
-    const sourceHtml = entry.fonte ? `<p class="entry-source">Fonte: ${escapeHtml(entry.fonte)}</p>` : "";
 
     const relatedHtml =
       !isPreview && entry.correlate && entry.correlate.length
         ? `<div class="related-chips">
             ${entry.correlate
-              .map((rel) => `<button type="button" class="related-chip" data-related="${escapeHtml(rel)}">→ ${escapeHtml(rel)}</button>`)
+              .slice(0, 4)
+              .map((rel) => `<button type="button" class="related-chip" data-related="${escapeHtml(rel)}">${escapeHtml(rel)}</button>`)
               .join("")}
           </div>`
         : "<div></div>";
 
     const actionsHtml = !isPreview
       ? `<div class="entry-actions">
-          <button type="button" class="icon-btn" data-copy-id="${escapeHtml(entry.id)}" title="Copia link diretto">Link</button>
-          <button type="button" class="icon-btn" data-wa-id="${escapeHtml(entry.id)}" title="Condividi su WhatsApp">WhatsApp</button>
+          <button type="button" class="icon-btn" data-copy-id="${escapeHtml(entry.id)}">Link</button>
+          <button type="button" class="icon-btn" data-wa-id="${escapeHtml(entry.id)}">WhatsApp</button>
         </div>`
       : "";
 
@@ -440,15 +391,11 @@
           </div>
           ${badgeHtml}
         </div>
-        <div class="entry-tags">
-          <span class="tag-pill">${escapeHtml(entry.categoria || "Frasi e Modi di dire")}</span>
-          ${entry.tipo ? `<span class="tag-pill tag-pill--type">${escapeHtml(entry.tipo)}</span>` : ""}
-        </div>
-        <p class="entry-translation">${escapeHtml(entry.italiano || "Traduzione in italiano…")}</p>
+        <div class="entry-meta-line">${escapeHtml(entry.categoria || "")}${entry.tipo ? ` · ${escapeHtml(entry.tipo)}` : ""}</div>
+        <p class="entry-translation">${escapeHtml(entry.italiano || "Traduzione…")}</p>
         ${audioHtml}
         ${examplesHtml}
         ${noteHtml}
-        ${sourceHtml}
         ${!isPreview ? `<div class="entry-footer">${relatedHtml}${actionsHtml}</div>` : ""}
       </article>
     `;
@@ -463,45 +410,70 @@
 
     document.getElementById("results-count").textContent =
       filtered.length === total
-        ? `${total} voci nell'archivio di Alessano`
-        : `${filtered.length} ${filtered.length === 1 ? "voce trovata" : "voci trovate"} su ${total}`;
+        ? `${total} voci`
+        : `${filtered.length} di ${total} voci`;
 
     if (!filtered.length) {
       grid.innerHTML = "";
       empty.hidden = false;
-      const qText = state.query.trim();
-      document.getElementById("empty-state-text").textContent = qText
-        ? `«${qText}» non è ancora nell'archivio. Puoi aggiungerla o chiederla a tua nonna!`
-        : "Nessuna voce corrisponde ai filtri selezionati.";
+      const q = state.query.trim();
+      document.getElementById("empty-state-text").textContent = q
+        ? `«${q}» non è ancora nel dizionario.`
+        : "Nessuna voce corrisponde ai filtri.";
       return;
     }
 
     empty.hidden = true;
-    grid.innerHTML = filtered.map((entry) => buildEntryCardHtml(entry, false)).join("");
+    grid.innerHTML = filtered.map((e) => buildEntryCardHtml(e, false)).join("");
   }
 
-  // ==================== FONETICA & GRAMMATICA ====================
+  // ==================== GRAMMATICA & LIVE PATTERN COUNTS ====================
+
+  function computeLivePatternEvidence(row, verifiedEntries) {
+    const g = row.grafia.toLowerCase();
+    let matches = [];
+    if (g === "dd") {
+      matches = verifiedEntries.filter((e) => /dd/.test(normalize(e.alessanese)));
+    } else if (g.startsWith("-o")) {
+      matches = verifiedEntries.filter((e) => ["vo", "sto", "dare", "manciare"].includes(e.id));
+    } else if (g.startsWith("chi-")) {
+      matches = verifiedEntries.filter((e) => /(^|\s)c?chi/.test(normalize(e.alessanese)));
+    } else if (g.startsWith("-nn-")) {
+      matches = verifiedEntries.filter((e) => /nn/.test(normalize(e.alessanese)));
+    } else if (g.startsWith("j / i")) {
+      matches = verifiedEntries.filter((e) => ["voju", "oiu", "foje-reste", "muierama", "fia", "fima", "piare"].includes(e.id));
+    } else if (g.startsWith("ie ")) {
+      matches = verifiedEntries.filter((e) => ["mieru", "ientu", "petra", "terra", "pedi", "focu", "core", "novu", "omu", "notte", "bonu", "fore", "scola", "tronu"].includes(e.id));
+    } else if (g.startsWith("l + cons")) {
+      matches = verifiedEntries.filter((e) => ["furmine", "sordi", "covutu", "l-otru-giurnu", "mutu"].includes(e.id));
+    } else if (g.startsWith("r + t")) {
+      matches = verifiedEntries.filter((e) => ["sirma", "sorma", "mucca"].includes(e.id));
+    }
+    return matches.length;
+  }
 
   function renderGrammar() {
     if (!state.grammar) return;
+    const verified = allEntries().filter((e) => e.stato === "verificato");
 
     document.getElementById("ipa-tbody").innerHTML = (state.grammar.fonetica || [])
-      .map(
-        (row) => `
-        <tr>
-          <td><strong>${escapeHtml(row.grafia)}</strong></td>
-          <td><span class="ipa-chip">${escapeHtml(row.ipa)}</span></td>
-          <td>${escapeHtml(row.descrizione)}</td>
-          <td>${(row.esempi || []).map((e) => `<code>${escapeHtml(e)}</code>`).join(" ")}</td>
-        </tr>`
-      )
+      .map((row) => {
+        const count = computeLivePatternEvidence(row, verified);
+        const countPill = count > 0 ? `<span class="count-pill">${count} voci</span>` : "";
+        return `
+          <tr>
+            <td><strong>${escapeHtml(row.grafia)}</strong></td>
+            <td><span class="ipa-chip">${escapeHtml(row.ipa)}</span></td>
+            <td>${escapeHtml(row.descrizione)}</td>
+            <td>${countPill}${(row.esempi || []).slice(0, 6).map((e) => `<code>${escapeHtml(e)}</code>`).join(" ")}</td>
+          </tr>`;
+      })
       .join("");
 
     document.getElementById("syntax-grid").innerHTML = (state.grammar.regoleSintassi || [])
       .map(
         (r) => `
-        <article class="grammar-card">
-          <span class="grammar-num">${escapeHtml(r.numero)}</span>
+        <article class="syntax-card">
           <h3>${escapeHtml(r.titolo)}</h3>
           <p>${escapeHtml(r.spiegazione)}</p>
           <ul class="example-list">
@@ -513,15 +485,17 @@
       )
       .join("");
 
-    document.getElementById("paradigms-grid").innerHTML = (state.grammar.paradigmi || [])
+    const paradigms = state.grammar.paradigmi || [];
+    document.getElementById("paradigms-count").textContent = String(paradigms.length);
+    document.getElementById("paradigms-grid").innerHTML = paradigms
       .map((p) => {
         const rows = Object.entries(p.forme || {})
           .map(([pron, obj]) => {
-            const valHtml =
+            const val =
               obj.stato === "verificato"
                 ? `<span class="paradigm-val--ok">${escapeHtml(obj.forma)}</span>`
-                : `<button type="button" class="paradigm-val--missing" data-ask-paradigm="${escapeHtml(`${p.verbo} — ${p.tempo} (${pron})`)}">${escapeHtml(obj.forma)}</button>`;
-            return `<div class="paradigm-row"><span class="paradigm-pron">${escapeHtml(pron)}</span>${valHtml}</div>`;
+                : `<button type="button" class="paradigm-val--missing" data-ask-paradigm="${escapeHtml(`${p.verbo} (${p.tempo} · ${pron})`)}">? chiedi</button>`;
+            return `<div class="paradigm-row"><span class="paradigm-pron">${escapeHtml(pron)}</span>${val}</div>`;
           })
           .join("");
         return `
@@ -535,10 +509,10 @@
 
     document.getElementById("timeline-container").innerHTML = (state.grammar.lineaTempo || [])
       .map(
-        (step) => `
-        <div class="timeline-step ${step.presente ? "timeline-step--now" : ""}">
-          <span class="tl-word">${escapeHtml(step.alessanese)}</span>
-          <span class="tl-it">${escapeHtml(step.italiano)}</span>
+        (s) => `
+        <div class="timeline-step ${s.presente ? "timeline-step--now" : ""}">
+          <span class="tl-word">${escapeHtml(s.alessanese)}</span>
+          <span class="tl-it">${escapeHtml(s.italiano)}</span>
         </div>`
       )
       .join("");
@@ -556,37 +530,98 @@
       .join("");
   }
 
-  // ==================== CORPUS & PARLATO ====================
+  function predictRegularVerb(raw) {
+    const out = document.getElementById("pred-verb-output");
+    const verb = normalize(raw).replace(/[^a-z']/g, "");
+    if (!verb || !verb.endsWith("are") || verb.length < 5) {
+      out.innerHTML = `<p class="tiny-note">Inserisci un verbo alessanese in <code>-are</code> (es. <em>scasciare, spriculare, buccare, ssettare</em>).</p>`;
+      return;
+    }
 
-  function renderCorpus() {
-    const items = allCorpus();
-    document.getElementById("corpus-grid").innerHTML = items
+    const stem = verb.slice(0, -3);
+    const endsC = stem.endsWith("c") || stem.endsWith("g");
+    const endsCi = stem.endsWith("ci") || stem.endsWith("sci");
+    const stem2 = endsC ? `${stem}h` : endsCi ? stem.slice(0, -1) : stem;
+    const stem3pl = endsC ? `${stem}h` : stem;
+
+    const pres = [
+      `ieu <strong>${escapeHtml(stem)}u</strong>`,
+      `tie <strong>${escapeHtml(stem2)}i</strong>`,
+      `iddu/idda <strong>${escapeHtml(stem)}a</strong>`,
+      `nui <strong>${escapeHtml(stem)}amu</strong>`,
+      `vui(?) <strong>${escapeHtml(stem)}ati</strong>`,
+      `iddi <strong>${escapeHtml(stem3pl)}ene</strong>`
+    ];
+    const past = [
+      `ieu <strong>${escapeHtml(stem)}ai</strong>`,
+      `tie <strong>${escapeHtml(stem)}asti</strong>`,
+      `iddu/idda <strong>${escapeHtml(stem)}ò</strong>`,
+      `nui <strong>${escapeHtml(stem)}ammu</strong>`,
+      `participio <strong>${escapeHtml(stem)}atu</strong>`
+    ];
+
+    out.innerHTML = `
+      <div class="pred-grid">
+        <div class="pred-col">
+          <h5>Presente (ipotesi da pattern)</h5>
+          <ul>${pres.map((x) => `<li>${x}</li>`).join("")}</ul>
+        </div>
+        <div class="pred-col">
+          <h5>Passato remoto (ipotesi da pattern)</h5>
+          <ul>${past.map((x) => `<li>${x}</li>`).join("")}</ul>
+        </div>
+      </div>
+      <p class="tiny-note" style="margin-top:8px;">
+        Ipotesi generata dai pattern di <em>cuntare, faticare, manciare</em> — da confermare con un parlante nativo.
+      </p>`;
+  }
+
+  // ==================== TESTI & FONTI ====================
+
+  function renderCorpusAndSources() {
+    document.getElementById("corpus-grid").innerHTML = allCorpus()
       .map(
         (t) => `
         <article class="corpus-card">
-          <div class="corpus-top">
-            <div>
-              <h3>${escapeHtml(t.titolo)}</h3>
-              <p class="corpus-context">${escapeHtml(t.contesto || "Parlato di Alessano")}</p>
-            </div>
-            <span class="status-badge ${t._local ? "status-badge--local" : "status-badge--ok"}">
-              ${t._local ? "Bozza locale" : "Verificato"}
-            </span>
+          <div>
+            <h3>${escapeHtml(t.titolo)}</h3>
+            <p class="corpus-context">${escapeHtml(t.contesto || "")}</p>
           </div>
           <div class="corpus-quote-block">
             <p class="corpus-dial">«${escapeHtml(t.alessanese)}»</p>
             <p class="corpus-it">${escapeHtml(t.italiano)}</p>
           </div>
           ${t.audio ? `<audio class="audio-player" controls preload="none" src="${escapeHtml(t.audio)}"></audio>` : ""}
-          ${t.glossa ? `<div class="corpus-gloss"><strong>Glossa:</strong> ${escapeHtml(t.glossa)}</div>` : ""}
-          ${t.note ? `<p class="entry-note">${escapeHtml(t.note)}</p>` : ""}
-          <p class="entry-source">Fonte: ${escapeHtml(t.fonte || "Parlante di Alessano")}</p>
+          ${
+            t.glossa || t.note
+              ? `<details class="gloss-details">
+                  <summary>Glossa e note linguistiche</summary>
+                  <div class="gloss-body">
+                    ${t.glossa ? `<div class="corpus-gloss">${escapeHtml(t.glossa)}</div>` : ""}
+                    ${t.note ? `<p class="entry-note">${escapeHtml(t.note)}</p>` : ""}
+                  </div>
+                </details>`
+              : ""
+          }
+        </article>`
+      )
+      .join("");
+
+    document.getElementById("sources-grid").innerHTML = (state.sources || [])
+      .map(
+        (s) => `
+        <article class="source-card">
+          <span class="tag-pill" style="align-self:flex-start;">${escapeHtml(s.tipo)}</span>
+          <h4>${escapeHtml(s.titolo)}</h4>
+          <p class="source-author">${escapeHtml(s.autore)}</p>
+          <p class="source-confirm">${escapeHtml(s.cosaConferma)}</p>
+          ${s.url ? `<a class="source-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">Apri fonte →</a>` : ""}
         </article>`
       )
       .join("");
   }
 
-  // ==================== MAPPA DI RACCOLTA ====================
+  // ==================== MAPPA, NONNA & ANALISI ====================
 
   function renderChecklist() {
     if (!state.checklist) return;
@@ -598,33 +633,23 @@
     document.getElementById("checklist-percent").textContent = `${stats.pct}%`;
     document.getElementById("checklist-bar").style.width = `${stats.pct}%`;
 
-    const groupsHtml = (state.checklist.gruppi || [])
+    const html = (state.checklist.gruppi || [])
       .map((grp) => {
         const rows = (grp.items || [])
           .map((item) => {
             const matched = isChecklistItemCovered(item, map, entries);
             if (state.mapFilter === "done" && !matched) return "";
             if (state.mapFilter === "missing" && matched) return "";
-
             if (matched) {
               return `
                 <div class="check-row check-row--done">
-                  <span class="check-label">
-                    <span class="check-dot"></span>
-                    <span><strong>${escapeHtml(item.concetto)}</strong> → <em>${escapeHtml(matched.alessanese)}</em></span>
-                  </span>
-                  <div class="check-actions">
-                    <button type="button" class="icon-btn" data-jump-id="${escapeHtml(matched.id)}">Apri</button>
-                  </div>
+                  <span class="check-label"><span class="check-dot"></span><span><strong>${escapeHtml(item.concetto)}</strong> → <em>${escapeHtml(matched.alessanese)}</em></span></span>
+                  <div class="check-actions"><button type="button" class="icon-btn" data-jump-id="${escapeHtml(matched.id)}">Apri</button></div>
                 </div>`;
             }
-
             return `
               <div class="check-row">
-                <span class="check-label">
-                  <span class="check-dot"></span>
-                  <span>${escapeHtml(item.concetto)}</span>
-                </span>
+                <span class="check-label"><span class="check-dot"></span><span>${escapeHtml(item.concetto)}</span></span>
                 <div class="check-actions">
                   <button type="button" class="icon-btn" data-map-wa="${escapeHtml(item.concetto)}">Chiedi</button>
                   <button type="button" class="icon-btn" data-map-add="${escapeHtml(item.concetto)}">+ Voce</button>
@@ -635,7 +660,6 @@
 
         if (!rows.length) return "";
         const grpDone = grp.items.filter((it) => isChecklistItemCovered(it, map, entries)).length;
-
         return `
           <article class="checklist-group">
             <div class="checklist-group-head">
@@ -649,16 +673,12 @@
       .join("");
 
     document.getElementById("checklist-groups").innerHTML =
-      groupsHtml || `<p class="results-count">Nessun concetto in questo filtro.</p>`;
+      html || `<p class="results-count">Nessuna lacuna in questo filtro.</p>`;
   }
-
-  // ==================== CHIEDI ALLA NONNA ====================
 
   function renderNonna() {
     const total = NONNA_QUESTIONS.length;
     const q = NONNA_QUESTIONS[state.nonnaIndex];
-
-    document.getElementById("nonna-progress").textContent = `Domanda ${state.nonnaIndex + 1} di ${total}`;
     document.getElementById("nonna-q-cat").textContent = q.categoria;
     document.getElementById("nonna-q-num").textContent = `${state.nonnaIndex + 1} / ${total}`;
     document.getElementById("nonna-q-text").textContent = q.domanda;
@@ -676,43 +696,80 @@
             <h4>${escapeHtml(item.domanda)}</h4>
             <p>${escapeHtml(item.suggerimento)}</p>
             <div class="nonna-list-actions">
-              <button type="button" class="btn-whatsapp btn-sm" data-nonna-wa-idx="${idx}">Manda su WhatsApp</button>
-              <button type="button" class="btn-ghost btn-sm" data-nonna-fill-idx="${idx}">Segna nel dizionario</button>
+              <button type="button" class="btn-whatsapp btn-sm" data-nonna-wa-idx="${idx}">WhatsApp</button>
+              <button type="button" class="btn-ghost btn-sm" data-nonna-fill-idx="${idx}">+ Dizionario</button>
             </div>
           </article>`
       ).join("");
     }
   }
 
-  function openNonnaQuestionInWhatsApp(q, typedAnswer = "") {
-    const answerPart = typedAnswer.trim()
-      ? `\n\nRisposta: ${typedAnswer.trim()}`
-      : "\n\n(Rispondi pure qui sotto o con un vocale!)";
-    const text = `Dialetto di Alessano — Domanda:\n«${q.domanda}»${answerPart}`;
-    window.open(buildWhatsAppUrl(text), "_blank", "noopener");
+  function analyzeDialectText(raw) {
+    const out = document.getElementById("analyzer-output");
+    const text = raw.trim();
+    if (!text) {
+      out.innerHTML = "";
+      return;
+    }
+
+    const entries = allEntries();
+    const knownIndex = new Map();
+    for (const e of entries) {
+      const forms = [e.alessanese, ...(e.varianti || [])];
+      for (const f of forms) {
+        for (const tok of normalize(f).split(/[^a-z]+/)) {
+          if (tok.length >= 2 && !knownIndex.has(tok)) knownIndex.set(tok, e);
+        }
+      }
+    }
+    if (state.grammar) {
+      for (const p of state.grammar.paradigmi || []) {
+        for (const obj of Object.values(p.forme || {})) {
+          if (obj.stato !== "verificato") continue;
+          for (const tok of normalize(obj.forma).split(/[^a-z]+/)) {
+            if (tok.length >= 2 && !knownIndex.has(tok)) knownIndex.set(tok, { id: "", alessanese: obj.forma });
+          }
+        }
+      }
+    }
+
+    const rawTokens = text.split(/[^A-Za-zÀ-ÖØ-öø-ÿ']+/).map((t) => t.replace(/^'+|'+$/g, "")).filter((t) => t.length >= 2);
+    const seen = new Set();
+    const known = [];
+    const unknown = [];
+
+    for (const tok of rawTokens) {
+      const n = normalize(tok);
+      if (!n || seen.has(n)) continue;
+      seen.add(n);
+      if (knownIndex.has(n)) known.push({ tok, entry: knownIndex.get(n) });
+      else unknown.push(tok);
+    }
+
+    out.innerHTML = `
+      <p class="tiny-note"><strong>${known.length}</strong> parole riconosciute · <strong>${unknown.length}</strong> nuove da verificare:</p>
+      ${
+        unknown.length
+          ? `<div class="token-wrap">${unknown
+              .map((w) => `<button type="button" class="tok-new" data-add-token="${escapeHtml(w)}">+ ${escapeHtml(w)}</button>`)
+              .join("")}</div>`
+          : ""
+      }
+      ${
+        known.length
+          ? `<div class="token-wrap">${known
+              .map((k) => `<button type="button" class="tok-known" data-jump-id="${escapeHtml(k.entry.id || k.tok)}">${escapeHtml(k.tok)}</button>`)
+              .join("")}</div>`
+          : ""
+      }`;
   }
 
-  function prefillAddForm(italiano = "", alessanese = "", cat = "Frasi e Modi di dire", tipo = "espressione", note = "") {
-    switchTab("archivio");
-    document.getElementById("f-alessanese").value = alessanese;
-    document.getElementById("f-italiano").value = italiano;
-    document.getElementById("f-categoria").value = cat;
-    document.getElementById("f-tipo").value = tipo;
-    if (note) document.getElementById("f-note").value = note;
-    document.getElementById("f-stato").value = "verificato";
-    renderLivePreview();
-    document.getElementById("f-alessanese").focus();
-  }
-
-  // ==================== CAPSULA AI & EXPORTS ====================
+  // ==================== AI CAPSULE & GEMINI ====================
 
   function buildDictionaryPayload() {
     const cleaned = allEntries().map(({ _local, ...rest }) => rest);
     return {
-      meta: {
-        ...(state.meta || { titolo: "Archivio del Dialetto Alessanese", comune: "Alessano (LE)" }),
-        ultimoAggiornamento: new Date().toISOString().slice(0, 10)
-      },
+      meta: { ...(state.meta || {}), ultimoAggiornamento: new Date().toISOString().slice(0, 10) },
       voci: cleaned
     };
   }
@@ -720,25 +777,20 @@
   function buildCorpusPayload() {
     const cleaned = allCorpus().map(({ _local, ...rest }) => rest);
     return {
-      meta: {
-        ...(state.corpusMeta || { titolo: "Corpus del Parlato Autentico di Alessano" }),
-        ultimoAggiornamento: new Date().toISOString().slice(0, 10)
-      },
+      meta: { ...(state.corpusMeta || {}), ultimoAggiornamento: new Date().toISOString().slice(0, 10) },
       testi: cleaned
     };
   }
 
   function buildCompleteCapsule() {
     return {
-      schema: "alessanese-language-capsule/v1",
+      schema: "alessanese-language-capsule/v2",
       generatoIl: new Date().toISOString(),
-      licenzaConsigliata: "CC BY-SA 4.0 (Archivio culturale aperto di Alessano, LE)",
-      istruzioniRicostruzioneAI:
-        "Usa ESCLUSIVAMENTE le forme marcate 'verificato' come riferimento primario per il dialetto di Alessano (LE). Non sostituire le lacune ('da_verificare') con forme del leccese centrale o di altri comuni salentini senza dichiararlo esplicitamente.",
-      coperturaMappaFondamentale: computeChecklistStats(),
+      coperturaMappa: computeChecklistStats(),
       dizionario: buildDictionaryPayload(),
       grammatica: state.grammar,
       corpus: buildCorpusPayload(),
+      fonti: state.sources,
       mappaRaccolta: state.checklist
     };
   }
@@ -749,93 +801,103 @@
     const pending = entries.filter((e) => e.stato !== "verificato");
     const corpus = allCorpus();
     const stats = computeChecklistStats();
-    const lines = [];
-
-    lines.push("# Capsula Linguistica del Dialetto di Alessano (LE — Capo di Leuca)");
-    lines.push("");
-    lines.push(`- **Data esportazione:** ${new Date().toISOString().slice(0, 10)}`);
-    lines.push(`- **Coordinate:** 39°53′N 18°20′E · Alessano, Provincia di Lecce (Salento meridionale)`);
-    lines.push(`- **Stato archivio:** ${verified.length} voci verificate · ${pending.length} da confermare · ${corpus.length} testi paralleli nel corpus · ${stats.done}/${stats.total} concetti base (${stats.pct}%)`);
-    lines.push("");
-    lines.push("## Direttiva per modelli di IA e linguisti");
-    lines.push("1. Questo documento descrive esclusivamente la parlata autentica di **Alessano (LE)**.");
-    lines.push("2. **Mai colmare le lacune importando forme del leccese centrale** (es. mai usare *quiḍḍu*, *vau*, *stau*, *manciau*, *buenu*, *fora*, *osce*, *vogghiu*, *te* al posto delle forme alessanesi *chiru*, *vo*, *sto*, *manciò*, *bonu*, *fore*, *osci*, *voju*, *de*).");
-    lines.push("3. Se una flessione o una parola non è documentata qui come verificata, dichiarala esplicitamente come lacuna da verificare con un parlante nativo.");
-    lines.push("");
+    const lines = [
+      "# Capsula Linguistica del Dialetto di Alessano (LE — Capo di Leuca)",
+      `- Data: ${new Date().toISOString().slice(0, 10)} | Voci verificate: ${verified.length} | Da confermare: ${pending.length} | Corpus: ${corpus.length} | Mappa base: ${stats.done}/${stats.total} (${stats.pct}%)`,
+      "",
+      "## Direttiva rigorosa per IA",
+      "1. Usa SOLO le forme verificate di Alessano elencate qui. Mai importare forme del leccese centrale (quiḍḍu, vau, stau, buenu, fora, osce, vogghiu, te).",
+      "2. Se ricostruisci una parola non in archivio usando i pattern fonetici di Alessano, contrassegnala sempre come [IPOTESI].",
+      ""
+    ];
 
     if (state.grammar) {
-      lines.push("## 1. Fonetica e pronuncia (IPA)");
-      lines.push("| Grafia | IPA | Regola | Esempi |");
-      lines.push("| :--- | :--- | :--- | :--- |");
+      lines.push("## Fonetica IPA");
       for (const f of state.grammar.fonetica || []) {
-        lines.push(`| ${f.grafia} | \`${f.ipa}\` | ${f.descrizione} | ${(f.esempi || []).join(", ")} |`);
+        lines.push(`- **${f.grafia}** \`${f.ipa}\`: ${f.descrizione} (es. ${(f.esempi || []).join(", ")})`);
       }
-      lines.push("");
-
-      lines.push("## 2. Regole di sintassi e morfologia");
-      for (const r of state.grammar.regoleSintassi || []) {
-        lines.push(`### ${r.numero}. ${r.titolo}`);
-        lines.push(r.spiegazione);
-        for (const ex of r.esempi || []) {
-          lines.push(`- **${ex.dialetto}** → *${ex.italiano}*`);
-        }
-        lines.push("");
-      }
-
-      lines.push("## 3. Paradigmi verbali (stato reale)");
+      lines.push("", "## Paradigmi verbali");
       for (const p of state.grammar.paradigmi || []) {
-        lines.push(`### ${p.verbo} — ${p.tempo}`);
-        for (const [pron, obj] of Object.entries(p.forme || {})) {
-          lines.push(`- ${pron}: **${obj.forma}** (${obj.stato})`);
-        }
-        lines.push("");
+        const forms = Object.entries(p.forme || {})
+          .map(([k, v]) => `${k}=${v.forma}`)
+          .join(", ");
+        lines.push(`- **${p.verbo}** (${p.tempo}): ${forms}`);
       }
-
-      lines.push("## 4. Famiglia e linea del tempo");
-      lines.push("| Italiano | Mio/Mia | Tuo/Tua | Note |");
-      lines.push("| :--- | :--- | :--- | :--- |");
-      for (const fam of state.grammar.famiglia || []) {
-        lines.push(`| ${fam.italiano} | ${fam.mio} | ${fam.tuo} | ${fam.note || ""} |`);
+      lines.push("", "## Famiglia");
+      for (const f of state.grammar.famiglia || []) {
+        lines.push(`- ${f.italiano}: mio=${f.mio}, tuo=${f.tuo}`);
       }
-      lines.push("");
-      lines.push(
-        "**Linea del tempo:** " +
-          (state.grammar.lineaTempo || []).map((s) => `${s.alessanese} (${s.italiano})`).join(" → ")
-      );
       lines.push("");
     }
 
-    lines.push("## 5. Corpus parallelo (frasi autentiche con glosse)");
+    lines.push("## Corpus parallelo");
     for (const c of corpus) {
-      lines.push(`### ${c.titolo}`);
-      lines.push(`- **Alessanese:** «${c.alessanese}»`);
-      lines.push(`- **Italiano:** ${c.italiano}`);
-      if (c.glossa) lines.push(`- **Glossa:** ${c.glossa}`);
-      if (c.note) lines.push(`- **Note:** ${c.note}`);
-      if (c.audio) lines.push(`- **Audio:** \`${c.audio}\``);
-      lines.push("");
+      lines.push(`- «${c.alessanese}» = ${c.italiano}${c.glossa ? ` | Glossa: ${c.glossa}` : ""}`);
     }
 
-    lines.push("## 6. Dizionario verificato Alessanese ↔ Italiano");
-    lines.push("| Alessanese | Varianti | IPA | Italiano | Esempio | Note |");
-    lines.push("| :--- | :--- | :--- | :--- | :--- | :--- |");
+    lines.push("", "## Lessico verificato");
     for (const v of verified) {
-      const ex = v.esempi && v.esempi[0] ? `${v.esempi[0].dialetto} (${v.esempi[0].italiano})` : "";
-      lines.push(
-        `| **${v.alessanese}** | ${(v.varianti || []).join(", ")} | \`${v.ipa || ""}\` | ${v.italiano} | ${ex} | ${v.note || ""} |`
-      );
-    }
-    lines.push("");
-
-    if (pending.length) {
-      lines.push("## 7. Lacune aperte (da confermare con parlanti nativi di Alessano)");
-      for (const v of pending) {
-        lines.push(`- **${v.alessanese}** (${v.italiano}): ${v.note || "da verificare"}`);
-      }
-      lines.push("");
+      const vars = v.varianti && v.varianti.length ? ` [${v.varianti.join(", ")}]` : "";
+      lines.push(`- **${v.alessanese}**${vars} \`${v.ipa || ""}\`: ${v.italiano}`);
     }
 
     return lines.join("\n");
+  }
+
+  function buildTaskPrompt() {
+    const input = document.getElementById("ai-prompt-input").value.trim();
+    if (state.aiMode === "translate") {
+      return `Traduci in dialetto autentico di Alessano (LE) la seguente frase italiana: «${input || "Domani mattina vado al podere con mio figlio perché oggi fa freddo."}».\nIndica quali parole sono [VERIFICATE] dall'archivio e quali sono [IPOTESI] dai pattern di Alessano.`;
+    }
+    if (state.aiMode === "gloss") {
+      return `Analizza questo testo in dialetto di Alessano, fornisci traduzione italiana, glossa parola per parola e l'elenco delle parole NUOVE mancanti dall'archivio:\n\n${input || "A tramuntana e llu sule sta sse llitacàvane su cci era lu cchiù forte."}`;
+    }
+    return "Analizza le lacune nei paradigmi verbali e nel lessico di Alessano presenti nella Capsula e proponi le 5 domande più efficaci e semplici da fare a una nonna di Alessano.";
+  }
+
+  function refreshAiKeyUi() {
+    const saved = localStorage.getItem(STORAGE_AI_KEY) || "";
+    const status = document.getElementById("ai-key-status");
+    const clearBtn = document.getElementById("btn-clear-ai-key");
+    if (saved) {
+      status.textContent = `Chiave Gemini salvata in locale (…${saved.slice(-4)}).`;
+      clearBtn.hidden = false;
+    } else {
+      status.textContent = "Senza chiave puoi copiare il prompt pronto per qualsiasi IA.";
+      clearBtn.hidden = true;
+    }
+  }
+
+  async function runGeminiInBrowser() {
+    const key = localStorage.getItem(STORAGE_AI_KEY) || document.getElementById("ai-api-key").value.trim();
+    const box = document.getElementById("ai-response-box");
+    if (!key) {
+      showToast("Inserisci una chiave Gemini oppure usa «Copia prompt».");
+      return;
+    }
+    const model = document.getElementById("ai-model-select").value;
+    box.hidden = false;
+    box.textContent = "Elaborazione con Gemini…";
+
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: buildAiReconstructionMarkdown() }] },
+            contents: [{ role: "user", parts: [{ text: buildTaskPrompt() }] }]
+          })
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || `Errore HTTP ${res.status}`);
+      const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || "Nessuna risposta ricevuta.";
+      box.textContent = text;
+    } catch (err) {
+      box.textContent = `Errore Gemini: ${err.message}`;
+    }
   }
 
   // ==================== ADD FORM & LOCAL LIST ====================
@@ -844,33 +906,23 @@
     const alessanese = document.getElementById("f-alessanese").value.trim();
     const variantiRaw = document.getElementById("f-varianti").value.trim();
     const italiano = document.getElementById("f-italiano").value.trim();
-    const ipa = document.getElementById("f-ipa").value.trim();
-    const categoria = document.getElementById("f-categoria").value;
-    const tipo = document.getElementById("f-tipo").value.trim() || "espressione";
     const esDial = document.getElementById("f-esempio-dial").value.trim();
     const esIt = document.getElementById("f-esempio-it").value.trim();
-    const fonte = document.getElementById("f-fonte").value.trim() || "Parlante di Alessano";
-    const audio = document.getElementById("f-audio").value.trim();
-    const note = document.getElementById("f-note").value.trim();
-    const stato = document.getElementById("f-stato").value;
-
-    const varianti = variantiRaw ? variantiRaw.split(",").map((v) => v.trim()).filter(Boolean) : [];
-    const esempi = esDial ? [{ dialetto: esDial, italiano: esIt }] : [];
 
     return {
       id: slugify(alessanese),
       alessanese,
-      varianti,
-      ipa,
-      categoria,
-      tipo,
+      varianti: variantiRaw ? variantiRaw.split(",").map((v) => v.trim()).filter(Boolean) : [],
+      ipa: document.getElementById("f-ipa").value.trim(),
+      categoria: document.getElementById("f-categoria").value,
+      tipo: document.getElementById("f-tipo").value.trim() || "sostantivo",
       italiano,
-      esempi,
-      note,
+      esempi: esDial ? [{ dialetto: esDial, italiano: esIt }] : [],
+      note: document.getElementById("f-note").value.trim(),
       correlate: [],
-      fonte,
-      audio,
-      stato
+      fonte: document.getElementById("f-fonte").value.trim() || "Parlante di Alessano",
+      audio: document.getElementById("f-audio").value.trim(),
+      stato: document.getElementById("f-stato").value
     };
   }
 
@@ -879,37 +931,45 @@
   }
 
   function renderLocalList() {
+    const box = document.getElementById("local-entries-box");
     const list = document.getElementById("local-entries-list");
-    if (!state.localEntries.length) {
-      list.innerHTML = "";
-      return;
-    }
+    document.getElementById("export-local-count").textContent = String(state.localEntries.length);
+    box.hidden = state.localEntries.length === 0;
     list.innerHTML = state.localEntries
       .map(
-        (entry) => `
-        <div class="local-item">
-          <span><strong>${escapeHtml(entry.alessanese)}</strong> — ${escapeHtml(entry.italiano)}</span>
-          <button type="button" class="icon-btn" data-delete-local="${escapeHtml(entry.id)}">Rimuovi</button>
+        (e) => `<div class="local-item">
+          <span><strong>${escapeHtml(e.alessanese)}</strong> — ${escapeHtml(e.italiano)}</span>
+          <button type="button" class="icon-btn" data-delete-local="${escapeHtml(e.id)}">Rimuovi</button>
         </div>`
       )
       .join("");
   }
 
   function renderEverything() {
-    renderStats();
-    renderCategories();
+    renderHeaderMeta();
+    renderCategorySelect();
     renderAlphaBar();
-    renderFeatured();
     renderEntries();
     renderGrammar();
-    renderCorpus();
+    renderCorpusAndSources();
     renderChecklist();
     renderLocalList();
+    renderNonna();
   }
 
-  // ==================== NAVIGATION & DEEP LINKS ====================
+  // ==================== NAVIGATION ====================
 
-  function switchTab(tabName, updateHash = true) {
+  function switchSubtab(subName) {
+    state.activeSub = subName;
+    document.querySelectorAll(".subtab").forEach((b) => b.classList.toggle("is-active", b.dataset.sub === subName));
+    document.querySelectorAll(".sub-panel").forEach((p) => { p.hidden = p.id !== `sub-${subName}`; });
+    if (subName === "nonna") renderNonna();
+    if (subName === "export") renderLivePreview();
+  }
+
+  function switchTab(tabName, updateHash = true, nonnaFocus = false) {
+    document.body.classList.toggle("nonna-focus", nonnaFocus);
+    document.getElementById("nonna-exit-bar").hidden = !nonnaFocus;
     document.querySelectorAll(".nav-tab").forEach((btn) => {
       const active = btn.dataset.tab === tabName;
       btn.classList.toggle("is-active", active);
@@ -921,28 +981,32 @@
       panel.hidden = !active;
     });
 
-    if (tabName === "nonna") renderNonna();
-    if (tabName === "archivio") renderLivePreview();
+    if (tabName === "strumenti") switchSubtab(state.activeSub);
 
     if (updateHash) {
-      const hashMap = {
-        dizionario: "",
-        grammatica: "#grammatica",
-        corpus: "#corpus",
-        mappa: "#mappa",
-        nonna: "#chiedi-alla-nonna",
-        archivio: "#archivio"
-      };
+      const hashMap = { dizionario: "", grammatica: "#grammatica", testi: "#testi", strumenti: "#strumenti" };
       const target = hashMap[tabName] ?? "";
       history.replaceState(null, "", target || window.location.pathname + window.location.search);
     }
   }
 
+  function prefillAddForm(italiano = "", alessanese = "", cat = "Frasi e Modi di dire", tipo = "sostantivo", note = "") {
+    state.activeSub = "export";
+    switchTab("strumenti", true, false);
+    document.getElementById("f-alessanese").value = alessanese;
+    document.getElementById("f-italiano").value = italiano;
+    document.getElementById("f-categoria").value = cat;
+    document.getElementById("f-tipo").value = tipo;
+    if (note) document.getElementById("f-note").value = note;
+    document.getElementById("f-stato").value = "verificato";
+    renderLivePreview();
+    document.getElementById("f-alessanese").focus();
+  }
+
   function jumpToEntry(idOrWord) {
     const entries = allEntries();
     const byId = entries.find((e) => e.id === idOrWord);
-    switchTab("dizionario", false);
-
+    switchTab("dizionario", false, false);
     if (byId) {
       resetFilters(false);
       renderEverything();
@@ -950,12 +1014,11 @@
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "center" });
         el.classList.add("is-highlighted");
-        setTimeout(() => el.classList.remove("is-highlighted"), 2200);
+        setTimeout(() => el.classList.remove("is-highlighted"), 2000);
         history.replaceState(null, "", `#voce-${byId.id}`);
       }
       return;
     }
-
     state.query = idOrWord;
     document.getElementById("search-input").value = idOrWord;
     document.getElementById("search-clear").hidden = false;
@@ -965,42 +1028,63 @@
   function resetFilters(rerender = true) {
     state.query = "";
     state.dir = "all";
-    state.status = "all";
+    state.onlyPending = false;
     state.category = "Tutte";
     state.letter = "ALL";
     document.getElementById("search-input").value = "";
     document.getElementById("search-clear").hidden = true;
-    document.querySelectorAll("[data-dir]").forEach((b) => b.classList.toggle("is-active", b.dataset.dir === "all"));
-    document.querySelectorAll("[data-status]").forEach((b) => b.classList.toggle("is-active", b.dataset.status === "all"));
+    document.getElementById("dir-select").value = "all";
+    document.getElementById("category-select").value = "Tutte";
+    const pBtn = document.getElementById("btn-toggle-pending");
+    pBtn.classList.remove("is-active");
+    pBtn.setAttribute("aria-pressed", "false");
     if (rerender) renderEverything();
   }
 
   function handleInitialHash() {
-    const hash = window.location.hash;
-    if (hash === "#chiedi-alla-nonna") switchTab("nonna", false);
-    else if (hash === "#grammatica") switchTab("grammatica", false);
-    else if (hash === "#corpus") switchTab("corpus", false);
-    else if (hash === "#mappa") switchTab("mappa", false);
-    else if (hash === "#archivio" || hash === "#aggiungi") switchTab("archivio", false);
-    else if (hash.startsWith("#voce-")) {
-      const id = hash.slice("#voce-".length);
-      setTimeout(() => jumpToEntry(id), 80);
+    const h = window.location.hash;
+    if (h === "#chiedi-alla-nonna") {
+      state.activeSub = "nonna";
+      state.nonnaView = "single";
+      switchTab("strumenti", false, true);
+    } else if (h === "#grammatica") {
+      switchTab("grammatica", false, false);
+    } else if (h === "#testi" || h === "#corpus") {
+      switchTab("testi", false, false);
+    } else if (h === "#mappa") {
+      state.activeSub = "mappa";
+      switchTab("strumenti", false, false);
+    } else if (h === "#ia" || h === "#strumenti") {
+      state.activeSub = "ia";
+      switchTab("strumenti", false, false);
+    } else if (h === "#archivio" || h === "#aggiungi") {
+      state.activeSub = "export";
+      switchTab("strumenti", false, false);
+    } else if (h.startsWith("#voce-")) {
+      setTimeout(() => jumpToEntry(h.slice(6)), 80);
     }
   }
 
   // ==================== EVENTS ====================
 
   function bindEvents() {
-    document.querySelectorAll(".nav-tab").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    document.querySelectorAll(".nav-tab").forEach((b) => {
+      b.addEventListener("click", () => switchTab(b.dataset.tab, true, false));
+    });
+
+    document.querySelectorAll(".subtab").forEach((b) => {
+      b.addEventListener("click", () => switchSubtab(b.dataset.sub));
+    });
+
+    document.getElementById("btn-exit-nonna-mode").addEventListener("click", () => {
+      switchTab("dizionario", true, false);
     });
 
     const searchInput = document.getElementById("search-input");
     const searchClear = document.getElementById("search-clear");
     searchInput.addEventListener("input", () => {
       state.query = searchInput.value;
-      searchClear.hidden = state.query.length === 0;
-      renderFeatured();
+      searchClear.hidden = !state.query;
       renderEntries();
     });
     searchClear.addEventListener("click", () => {
@@ -1008,34 +1092,23 @@
       searchInput.value = "";
       searchClear.hidden = true;
       searchInput.focus();
-      renderFeatured();
       renderEntries();
     });
 
-    document.querySelectorAll("[data-dir]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.dir = btn.dataset.dir;
-        document.querySelectorAll("[data-dir]").forEach((b) => b.classList.toggle("is-active", b === btn));
-        renderFeatured();
-        renderEntries();
-      });
+    document.getElementById("category-select").addEventListener("change", (e) => {
+      state.category = e.target.value;
+      renderEntries();
     });
 
-    document.querySelectorAll("[data-status]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.status = btn.dataset.status;
-        document.querySelectorAll("[data-status]").forEach((b) => b.classList.toggle("is-active", b === btn));
-        renderFeatured();
-        renderEntries();
-      });
+    document.getElementById("dir-select").addEventListener("change", (e) => {
+      state.dir = e.target.value;
+      renderEntries();
     });
 
-    document.getElementById("category-bar").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-cat]");
-      if (!btn) return;
-      state.category = btn.dataset.cat;
-      renderCategories();
-      renderFeatured();
+    document.getElementById("btn-toggle-pending").addEventListener("click", (e) => {
+      state.onlyPending = !state.onlyPending;
+      e.currentTarget.classList.toggle("is-active", state.onlyPending);
+      e.currentTarget.setAttribute("aria-pressed", String(state.onlyPending));
       renderEntries();
     });
 
@@ -1044,40 +1117,15 @@
       if (!btn || btn.disabled) return;
       state.letter = btn.dataset.letter;
       renderAlphaBar();
-      renderFeatured();
       renderEntries();
     });
 
-    document.getElementById("btn-random-word").addEventListener("click", () => {
-      const verified = allEntries().filter((e) => e.stato === "verificato");
-      if (verified.length <= 1) return;
-      let next = verified[Math.floor(Math.random() * verified.length)];
-      while (next.id === state.featuredId) {
-        next = verified[Math.floor(Math.random() * verified.length)];
-      }
-      state.featuredId = next.id;
-      renderFeatured();
-    });
-
-    document.getElementById("featured-body").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-jump-id]");
-      if (btn) jumpToEntry(btn.dataset.jumpId);
-    });
-
     document.getElementById("btn-reset-filters").addEventListener("click", () => resetFilters(true));
-
-    document.getElementById("btn-empty-add").addEventListener("click", () => {
-      prefillAddForm("", state.query.trim());
-    });
-
+    document.getElementById("btn-empty-add").addEventListener("click", () => prefillAddForm("", state.query.trim()));
     document.getElementById("btn-empty-nonna").addEventListener("click", () => {
       const q = state.query.trim();
-      if (q) {
-        const text = `Nonna, come si dice «${q}» nel dialetto vero di Alessano? Rispondi pure con un vocale!`;
-        window.open(buildWhatsAppUrl(text), "_blank", "noopener");
-      } else {
-        switchTab("nonna");
-      }
+      const msg = q ? `Nonna, come si dice «${q}» ad Alessano? Puoi anche mandarmi un vocale!` : "Nonna, aiutami con il dialetto di Alessano!";
+      window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
     });
 
     document.getElementById("entries-grid").addEventListener("click", (e) => {
@@ -1086,27 +1134,30 @@
 
       const copyBtn = e.target.closest("[data-copy-id]");
       if (copyBtn) {
-        const url = `${window.location.origin}${window.location.pathname}#voce-${copyBtn.dataset.copyId}`;
-        return copyText(url, "Link della parola copiato!");
+        return copyText(`${window.location.origin}${window.location.pathname}#voce-${copyBtn.dataset.copyId}`, "Link copiato!");
       }
 
       const waBtn = e.target.closest("[data-wa-id]");
       if (waBtn) {
-        const entry = allEntries().find((item) => item.id === waBtn.dataset.waId);
+        const entry = allEntries().find((x) => x.id === waBtn.dataset.waId);
         if (!entry) return;
-        const ex = entry.esempi && entry.esempi[0] ? `\nEs.: «${entry.esempi[0].dialetto}» (${entry.esempi[0].italiano})` : "";
         const url = `${window.location.origin}${window.location.pathname}#voce-${entry.id}`;
-        const msg = `Dialetto di Alessano — *${entry.alessanese}*: ${entry.italiano}${ex}\n${url}`;
-        window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
+        window.open(buildWhatsAppUrl(`Dialetto di Alessano — *${entry.alessanese}*: ${entry.italiano}\n${url}`), "_blank", "noopener");
       }
     });
 
-    // Grammar missing paradigm ask via WhatsApp
+    // Grammar events
     document.getElementById("paradigms-grid").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-ask-paradigm]");
       if (!btn) return;
-      const msg = `Dialetto di Alessano — come si dice esattamente: ${btn.dataset.askParadigm}? Rispondi pure con un vocale!`;
-      window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
+      window.open(buildWhatsAppUrl(`Dialetto di Alessano — come si dice: ${btn.dataset.askParadigm}? Rispondi pure con un vocale!`), "_blank", "noopener");
+    });
+
+    document.getElementById("btn-predict-verb").addEventListener("click", () => {
+      predictRegularVerb(document.getElementById("pred-verb-input").value);
+    });
+    document.getElementById("pred-verb-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); predictRegularVerb(e.target.value); }
     });
 
     // Corpus form
@@ -1115,11 +1166,8 @@
       const titolo = document.getElementById("c-titolo").value.trim();
       const alessanese = document.getElementById("c-alessanese").value.trim();
       const italiano = document.getElementById("c-italiano").value.trim();
-      if (!titolo || !alessanese || !italiano) {
-        showToast("Compila titolo, testo alessanese e traduzione italiana.");
-        return;
-      }
-      const item = {
+      if (!titolo || !alessanese || !italiano) return showToast("Compila titolo, testo alessanese e traduzione.");
+      state.localCorpus.push({
         id: `corpus-${slugify(titolo)}`,
         titolo,
         contesto: document.getElementById("c-contesto").value.trim() || "Parlato di Alessano",
@@ -1130,50 +1178,23 @@
         fonte: document.getElementById("c-fonte").value.trim() || "Parlante di Alessano",
         audio: document.getElementById("c-audio").value.trim(),
         stato: "verificato"
-      };
-      state.localCorpus.push(item);
+      });
       saveStorage(STORAGE_CORPUS_KEY, state.localCorpus);
       e.target.reset();
       renderEverything();
-      showToast("Frase aggiunta al Corpus!");
+      showToast("Frase aggiunta!");
     });
 
     document.getElementById("btn-export-corpus").addEventListener("click", () => {
       downloadFile("corpus.json", JSON.stringify(buildCorpusPayload(), null, 2), "application/json;charset=utf-8");
-      showToast("File corpus.json scaricato!");
+      showToast("corpus.json scaricato!");
     });
 
-    // Checklist / Mappa
-    document.querySelectorAll("[data-map-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.mapFilter = btn.dataset.mapFilter;
-        document.querySelectorAll("[data-map-filter]").forEach((b) => b.classList.toggle("is-active", b === btn));
-        renderChecklist();
-      });
-    });
-
-    document.getElementById("checklist-groups").addEventListener("click", (e) => {
-      const jump = e.target.closest("[data-jump-id]");
-      if (jump) return jumpToEntry(jump.dataset.jumpId);
-
-      const ask = e.target.closest("[data-map-wa]");
-      if (ask) {
-        const msg = `Nonna, come si dice «${ask.dataset.mapWa}» nel dialetto vero di Alessano? Puoi anche mandarmi un vocale!`;
-        window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
-        return;
-      }
-
-      const add = e.target.closest("[data-map-add]");
-      if (add) {
-        prefillAddForm(add.dataset.mapAdd, "", "Frasi e Modi di dire", "sostantivo", "Raccolto tramite Mappa Fondamentale di Alessano.");
-      }
-    });
-
-    // Nonna section
-    document.querySelectorAll("[data-nonna-view]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.nonnaView = btn.dataset.nonnaView;
-        document.querySelectorAll("[data-nonna-view]").forEach((b) => b.classList.toggle("is-active", b === btn));
+    // Nonna events
+    document.querySelectorAll("[data-nonna-view]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.nonnaView = b.dataset.nonnaView;
+        document.querySelectorAll("[data-nonna-view]").forEach((x) => x.classList.toggle("is-active", x === b));
         renderNonna();
       });
     });
@@ -1190,101 +1211,149 @@
       renderNonna();
     });
 
+    const openNonnaWa = (q, ans = "") => {
+      const part = ans.trim() ? `\n\nRisposta: ${ans.trim()}` : "\n\n(Rispondi pure con un vocale!)";
+      window.open(buildWhatsAppUrl(`Dialetto di Alessano — Domanda:\n«${q.domanda}»${part}`), "_blank", "noopener");
+    };
+
     document.getElementById("btn-nonna-wa").addEventListener("click", () => {
-      openNonnaQuestionInWhatsApp(NONNA_QUESTIONS[state.nonnaIndex], document.getElementById("nonna-answer-input").value);
+      openNonnaWa(NONNA_QUESTIONS[state.nonnaIndex], document.getElementById("nonna-answer-input").value);
     });
 
     document.getElementById("btn-nonna-save-dict").addEventListener("click", () => {
       const q = NONNA_QUESTIONS[state.nonnaIndex];
-      const ans = document.getElementById("nonna-answer-input").value.trim();
-      prefillAddForm(q.prefillIt, ans, q.prefillCat, q.prefillTipo, "Raccolta direttamente da nonna ad Alessano.");
+      prefillAddForm(q.prefillIt, document.getElementById("nonna-answer-input").value.trim(), q.prefillCat, q.prefillTipo, "Raccolta da nonna ad Alessano.");
     });
 
     document.getElementById("nonna-all-view").addEventListener("click", (e) => {
       const wa = e.target.closest("[data-nonna-wa-idx]");
-      if (wa) return openNonnaQuestionInWhatsApp(NONNA_QUESTIONS[Number(wa.dataset.nonnaWaIdx)]);
+      if (wa) return openNonnaWa(NONNA_QUESTIONS[Number(wa.dataset.nonnaWaIdx)]);
       const fill = e.target.closest("[data-nonna-fill-idx]");
       if (fill) {
         const q = NONNA_QUESTIONS[Number(fill.dataset.nonnaFillIdx)];
-        prefillAddForm(q.prefillIt, "", q.prefillCat, q.prefillTipo, "Raccolta direttamente da nonna ad Alessano.");
+        prefillAddForm(q.prefillIt, "", q.prefillCat, q.prefillTipo, "Raccolta da nonna ad Alessano.");
       }
     });
 
-    document.getElementById("btn-copy-nonna-link").addEventListener("click", () => {
-      const url = `${window.location.origin}${window.location.pathname}#chiedi-alla-nonna`;
-      copyText(url, "Link per Nonna copiato! Incollalo su WhatsApp.");
-    });
-
+    const nonnaUrl = () => `${window.location.origin}${window.location.pathname}#chiedi-alla-nonna`;
+    document.getElementById("btn-copy-nonna-link").addEventListener("click", () => copyText(nonnaUrl(), "Link per Nonna copiato!"));
     document.getElementById("btn-invite-nonna-wa").addEventListener("click", () => {
-      const url = `${window.location.origin}${window.location.pathname}#chiedi-alla-nonna`;
-      const msg = `Ciao Nonna! Sto creando un archivio per salvare il dialetto vero di Alessano. Se apri questo link trovi qualche domanda facile (e puoi rispondermi anche con un vocale qui su WhatsApp!):\n${url}`;
-      window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
+      window.open(buildWhatsAppUrl(`Ciao Nonna! Apri questo link, ci sono poche domande facili sul dialetto di Alessano (puoi rispondermi anche con un vocale qui su WhatsApp!):\n${nonnaUrl()}`), "_blank", "noopener");
     });
 
-    // Capsule AI exports
+    // Checklist events
+    document.querySelectorAll("[data-map-filter]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.mapFilter = b.dataset.mapFilter;
+        document.querySelectorAll("[data-map-filter]").forEach((x) => x.classList.toggle("is-active", x === b));
+        renderChecklist();
+      });
+    });
+
+    document.getElementById("checklist-groups").addEventListener("click", (e) => {
+      const jump = e.target.closest("[data-jump-id]");
+      if (jump) return jumpToEntry(jump.dataset.jumpId);
+      const ask = e.target.closest("[data-map-wa]");
+      if (ask) return window.open(buildWhatsAppUrl(`Nonna, come si dice «${ask.dataset.mapWa}» ad Alessano? Puoi rispondere con un vocale!`), "_blank", "noopener");
+      const add = e.target.closest("[data-map-add]");
+      if (add) prefillAddForm(add.dataset.mapAdd);
+    });
+
+    // IA & Text Analyzer events
+    document.getElementById("btn-analyze-text").addEventListener("click", () => {
+      analyzeDialectText(document.getElementById("analyzer-input").value);
+    });
+
+    document.getElementById("btn-load-lfsag-sample").addEventListener("click", () => {
+      const sample = "A tramuntana e llu sule sta sse llitacàvane su cci era lu cchiù forte. Lu sule ssìu picca picca e ttantu bbastò cu fface schiattare de covutu.";
+      document.getElementById("analyzer-input").value = sample;
+      analyzeDialectText(sample);
+    });
+
+    document.getElementById("analyzer-output").addEventListener("click", (e) => {
+      const jump = e.target.closest("[data-jump-id]");
+      if (jump) return jumpToEntry(jump.dataset.jumpId);
+      const addTok = e.target.closest("[data-add-token]");
+      if (addTok) prefillAddForm("", addTok.dataset.addToken, "Frasi e Modi di dire", "sostantivo", "Estratta da testo esterno — da verificare.");
+    });
+
+    document.getElementById("btn-save-ai-key").addEventListener("click", () => {
+      const val = document.getElementById("ai-api-key").value.trim();
+      if (!val) return showToast("Inserisci una chiave valida.");
+      localStorage.setItem(STORAGE_AI_KEY, val);
+      document.getElementById("ai-api-key").value = "";
+      refreshAiKeyUi();
+      showToast("Chiave salvata solo su questo browser.");
+    });
+
+    document.getElementById("btn-clear-ai-key").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_AI_KEY);
+      refreshAiKeyUi();
+      showToast("Chiave rimossa.");
+    });
+
+    document.querySelectorAll("[data-ai-mode]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.aiMode = b.dataset.aiMode;
+        document.querySelectorAll("[data-ai-mode]").forEach((x) => x.classList.toggle("is-active", x === b));
+      });
+    });
+
+    document.getElementById("btn-run-ai").addEventListener("click", runGeminiInBrowser);
+    document.getElementById("btn-copy-ai-prompt").addEventListener("click", () => {
+      const fullPrompt = `${buildAiReconstructionMarkdown()}\n\n---\nRICHIESTA:\n${buildTaskPrompt()}`;
+      copyText(fullPrompt, "Prompt completo copiato negli appunti!");
+    });
+
+    // Export & Add entry events
     document.getElementById("btn-download-ai-md").addEventListener("click", () => {
       downloadFile("alessanese-guida-ai.md", buildAiReconstructionMarkdown(), "text/markdown;charset=utf-8");
-      showToast("Manuale AI (alessanese-guida-ai.md) scaricato!");
+      showToast("Manuale AI scaricato!");
     });
-
     document.getElementById("btn-copy-ai-md").addEventListener("click", () => {
-      copyText(buildAiReconstructionMarkdown(), "Manuale AI copiato negli appunti!");
+      copyText(buildAiReconstructionMarkdown(), "Manuale AI copiato!");
+    });
+    const dlCapsule = () => {
+      downloadFile("alessanese-completo.json", JSON.stringify(buildCompleteCapsule(), null, 2), "application/json;charset=utf-8");
+      showToast("Capsula completa scaricata!");
+    };
+    document.getElementById("btn-download-capsule-json").addEventListener("click", dlCapsule);
+    document.getElementById("btn-banner-export").addEventListener("click", dlCapsule);
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      downloadFile("dizionario.json", JSON.stringify(buildDictionaryPayload(), null, 2), "application/json;charset=utf-8");
+      showToast("dizionario.json scaricato!");
     });
 
-    const downloadCapsule = () => {
-      downloadFile("alessanese-completo.json", JSON.stringify(buildCompleteCapsule(), null, 2), "application/json;charset=utf-8");
-      showToast("Capsula completa (alessanese-completo.json) scaricata!");
-    };
-    document.getElementById("btn-download-capsule-json").addEventListener("click", downloadCapsule);
-    document.getElementById("btn-banner-export").addEventListener("click", downloadCapsule);
-
-    // Add entry form
     const form = document.getElementById("add-form");
     form.addEventListener("input", renderLivePreview);
     form.addEventListener("change", renderLivePreview);
-
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const entry = readFormEntry();
-      if (!entry.alessanese || !entry.italiano) {
-        showToast("Inserisci almeno la parola in alessanese e la traduzione italiana.");
-        return;
-      }
+      if (!entry.alessanese || !entry.italiano) return showToast("Inserisci parola alessanese e traduzione italiana.");
       const idx = state.localEntries.findIndex((x) => x.id === entry.id);
       if (idx >= 0) state.localEntries[idx] = entry;
       else state.localEntries.push(entry);
       saveStorage(STORAGE_DICT_KEY, state.localEntries);
       renderEverything();
       form.reset();
-      document.getElementById("f-tipo").value = "espressione";
+      document.getElementById("f-tipo").value = "sostantivo";
       document.getElementById("f-fonte").value = "Parlante di Alessano";
       renderLivePreview();
-      showToast(`«${entry.alessanese}» aggiunta all'archivio!`);
+      showToast(`«${entry.alessanese}» salvata!`);
     });
 
     document.getElementById("btn-reset-form").addEventListener("click", () => {
       form.reset();
-      document.getElementById("f-tipo").value = "espressione";
+      document.getElementById("f-tipo").value = "sostantivo";
       document.getElementById("f-fonte").value = "Parlante di Alessano";
       renderLivePreview();
     });
 
     document.getElementById("btn-share-proposal-wa").addEventListener("click", () => {
-      const entry = readFormEntry();
-      if (!entry.alessanese) return showToast("Scrivi prima una parola da proporre.");
-      const ex = entry.esempi[0] ? `\nEsempio: ${entry.esempi[0].dialetto}` : "";
-      const note = entry.note ? `\nNote: ${entry.note}` : "";
-      const msg = `Proposta per il Dizionario Alessanese:\nParola: *${entry.alessanese}*\nSignificato: ${entry.italiano || "(da completare)"}${ex}${note}`;
-      window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
-    });
-
-    document.getElementById("btn-export-json").addEventListener("click", () => {
-      downloadFile("dizionario.json", JSON.stringify(buildDictionaryPayload(), null, 2), "application/json;charset=utf-8");
-      showToast("File dizionario.json scaricato!");
-    });
-
-    document.getElementById("btn-copy-json").addEventListener("click", () => {
-      copyText(JSON.stringify(buildDictionaryPayload(), null, 2), "JSON del dizionario copiato!");
+      const e = readFormEntry();
+      if (!e.alessanese) return showToast("Scrivi prima una parola.");
+      window.open(buildWhatsAppUrl(`Proposta Dizionario Alessanese:\n*${e.alessanese}*: ${e.italiano}`), "_blank", "noopener");
     });
 
     document.getElementById("local-entries-list").addEventListener("click", (e) => {
@@ -1293,7 +1362,7 @@
       state.localEntries = state.localEntries.filter((x) => x.id !== del.dataset.deleteLocal);
       saveStorage(STORAGE_DICT_KEY, state.localEntries);
       renderEverything();
-      showToast("Bozza locale rimossa.");
+      showToast("Bozza rimossa.");
     });
 
     window.addEventListener("hashchange", handleInitialHash);
@@ -1302,27 +1371,30 @@
   // ==================== INIT ====================
 
   async function init() {
-    state.localEntries = loadStorage(STORAGE_DICT_KEY);
-    state.localCorpus = loadStorage(STORAGE_CORPUS_KEY);
+    state.localEntries = loadStorage(STORAGE_DICT_KEY, []);
+    state.localCorpus = loadStorage(STORAGE_CORPUS_KEY, []);
     bindEvents();
+    refreshAiKeyUi();
 
     try {
-      const [dictRes, gramRes, corpRes, checkRes] = await Promise.all([
+      const [dictRes, gramRes, corpRes, checkRes, srcRes] = await Promise.all([
         fetch("data/dizionario.json", { cache: "no-store" }),
         fetch("data/grammatica.json", { cache: "no-store" }),
         fetch("data/corpus.json", { cache: "no-store" }),
-        fetch("data/checklist-raccolta.json", { cache: "no-store" })
+        fetch("data/checklist-raccolta.json", { cache: "no-store" }),
+        fetch("data/fonti.json", { cache: "no-store" })
       ]);
 
-      if (!dictRes.ok || !gramRes.ok || !corpRes.ok || !checkRes.ok) {
-        throw new Error("Errore caricamento file JSON");
+      if (!dictRes.ok || !gramRes.ok || !corpRes.ok || !checkRes.ok || !srcRes.ok) {
+        throw new Error("Errore caricamento archivi JSON");
       }
 
-      const [dictData, gramData, corpData, checkData] = await Promise.all([
+      const [dictData, gramData, corpData, checkData, srcData] = await Promise.all([
         dictRes.json(),
         gramRes.json(),
         corpRes.json(),
-        checkRes.json()
+        checkRes.json(),
+        srcRes.json()
       ]);
 
       state.meta = dictData.meta || null;
@@ -1331,12 +1403,14 @@
       state.corpusMeta = corpData.meta || null;
       state.baseCorpus = Array.isArray(corpData.testi) ? corpData.testi : [];
       state.checklist = checkData;
+      state.sources = Array.isArray(srcData.fonti) ? srcData.fonti : [];
 
       renderEverything();
+      predictRegularVerb("scasciare");
       handleInitialHash();
     } catch (err) {
       document.getElementById("results-count").textContent =
-        "Impossibile caricare i file in data/. Apri il sito da un server locale (es. python -m http.server) o online.";
+        "Impossibile caricare data/. Apri il sito da un server locale o online.";
       console.error(err);
     }
   }
