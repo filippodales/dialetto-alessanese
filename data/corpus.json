@@ -112,6 +112,30 @@
       "fonte": "Parlante di Alessano",
       "audio": "",
       "stato": "verificato"
+    },
+    {
+      "id": "corpus-dalli-metalli",
+      "titolo": "La tenacia che piega anche i metalli",
+      "contesto": "Proverbio tradizionale · Determinazione",
+      "alessanese": "Dalli, dalli e dalli, se rumpene puru i metalli!",
+      "italiano": "Daje, daje e daje, a forza di insistere si rompono perfino i metalli!",
+      "glossa": "dalli [daje/insisti] se [si] rumpene [rompono] puru [pure/perfino] i [i] metalli [metalli].",
+      "note": "Documenta la 3ª persona plurale in -ene (rumpene), l'articolo determinativo plurale ridotto i e l'avverbio puru.",
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "corpus-salute-espressioni",
+      "titolo": "Salute, carattere e stanchezza nel parlato vivo",
+      "contesto": "Espressioni idiomatiche · Vita quotidiana",
+      "alessanese": "Quantu ta fattu! · Comu li dice a capu · Aci me llesa · Sto fiaccu, sta moiuru!",
+      "italiano": "Quanto sei cresciuto! · Come gli gira la testa · Mi sta tediando/sfiancando · Sto male, sto morendo!",
+      "glossa": "quantu ta fattu [quanto ti sei fatto] | comu li dice a capu [come gli dice la testa] | aci me llesa [mi sta fiaccando/stancando] | sto fiaccu [sto male] sta moiuru [sto morendo].",
+      "note": "Raccolta di formule pragmatiche ad altissima frequenza, essenziali per il parlato naturale di Alessano.",
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
     }
   ]
 }

@@ -18,7 +18,8 @@
         "spadda",
         "paseddi",
         "ciuveddi",
-        "nu me codda"
+        "nu me codda",
+        "caddina"
       ]
     },
     {
@@ -44,7 +45,8 @@
         "core",
         "novu",
         "omu",
-        "notte"
+        "notte",
+        "scola"
       ]
     },
     {
@@ -79,7 +81,8 @@
       "esempi": [
         "chiazza",
         "chiesia",
-        "sta cchiove"
+        "sta cchiove",
+        "chinu"
       ]
     },
     {
@@ -122,7 +125,8 @@
         "furmine",
         "covutu",
         "l'otru giurnu",
-        "mutu"
+        "mutu",
+        "sordi"
       ]
     },
     {
@@ -151,7 +155,7 @@
     {
       "numero": "01",
       "titolo": "Desinenza -ene per la 3ª plurale presente e chiusura -o",
-      "spiegazione": "Quasi tutti i verbi regolari e semiregolari formano la 3ª persona plurale presente in -ene atona (venene, dicene, cuntene, vivene, capiscene, potene, piene, fatichene), mentre i monosillabi chiudono in -annu (sannu, dannu). Alla 1ª singolare vo, sto, do chiudono in -o (mai -au).",
+      "spiegazione": "Quasi tutti i verbi regolari e semiregolari formano la 3ª persona plurale presente in -ene atona (venene, dicene, cuntene, vivene, capiscene, potene, piene, fatichene, rumpene), mentre i monosillabi chiudono in -annu (sannu, dannu). Alla 1ª singolare vo, sto, do chiudono in -o (mai -au).",
       "esempi": [
         {
           "dialetto": "venene · dicene · cuntene · vivene · potene · piene · fatichene",

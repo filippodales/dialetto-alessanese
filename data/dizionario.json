@@ -7,7 +7,7 @@
     "linguaIso": "nap/scn-salentino-meridionale (varietà locale: Alessano)",
     "principio": "Solo forme autentiche di Alessano: ogni lacuna resta esplicitamente segnata come da verificare, senza mai riempirla con forme del leccese o di altri comuni.",
     "ultimoAggiornamento": "2026-12-27",
-    "versione": "2.2"
+    "versione": "2.3"
   },
   "voci": [
     {
@@ -3871,6 +3871,568 @@
         "llassa",
         "sapire",
         "via"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "prevete",
+      "alessanese": "prevete",
+      "varianti": [],
+      "ipa": "/ˈprɛvete/",
+      "categoria": "Persone e Luoghi",
+      "tipo": "sostantivo",
+      "italiano": "prete, sacerdote",
+      "esempi": [
+        {
+          "dialetto": "U prevete sta alla chiesia.",
+          "italiano": "Il prete è in chiesa."
+        }
+      ],
+      "note": "Forma conservativa meridionale direttamente dal latino presbyter.",
+      "correlate": [
+        "chiesia",
+        "duminaca",
+        "cristianu"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "cumune",
+      "alessanese": "cumune",
+      "varianti": [],
+      "ipa": "/kuˈmune/",
+      "categoria": "Persone e Luoghi",
+      "tipo": "sostantivo",
+      "italiano": "comune, municipio",
+      "esempi": [
+        {
+          "dialetto": "Osci vo allu cumune.",
+          "italiano": "Oggi vado al comune."
+        }
+      ],
+      "note": "Chiusura della vocale o protonica in u (cumune).",
+      "correlate": [
+        "chiazza",
+        "via",
+        "scola"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "scola",
+      "alessanese": "scola",
+      "varianti": [],
+      "ipa": "/ˈskɔla/",
+      "categoria": "Persone e Luoghi",
+      "tipo": "sostantivo",
+      "italiano": "scuola",
+      "esempi": [
+        {
+          "dialetto": "Fima sta alla scola.",
+          "italiano": "Mio figlio è a scuola."
+        }
+      ],
+      "note": "Conferma la Ŏ latina senza dittongazione (scola, non scuola).",
+      "correlate": [
+        "mescia",
+        "fima",
+        "cumune"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "mescia",
+      "alessanese": "mescia",
+      "varianti": [],
+      "ipa": "/ˈmɛʃa/",
+      "categoria": "Persone e Luoghi",
+      "tipo": "sostantivo",
+      "italiano": "maestra",
+      "esempi": [
+        {
+          "dialetto": "A mescia alla scola.",
+          "italiano": "La maestra a scuola."
+        }
+      ],
+      "note": "Dal latino magistra con tipica evoluzione fonetica salentina in -sc-.",
+      "correlate": [
+        "scola",
+        "fimmana"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "sordi",
+      "alessanese": "sordi",
+      "varianti": [
+        "tene sordi"
+      ],
+      "ipa": "/ˈsɔrdi/",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "sostantivo (pl.)",
+      "italiano": "soldi (tene sordi = ha soldi)",
+      "esempi": [
+        {
+          "dialetto": "Chiru tene sordi!",
+          "italiano": "Quello ha soldi!"
+        }
+      ],
+      "note": "Rotacismo di l davanti a consonante (soldi → sordi, come fulmine → furmine).",
+      "correlate": [
+        "tene",
+        "sta-chinu",
+        "furmine"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "tene",
+      "alessanese": "tene",
+      "varianti": [],
+      "ipa": "/ˈtɛne/",
+      "categoria": "Verbi",
+      "tipo": "verbo (tenere / avere · 3ª sing.)",
+      "italiano": "ha, possiede",
+      "esempi": [
+        {
+          "dialetto": "Tene sordi.",
+          "italiano": "Ha soldi."
+        }
+      ],
+      "note": "Ad Alessano, come in gran parte del Sud, il possesso si esprime con tenere (tene) anziché con avere.",
+      "correlate": [
+        "sordi",
+        "sta-chinu",
+        "aggiu"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "sta-chinu",
+      "alessanese": "sta chinu",
+      "varianti": [
+        "chinu"
+      ],
+      "ipa": "/sta ˈkinu/",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "espressione",
+      "italiano": "è facoltoso, ricco, pieno di soldi (chinu = pieno)",
+      "esempi": [
+        {
+          "dialetto": "Chiru sta chinu!",
+          "italiano": "Quello è pieno di soldi / è facoltoso!"
+        }
+      ],
+      "note": "Chinu (dal latino plenus) mostra ancora l'esito pl- → chi- (come chiazza e cchiove).",
+      "correlate": [
+        "sordi",
+        "tene",
+        "sto"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "quantu-ta-fattu",
+      "alessanese": "quantu ta fattu",
+      "varianti": [],
+      "ipa": "/ˈkwantu ta ˈfatːu/",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "espressione",
+      "italiano": "quanto sei cresciuto!",
+      "esempi": [
+        {
+          "dialetto": "Uh, quantu ta fattu!",
+          "italiano": "Oh, quanto sei cresciuto!"
+        }
+      ],
+      "note": "Letteralmente «quanto ti sei fatto (grande)», tipica esclamazione affettuosa di parenti e compaesani.",
+      "correlate": [
+        "faci",
+        "ranne",
+        "piccinnu"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "comu-li-dice-a-capu",
+      "alessanese": "comu li dice a capu",
+      "varianti": [],
+      "ipa": "/ˈkɔmu li ˈditʃe a ˈkapu/",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "espressione",
+      "italiano": "come mi/gli dice la testa, secondo l'estro del momento",
+      "esempi": [
+        {
+          "dialetto": "Face sempre comu li dice a capu.",
+          "italiano": "Fa sempre come gli gira la testa."
+        }
+      ],
+      "note": "Conferma anche la forma piena comu accanto al troncamento com e il femminile a capu.",
+      "correlate": [
+        "com",
+        "dire",
+        "capu-tosta"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "mani-tisa",
+      "alessanese": "mani tisa",
+      "varianti": [],
+      "ipa": "/ˈmani ˈtisa/",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "espressione",
+      "italiano": "mano violenta, manesca, pronta a colpire",
+      "esempi": [
+        {
+          "dialetto": "Tene a mani tisa.",
+          "italiano": "Ha la mano pesante / è violento."
+        }
+      ],
+      "note": "Contrapposta a manu lesa (mano molle, senza forza).",
+      "correlate": [
+        "manu-lesa",
+        "mani",
+        "ssettare"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "manu-lesa",
+      "alessanese": "manu lesa",
+      "varianti": [],
+      "ipa": "/ˈmanu ˈlɛsa/",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "espressione",
+      "italiano": "mano molle, fiacca, priva di forza",
+      "esempi": [
+        {
+          "dialetto": "Tene a manu lesa.",
+          "italiano": "Ha la mano molle / senza forza."
+        }
+      ],
+      "note": "Contrapposta a mani tisa; legata alla stessa radice di aci me llesa.",
+      "correlate": [
+        "mani-tisa",
+        "aci-me-llesa",
+        "mani"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "aci-me-llesa",
+      "alessanese": "aci me llesa",
+      "varianti": [],
+      "ipa": "/ˈatʃi me ˈlːɛsa/",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "espressione",
+      "italiano": "mi sta tediando, mi sta stancando / sfiancando",
+      "esempi": [
+        {
+          "dialetto": "Chiru aci me llesa!",
+          "italiano": "Quello mi sta davvero stancando / tediando!"
+        }
+      ],
+      "note": "Espressione idiomatica vivissima con intensificazione iniziale in llesa (fiaccare, snervare).",
+      "correlate": [
+        "manu-lesa",
+        "nu-me-codda",
+        "sto-fiaccu"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "dalli",
+      "alessanese": "dalli",
+      "varianti": [
+        "dalli dalli e dalli"
+      ],
+      "ipa": "/ˈdalːi/",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "interiezione / proverbio",
+      "italiano": "daje!, forza!, insisti!",
+      "esempi": [
+        {
+          "dialetto": "Dalli, dalli e dalli, se rumpene puru i metalli!",
+          "italiano": "A forza di insistere si rompono perfino i metalli!"
+        }
+      ],
+      "note": "Usato sia come esortazione («daje!») sia nel celebre proverbio sulla tenacia.",
+      "correlate": [
+        "rumpere",
+        "dare",
+        "scasciare"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "rumpere",
+      "alessanese": "rumpere",
+      "varianti": [
+        "se rumpene"
+      ],
+      "ipa": "/ˈrumpeɾe/",
+      "categoria": "Verbi",
+      "tipo": "verbo",
+      "italiano": "rompere",
+      "esempi": [
+        {
+          "dialetto": "Dalli, dalli e dalli, se rumpene puru i metalli!",
+          "italiano": "A forza di insistere si rompono perfino i metalli!"
+        }
+      ],
+      "note": "Conferma la chiusura in u (rumpere) e la 3ª persona plurale regolare in -ene (rumpene). Sinonimo più energico: scasciare.",
+      "correlate": [
+        "scasciare",
+        "spriculare",
+        "dalli"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "scasciare",
+      "alessanese": "scasciare",
+      "varianti": [],
+      "ipa": "/skaʃˈʃaɾe/",
+      "categoria": "Verbi",
+      "tipo": "verbo",
+      "italiano": "rompere, sfasciare, spaccare",
+      "esempi": [
+        {
+          "dialetto": "Nu scasciare la seggia!",
+          "italiano": "Non rompere la sedia!"
+        }
+      ],
+      "note": "Più espressivo di rumpere; per «distruggere del tutto» si sale di grado a spriculare.",
+      "correlate": [
+        "rumpere",
+        "spriculare",
+        "ssettare"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "spriculare",
+      "alessanese": "spriculare",
+      "varianti": [],
+      "ipa": "/sprikuˈlaɾe/",
+      "categoria": "Verbi",
+      "tipo": "verbo",
+      "italiano": "distruggere, mandare in frantumi / in rovina",
+      "esempi": [
+        {
+          "dialetto": "A spriculatu tuttu!",
+          "italiano": "Ha distrutto tutto!"
+        }
+      ],
+      "note": "Verbo potentissimo e caratteristico della scala distruttiva alessanese: rumpere → scasciare → spriculare.",
+      "correlate": [
+        "scasciare",
+        "rumpere"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "ssettare",
+      "alessanese": "ssettare",
+      "varianti": [],
+      "ipa": "/sːetːˈaɾe/",
+      "categoria": "Verbi",
+      "tipo": "verbo",
+      "italiano": "dare un pugno, assestare un colpo secco",
+      "esempi": [
+        {
+          "dialetto": "Li ssettò unu!",
+          "italiano": "Gli ha assestato un pugno!"
+        }
+      ],
+      "note": "Con s- iniziale rafforzata (da assestare/assettare).",
+      "correlate": [
+        "puntapede",
+        "mani-tisa",
+        "scasciare"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "puntapede",
+      "alessanese": "puntapede",
+      "varianti": [],
+      "ipa": "/puntaˈpɛde/",
+      "categoria": "Corpo e Numeri",
+      "tipo": "sostantivo",
+      "italiano": "calcio (colpo dato col piede)",
+      "esempi": [
+        {
+          "dialetto": "Nu puntapede forte.",
+          "italiano": "Un calcio forte."
+        }
+      ],
+      "note": "Composto trasparente (punta + pede) con la e senza dittongo (come pedi).",
+      "correlate": [
+        "pedi",
+        "ssettare",
+        "mani-tisa"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "caddina",
+      "alessanese": "caddina",
+      "varianti": [],
+      "ipa": "/kaˈɖːina/",
+      "categoria": "Persone e Luoghi",
+      "tipo": "sostantivo",
+      "italiano": "gallina",
+      "esempi": [
+        {
+          "dialetto": "Le caddine stannu alla cisura.",
+          "italiano": "Le galline sono in campagna."
+        }
+      ],
+      "note": "Doppia evoluzione tipica del Salento meridionale: g- → c- e -ll- → doppia d retroflessa [ɖː].",
+      "correlate": [
+        "cavaddu",
+        "cisura"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "sangu",
+      "alessanese": "sangu",
+      "varianti": [],
+      "ipa": "/ˈsaŋgu/",
+      "categoria": "Corpo e Numeri",
+      "tipo": "sostantivo",
+      "italiano": "sangue",
+      "esempi": [
+        {
+          "dialetto": "Sangu e suduru.",
+          "italiano": "Sangue e sudore."
+        }
+      ],
+      "note": "Chiusura della vocale finale in -u.",
+      "correlate": [
+        "suduru",
+        "core",
+        "sta-moiuru"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "suduru",
+      "alessanese": "suduru",
+      "varianti": [],
+      "ipa": "/suˈduɾu/",
+      "categoria": "Corpo e Numeri",
+      "tipo": "sostantivo",
+      "italiano": "sudore",
+      "esempi": [
+        {
+          "dialetto": "Cu istu faugnu scinne u suduru.",
+          "italiano": "Con quest'afa scende il sudore."
+        }
+      ],
+      "note": "Armonizzazione vocalica in -u- (sudore → suduru).",
+      "correlate": [
+        "sangu",
+        "covutu",
+        "faugnu"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "sta-moiuru",
+      "alessanese": "sta moiuru",
+      "varianti": [
+        "moiuru"
+      ],
+      "ipa": "/sta ˈmɔjuɾu/",
+      "categoria": "Verbi",
+      "tipo": "espressione verbale",
+      "italiano": "sto morendo",
+      "esempi": [
+        {
+          "dialetto": "Osci de covutu sta moiuru!",
+          "italiano": "Oggi dal caldo sto morendo!"
+        }
+      ],
+      "note": "Costruzione progressiva sta + 1ª persona singolare moiuru (morire), spesso usata anche in senso iperbolico per stanchezza o caldo.",
+      "correlate": [
+        "sto-fiaccu",
+        "sta-progressivo",
+        "covutu"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "sto-fiaccu",
+      "alessanese": "sto fiaccu",
+      "varianti": [
+        "fiaccu"
+      ],
+      "ipa": "/stɔ ˈfjakːu/",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "espressione / aggettivo",
+      "italiano": "sto male, mi sento debole / giù di corda (fiaccu = fiacco, malandato)",
+      "esempi": [
+        {
+          "dialetto": "Osci sto fiaccu, nu me codda filu.",
+          "italiano": "Oggi sto male, non ho voglia di niente."
+        }
+      ],
+      "note": "L'opposto naturale di sto bonu per parlare della salute o dell'umore.",
+      "correlate": [
+        "sto",
+        "bonu",
+        "sta-moiuru",
+        "nu-me-codda"
       ],
       "fonte": "Parlante di Alessano",
       "audio": "",
