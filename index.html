@@ -127,25 +127,17 @@
 
       <details class="accordion">
         <summary>
-          <span>Verbi coniugati (<span id="paradigms-count">0</span>) e predittore</span>
+          <span>Verbi coniugati (<span id="paradigms-count">0</span>)</span>
           <span class="acc-chevron" aria-hidden="true"></span>
         </summary>
         <div class="accordion-body">
           <div class="paradigms-grid" id="paradigms-grid"></div>
-          <div class="mini-tool">
-            <label for="pred-verb-input">Prova a coniugare un verbo in <code>-are</code>:</label>
-            <div class="inline-row">
-              <input type="text" id="pred-verb-input" placeholder="es. scasciare, spriculare, buccare" value="scasciare" maxlength="60" />
-              <button type="button" class="btn-primary btn-sm" id="btn-predict-verb">Coniuga</button>
-            </div>
-            <div id="pred-verb-output"></div>
-          </div>
         </div>
       </details>
 
       <details class="accordion">
         <summary>
-          <span>Pronuncia (IPA) e pattern automatici</span>
+          <span>Pronuncia (IPA)</span>
           <span class="acc-chevron" aria-hidden="true"></span>
         </summary>
         <div class="accordion-body">
@@ -228,7 +220,7 @@
 
         <details class="accordion" id="block-settings">
           <summary>
-            <span>Salvataggi locali (<span id="local-count">0</span>) e backup archivio</span>
+            <span>Salvataggi locali (<span id="local-count">0</span>) ed esporta archivio</span>
             <span class="acc-chevron" aria-hidden="true"></span>
           </summary>
           <div class="accordion-body">
@@ -237,13 +229,9 @@
               <div id="local-list" class="local-list"></div>
             </div>
 
-            <div class="settings-group">
-              <p class="settings-label">Esporta archivio (<span id="missing-count">0</span> concetti base ancora da coprire)</p>
-              <div class="btn-row mt-8">
-                <button type="button" class="btn-primary btn-sm" id="btn-dl-dict">Scarica dizionario.json</button>
-                <button type="button" class="btn-ghost btn-sm" id="btn-dl-md">Manuale AI (.md)</button>
-                <button type="button" class="btn-ghost btn-sm" id="btn-dl-json">Capsula completa (.json)</button>
-              </div>
+            <div class="btn-row">
+              <button type="button" class="btn-primary btn-sm" id="btn-dl-dict">Scarica dizionario.json</button>
+              <button type="button" class="btn-ghost btn-sm" id="btn-dl-md">Scarica guida AI (.md)</button>
             </div>
           </div>
         </details>

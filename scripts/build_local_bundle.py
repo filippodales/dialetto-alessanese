@@ -11,7 +11,6 @@ FILES = {
     "dizionario": "dizionario.json",
     "grammatica": "grammatica.json",
     "corpus": "corpus.json",
-    "checklist": "checklist-raccolta.json",
     "fonti": "fonti.json",
     "ipotesi": "ipotesi.json",
 }

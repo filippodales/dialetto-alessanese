@@ -20,7 +20,7 @@
       "tipo": "Libro · Lessicografia",
       "titolo": "Vocabolario dei Dialetti Salentini (VDS, 3 voll.)",
       "autore": "Gerhard Rohlfs (Monaco 1956–1961; Congedo Editore, Galatina, 1976)",
-      "url": "https://www.unisalento.it/",
+      "url": "",
       "rilevanza": "Fondamentale · Alessano è punto di rilevamento ufficiale (sigla «al»)",
       "estratto": "Mappatura sistematica del lessico salentino del Novecento: ogni voce attestata nel comune di Alessano è contrassegnata dalla sigla «al» / «al-».",
       "cosaConferma": "Base storica indispensabile per verificare forme antiche novecentesche (come cursupinu, cisura, tiraturu, cania, cannizzu, prevete) e confrontarle con la parlata di oggi."
@@ -40,17 +40,17 @@
       "tipo": "Sito & Poesia Vernacolare",
       "titolo": "A.P.A. — Associazione per la Promozione di Alessano (Poesia e sunetti locali)",
       "autore": "Autori vernacolari di Alessano (es. Colella, Francesco Greco, «Le clorie de Alessanu»)",
-      "url": "https://www.apa-alessano.com/",
+      "url": "",
       "rilevanza": "Alta · Testi dialettali e memoria poetica del paese",
       "estratto": "Raccoglie articoli culturali, sunetti in vernacolo e letture dialettali dedicate alla vita sociale, alla satira e alle tradizioni di Alessano.",
-      "cosaConferma": "Ottima fonte da incrociare con l'Analizzatore Testi per individuare parole desuete e sottoporle a verifica con gli anziani."
+      "cosaConferma": "Fonte storica locale utile per individuare parole desuete da sottoporre a verifica con i parlanti."
     },
     {
       "id": "fracasso-alessano",
       "tipo": "Libro · Memoria e Poesia",
       "titolo": "«Alessano lo conosceva bene... eppur bisognava andare»",
       "autore": "Mario Fracasso (2000)",
-      "url": "https://www.salentolibri.it/",
+      "url": "",
       "rilevanza": "Media-Alta · Memoria locale ed emigrazione alessanese",
       "estratto": "Raccolta poetica legata alla comunità, ai luoghi e alla memoria orale di Alessano (reperibile presso la Biblioteca Comunale di Alessano e cataloghi locali).",
       "cosaConferma": "Utile per recuperare toponimi minori, mestieri e lessico affettivo della comunità alessanese."
@@ -70,7 +70,7 @@
       "tipo": "Sito · Riferimento Comparativo",
       "titolo": "Il dialetto salentino come si parla a Scorrano (di Giuseppe Presicce)",
       "autore": "Giuseppe Presicce (dialettosalentino.it)",
-      "url": "https://www.dialettosalentino.it/",
+      "url": "",
       "rilevanza": "Comparativa · Per misurare in cosa Alessano differisce dal Salento centrale",
       "estratto": "Documenta la variante di Scorrano citando spesso varianti di altri comuni (tra cui chiru e Alissanu).",
       "cosaConferma": "Indispensabile per contrasto: evidenzia le differenze nette di Alessano (vo/sto/do vs vau/stau, chiru vs quiḍḍu, istu vs quistu, fratama vs fraima di Tricase, de vs te)."

@@ -650,18 +650,6 @@ body.focus-mode .contribute-shell {
 .p-ask { border: none; background: var(--amber-soft); color: var(--amber); font-size: 0.76rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; cursor: pointer; }
 .p-ask:hover { background: #f6e4bc; }
 
-.mini-tool {
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-  font-size: 0.92rem;
-}
-
-.mini-tool label { display: block; font-weight: 600; margin-bottom: 8px; }
-.pred-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; font-size: 0.88rem; }
-.pred-cols > div { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; }
-.pred-cols ul { margin: 6px 0 0; padding-left: 16px; }
-
 .sources-list { display: flex; flex-direction: column; gap: 10px; }
 .source-row { padding: 10px 0; border-bottom: 1px solid var(--bg-soft); font-size: 0.91rem; line-height: 1.5; }
 .source-row:last-child { border-bottom: none; padding-bottom: 0; }
@@ -839,13 +827,6 @@ body.focus-mode .contribute-shell {
   animation: fadeIn 0.2s ease-out;
 }
 
-.feedback-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 8px;
-}
-
 .share-row {
   display: flex;
   align-items: center;
@@ -869,20 +850,7 @@ body.focus-mode .contribute-shell {
   color: var(--muted);
 }
 
-.inline-row { display: flex; gap: 8px; }
-.inline-row input {
-  flex: 1;
-  font-family: inherit;
-  font-size: 0.94rem;
-  color: var(--ink);
-  background: var(--bg);
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
-  padding: 9px 12px;
-}
-.inline-row input:focus { outline: none; border-color: var(--accent); box-shadow: var(--ring); }
-
-.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 
 .local-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
 .missing-row {
@@ -968,7 +936,6 @@ body.focus-mode .contribute-shell {
   .nav-tabs { width: 100%; }
   .nav-tab { flex: 1; text-align: center; padding: 8px 10px; }
   .rules-grid { grid-template-columns: 1fr; }
-  .pred-cols { grid-template-columns: 1fr; }
   .simple-card { padding: 20px 16px; }
   .composer-bar { gap: 10px; }
   .nav-mini { margin-left: auto; }
