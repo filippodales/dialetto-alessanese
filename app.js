@@ -81,7 +81,8 @@
     qIndex: 0,
     query: "",
     view: "parole",
-    busy: false
+    busy: false,
+    localDiskSync: false
   };
 
   function esc(str) {
@@ -234,7 +235,38 @@
       localStorage.setItem(STORAGE_DYN_Q_KEY, JSON.stringify(state.dynamicQuestions));
       localStorage.setItem(STORAGE_DONE_Q_KEY, JSON.stringify(state.doneQuestions));
     } catch {
-      // Ignora errori storage in ambienti restrittivi
+      if (!state.localDiskSync) {
+        toast("Il browser blocca il salvataggio su file:// — apri http://127.0.0.1:4173/");
+      }
+    }
+  }
+
+  async function detectLocalSaveServer() {
+    if (window.location.protocol !== "http:" || !/^(127\.0\.0\.1|localhost)$/.test(window.location.hostname)) {
+      return false;
+    }
+    try {
+      const res = await fetch("/api/local-status", { cache: "no-store" });
+      if (!res.ok) return false;
+      const data = await res.json();
+      return Boolean(data && data.localSave);
+    } catch {
+      return false;
+    }
+  }
+
+  async function syncToLocalDisk({ upsertEntries = [], removeEntryIds = [], doneQuestionIds = [], newHypotheses = [] } = {}) {
+    if (!state.localDiskSync) return false;
+    if (!upsertEntries.length && !removeEntryIds.length && !doneQuestionIds.length && !newHypotheses.length) return false;
+    try {
+      const res = await fetch("/api/local-save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ upsertEntries, removeEntryIds, doneQuestionIds, newHypotheses })
+      });
+      return res.ok;
+    } catch {
+      return false;
     }
   }
 
@@ -796,6 +828,7 @@
         const added = pushDynamicQuestions(parsed.nuoveDomande);
         if (added) {
           persistLocal();
+          syncToLocalDisk({ newHypotheses: parsed.nuoveDomande });
           renderContribute();
           toast(added === 1 ? "Elaborata 1 nuova domanda collegata!" : `Elaborate ${added} nuove domande collegate!`);
         }
@@ -885,7 +918,13 @@
     state.qIndex = 0;
     renderAll();
     const suffix = addedQ === 1 ? " · +1 nuova domanda" : addedQ > 1 ? ` · +${addedQ} nuove domande` : "";
-    toast(wasFixed ? `Salvata forma vera «${finalWord}»${suffix}` : `Confermata «${finalWord}»${suffix}`);
+    const baseMsg = wasFixed ? `Salvata forma vera «${finalWord}»${suffix}` : `Confermata «${finalWord}»${suffix}`;
+    toast(state.localDiskSync ? `${baseMsg} (su disco)` : baseMsg);
+    syncToLocalDisk({
+      upsertEntries: entry ? [entry] : [],
+      doneQuestionIds: [q.id],
+      newHypotheses: addedQ ? state.dynamicQuestions.slice(0, addedQ) : []
+    });
     maybeBackgroundMultiply();
   }
 
@@ -900,13 +939,18 @@
       const saved = pairs.map((p) => upsertLocalEntry(p)).filter(Boolean);
       const addedQ = localMultiply(saved);
       persistLocal();
+      syncToLocalDisk({
+        upsertEntries: saved,
+        newHypotheses: addedQ ? state.dynamicQuestions.slice(0, addedQ) : []
+      });
       input.value = "";
       if (addedQ) state.qIndex = 0;
       renderAll();
       const names = saved.map((s) => `«${s.alessanese}»`).join(", ");
       const savedTxt = saved.length === 1 ? `Salvata 1 voce (${names}).` : `Salvate ${saved.length} voci (${names}).`;
       const addedTxt = addedQ === 1 ? " Creata 1 nuova domanda collegata." : addedQ > 1 ? ` Create ${addedQ} nuove domande collegate.` : "";
-      showFeedback(`${savedTxt}${addedTxt}`);
+      const diskTxt = state.localDiskSync ? " Salvata in data/dizionario.json." : "";
+      showFeedback(`${savedTxt}${addedTxt}${diskTxt}`);
       return;
     }
 
@@ -933,20 +977,27 @@
       markQuestionDone(activeCard.id);
       const addedQ = saved ? localMultiply([saved]) : 0;
       persistLocal();
+      syncToLocalDisk({
+        upsertEntries: saved ? [saved] : [],
+        doneQuestionIds: [activeCard.id],
+        newHypotheses: addedQ ? state.dynamicQuestions.slice(0, addedQ) : []
+      });
       input.value = "";
       state.qIndex = 0;
       renderAll();
       const addedTxt = addedQ === 1 ? " Creata 1 nuova domanda collegata." : addedQ > 1 ? ` Create ${addedQ} nuove domande collegate.` : "";
-      showFeedback(`Risposta salvata nel dizionario!${addedTxt}`);
+      const diskTxt = state.localDiskSync ? " (salvata in data/dizionario.json)" : "";
+      showFeedback(`Risposta salvata nel dizionario${diskTxt}!${addedTxt}`);
       return;
     }
 
     const saved = upsertLocalEntry({ alessanese: raw, italiano: "(contributo da completare)", note: "Nota inserita dall'utente" });
     if (saved) localMultiply([saved]);
     persistLocal();
+    syncToLocalDisk({ upsertEntries: saved ? [saved] : [] });
     input.value = "";
     renderAll();
-    toast("Contributo salvato!");
+    toast(state.localDiskSync ? "Contributo salvato in data/dizionario.json!" : "Contributo salvato!");
   }
 
   async function handleSingleInput() {
@@ -971,13 +1022,46 @@
             const s = upsertLocalEntry(v);
             if (s) saved.push(s);
           }
+          // Rete di sicurezza: se la card attiva è stata chiusa ma il modello non ha emesso vociDaSalvare
+          if (parsed.chiudiCardCorrente && activeCard && !saved.length) {
+            if (activeCard.modo === "conferma") {
+              const isYes = /^(si|sì|esatto|giusto|vero|confermo|ok|certo)\b/i.test(raw);
+              const word = isYes
+                ? activeCard.alessanese
+                : raw.replace(/^(no\b[\s,.:;-]*|sbagliato\b[\s,.:;-]*|da noi\b[\s,.:;-]*|ad alessano\b[\s,.:;-]*|si dice\b[\s,.:;-]*|è\s+)+/i, "").trim() || activeCard.alessanese;
+              const s = upsertLocalEntry({
+                id: activeCard.entryId && isYes ? activeCard.entryId : slug(word),
+                alessanese: word,
+                italiano: activeCard.italiano,
+                categoria: activeCard.categoria,
+                tipo: activeCard.tipo
+              });
+              if (s) saved.push(s);
+            } else if (activeCard.modo === "aperta") {
+              const s = upsertLocalEntry({
+                alessanese: raw,
+                italiano: activeCard.concetto || activeCard.domanda,
+                categoria: activeCard.categoria || "Frasi e Modi di dire",
+                tipo: "risposta"
+              });
+              if (s) saved.push(s);
+            }
+          }
+          const doneIds = [];
           if (parsed.chiudiCardCorrente && activeCard) {
             markQuestionDone(activeCard.id);
+            doneIds.push(activeCard.id);
           }
-          const addedFromAi = pushDynamicQuestions(Array.isArray(parsed.nuoveDomande) ? parsed.nuoveDomande : []);
+          const newQs = Array.isArray(parsed.nuoveDomande) ? parsed.nuoveDomande : [];
+          const addedFromAi = pushDynamicQuestions(newQs);
           const addedLocal = addedFromAi ? 0 : localMultiply(saved);
           const totalAdded = addedFromAi + addedLocal;
           persistLocal();
+          const savedOnDisk = await syncToLocalDisk({
+            upsertEntries: saved,
+            doneQuestionIds: doneIds,
+            newHypotheses: newQs.length ? newQs : addedLocal ? state.dynamicQuestions.slice(0, addedLocal) : []
+          });
           input.value = "";
           if (totalAdded > 0 || parsed.chiudiCardCorrente) state.qIndex = 0;
           renderAll();
@@ -986,8 +1070,9 @@
             : totalAdded > 1
               ? `\n(+${totalAdded} nuove domande collegate aggiunte alla coda)`
               : "";
+          const diskNote = savedOnDisk && saved.length ? "\n(Salvato su disco in data/dizionario.json)" : "";
           const replyText = typeof parsed.risposta === "string" ? cleanStr(parsed.risposta, 1500) : "";
-          showFeedback(`${replyText || "Salvato e collegato nell'archivio."}${extraNote}`);
+          showFeedback(`${replyText || "Salvato e collegato nell'archivio."}${extraNote}${diskNote}`);
           return;
         }
       } catch (err) {
@@ -1159,8 +1244,10 @@
       if (!del) return;
       const id = del.dataset.delLocal;
       state.localEntries = state.localEntries.filter((x) => x.id !== id);
+      state.baseEntries = state.baseEntries.filter((x) => x.id !== id);
       state.dynamicQuestions = state.dynamicQuestions.filter((q) => q.sourceEntryId !== id);
       persistLocal();
+      syncToLocalDisk({ removeEntryIds: [id] });
       renderAll();
     });
 
@@ -1247,7 +1334,8 @@
       state.doneQuestions = [];
     }
 
-    const loaded = await loadAllData();
+    const [loaded, hasLocalServer] = await Promise.all([loadAllData(), detectLocalSaveServer()]);
+    state.localDiskSync = hasLocalServer;
     const dictData = loaded.dizionario || {};
     state.meta = dictData.meta;
     state.baseEntries = dictData.voci || [];
@@ -1255,6 +1343,13 @@
     state.corpus = (loaded.corpus || {}).testi || [];
     state.sources = (loaded.fonti || {}).fonti || [];
     state.baseIpotesi = (loaded.ipotesi || {}).ipotesi || [];
+
+    if (state.localDiskSync && (state.localEntries.length || state.doneQuestions.length)) {
+      syncToLocalDisk({
+        upsertEntries: state.localEntries,
+        doneQuestionIds: state.doneQuestions
+      });
+    }
 
     bindEvents();
     renderAll();
