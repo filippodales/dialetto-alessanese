@@ -3,6 +3,8 @@
 
   const STORAGE_DICT_KEY = "dialetto_alessanese_local_v1";
   const STORAGE_AI_KEY = "dialetto_alessanese_gemini_key_v1";
+  const STORAGE_IPO_KEY = "dialetto_alessanese_ipotesi_v1";
+  const STORAGE_IPO_DONE_KEY = "dialetto_alessanese_ipotesi_done_v1";
   const GEMINI_MODEL = "gemini-helium";
   const GEMINI_THINKING_LEVEL = "high";
 
@@ -45,6 +47,10 @@
     corpus: [],
     checklist: null,
     sources: [],
+    baseIpotesi: [],
+    localIpotesi: [],
+    dismissedIpotesi: [],
+    multIndex: 0,
     query: "",
     view: "parole",
     nonnaIndex: 0
@@ -305,6 +311,134 @@
     document.getElementById("nonna-q-hint").textContent = q.suggerimento;
   }
 
+  function activeIpotesi() {
+    const existing = new Set(allEntries().map((e) => norm(e.alessanese)));
+    const dismissed = new Set(state.dismissedIpotesi);
+    const seen = new Set();
+    const list = [];
+    for (const item of [...state.localIpotesi, ...state.baseIpotesi]) {
+      const id = item.id || `ipo-${slug(item.alessanese)}`;
+      const n = norm(item.alessanese);
+      if (!n || existing.has(n) || dismissed.has(id) || seen.has(n)) continue;
+      seen.add(n);
+      list.push({ ...item, id });
+    }
+    return list;
+  }
+
+  function renderMultiplier() {
+    const list = activeIpotesi();
+    const counter = document.getElementById("mult-counter");
+    const card = document.getElementById("mult-card");
+    counter.textContent = `${list.length} ipotesi pronte`;
+
+    if (!list.length) {
+      card.innerHTML = `<p class="muted" style="margin:0;">Hai già revisionato tutte le ipotesi! Clicca «Moltiplica da 5–10 nuove parole» per generarne altre.</p>`;
+      return;
+    }
+
+    if (state.multIndex >= list.length) state.multIndex = 0;
+    const item = list[state.multIndex];
+    const dots = (item.puntiniCollegati || []).map((d) => `<code>${esc(d)}</code>`).join(" + ");
+
+    document.getElementById("mult-word").textContent = item.alessanese;
+    document.getElementById("mult-it").textContent = `= ${item.italiano}`;
+    document.getElementById("mult-dots").innerHTML = `${dots ? `Puntini: ${dots} — ` : ""}${esc(item.spiegazione || item.meccanismo || "")}`;
+    const exEl = document.getElementById("mult-ex");
+    exEl.textContent = item.esempio ? `«${item.esempio}»` : "";
+    exEl.hidden = !item.esempio;
+    document.getElementById("mult-fix-row").hidden = true;
+    document.getElementById("mult-fix-input").value = "";
+  }
+
+  function promoteHypothesis(item, correctedWord = "") {
+    const finalWord = correctedWord.trim() || item.alessanese;
+    const wasFixed = correctedWord.trim() && norm(correctedWord) !== norm(item.alessanese);
+    const noteBase = item.spiegazione || "";
+    const note = wasFixed
+      ? `Forma corretta dal parlante (ipotesi iniziale: ${item.alessanese}). ${noteBase}`.trim()
+      : `Confermata dal Moltiplicatore (${(item.puntiniCollegati || []).join(" + ")}). ${noteBase}`.trim();
+
+    const entry = {
+      id: slug(finalWord),
+      alessanese: finalWord,
+      varianti: [],
+      ipa: "",
+      categoria: item.categoria || "Frasi e Modi di dire",
+      tipo: item.tipo || "voce",
+      italiano: item.italiano,
+      esempi: item.esempio && !wasFixed ? [{ dialetto: item.esempio, italiano: "" }] : [],
+      note,
+      correlate: [],
+      fonte: "Parlante di Alessano (confermata)",
+      audio: "",
+      stato: "verificato"
+    };
+    const idx = state.localEntries.findIndex((x) => x.id === entry.id);
+    if (idx >= 0) state.localEntries[idx] = entry;
+    else state.localEntries.push(entry);
+    localStorage.setItem(STORAGE_DICT_KEY, JSON.stringify(state.localEntries));
+
+    state.dismissedIpotesi.push(item.id);
+    localStorage.setItem(STORAGE_IPO_DONE_KEY, JSON.stringify(state.dismissedIpotesi));
+    renderAll();
+    toast(wasFixed ? `Salvata forma vera «${finalWord}»!` : `«${finalWord}» aggiunta al dizionario!`);
+  }
+
+  function buildMultiplierPrompt(seedText) {
+    return (
+      `Nuove informazioni da collegare all'archivio di Alessano: «${seedText || "tutto l'archivio attuale"}».\n` +
+      `Collega i puntini con le leggi fonetiche di Alessano (-ll-→dd, pl-→chi-, -nd-→-nn-, g-→c-, l+cons→r, -LJ-→j/i/∅, j/ge→sc, Ŏ→o, -au→-o, r+t→rd, -ene alla 3ª pl., dileguo di v) e genera 25 NUOVE ipotesi NON presenti nel dizionario.\n` +
+      `Rispondi SOLO in JSON valido: {"ipotesi":[{"alessanese":"...","italiano":"...","categoria":"...","tipo":"...","puntiniCollegati":["voce1","voce2"],"spiegazione":"...","esempio":"..."}]}`
+    );
+  }
+
+  async function runMultiplierAi() {
+    const key = localStorage.getItem(STORAGE_AI_KEY) || document.getElementById("ai-key-input").value.trim();
+    const seed = document.getElementById("mult-seed-input").value.trim();
+    if (!key) {
+      document.getElementById("ai-key-details").open = true;
+      return toast("Inserisci la chiave Gemini sotto o usa «Copia prompt moltiplicatore».");
+    }
+    const btn = document.getElementById("btn-mult-run-ai");
+    btn.disabled = true;
+    btn.textContent = "Collegamento puntini…";
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: buildAiMarkdown() }] },
+            contents: [{ role: "user", parts: [{ text: buildMultiplierPrompt(seed) }] }],
+            generationConfig: {
+              responseMimeType: "application/json",
+              thinkingConfig: { thinkingLevel: GEMINI_THINKING_LEVEL }
+            }
+          })
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+      const txt = data.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || "{}";
+      const parsed = JSON.parse(txt);
+      const added = (parsed.ipotesi || []).map((it) => ({ ...it, id: `ipo-${slug(it.alessanese)}` }));
+      if (!added.length) throw new Error("Nessuna nuova ipotesi restituita.");
+      state.localIpotesi = [...added, ...state.localIpotesi];
+      localStorage.setItem(STORAGE_IPO_KEY, JSON.stringify(state.localIpotesi));
+      state.multIndex = 0;
+      document.getElementById("mult-seed-input").value = "";
+      renderMultiplier();
+      toast(`Generate ${added.length} nuove ipotesi collegate!`);
+    } catch (err) {
+      toast(`Errore: ${err.message}`);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Genera 25 ipotesi con Gemini Helium";
+    }
+  }
+
   function renderMissingAndLocal() {
     const entries = allEntries();
     const map = new Map(entries.map((e) => [e.id, e]));
@@ -514,6 +648,46 @@
       predictVerb(document.getElementById("pred-verb-input").value);
     });
 
+    // Multiplier events
+    document.getElementById("btn-mult-yes").addEventListener("click", () => {
+      const list = activeIpotesi();
+      if (list.length) promoteHypothesis(list[state.multIndex]);
+    });
+    document.getElementById("btn-mult-fix").addEventListener("click", () => {
+      const row = document.getElementById("mult-fix-row");
+      row.hidden = !row.hidden;
+      if (!row.hidden) document.getElementById("mult-fix-input").focus();
+    });
+    document.getElementById("btn-mult-fix-save").addEventListener("click", () => {
+      const list = activeIpotesi();
+      const val = document.getElementById("mult-fix-input").value.trim();
+      if (!val) return toast("Scrivi la forma vera di Alessano.");
+      if (list.length) promoteHypothesis(list[state.multIndex], val);
+    });
+    document.getElementById("btn-mult-skip").addEventListener("click", () => {
+      const list = activeIpotesi();
+      if (!list.length) return;
+      state.multIndex = (state.multIndex + 1) % list.length;
+      renderMultiplier();
+    });
+    document.getElementById("btn-mult-wa-batch").addEventListener("click", () => {
+      const batch = activeIpotesi().slice(state.multIndex, state.multIndex + 5);
+      if (!batch.length) return toast("Nessuna ipotesi da inviare.");
+      const lines = batch.map((it, i) => `${i + 1}) ${it.alessanese} = ${it.italiano}`).join("\n");
+      const msg = `Ciao! Si dice così ad Alessano? Rispondimi pure con un vocale (sì / no, si dice…):\n${lines}`;
+      window.open(waUrl(msg), "_blank", "noopener");
+    });
+    document.getElementById("btn-mult-expand").addEventListener("click", () => {
+      const box = document.getElementById("mult-gen-box");
+      box.hidden = !box.hidden;
+      if (!box.hidden) document.getElementById("mult-seed-input").focus();
+    });
+    document.getElementById("btn-mult-run-ai").addEventListener("click", runMultiplierAi);
+    document.getElementById("btn-mult-copy-prompt").addEventListener("click", () => {
+      const seed = document.getElementById("mult-seed-input").value.trim();
+      copy(`${buildAiMarkdown()}\n\n---\n${buildMultiplierPrompt(seed)}`, "Prompt moltiplicatore copiato!");
+    });
+
     // AI
     document.getElementById("btn-run-ai").addEventListener("click", runGemini);
     document.getElementById("btn-copy-prompt").addEventListener("click", () => {
@@ -629,29 +803,41 @@
     renderDictionary();
     renderGrammar();
     renderNonna();
+    renderMultiplier();
     renderMissingAndLocal();
   }
 
   async function init() {
     try { state.localEntries = JSON.parse(localStorage.getItem(STORAGE_DICT_KEY) || "[]"); } catch { state.localEntries = []; }
+    try { state.localIpotesi = JSON.parse(localStorage.getItem(STORAGE_IPO_KEY) || "[]"); } catch { state.localIpotesi = []; }
+    try { state.dismissedIpotesi = JSON.parse(localStorage.getItem(STORAGE_IPO_DONE_KEY) || "[]"); } catch { state.dismissedIpotesi = []; }
     bindEvents();
     refreshKeyUi();
 
     try {
-      const [dR, gR, cR, mR, fR] = await Promise.all([
+      const [dR, gR, cR, mR, fR, iR] = await Promise.all([
         fetch("data/dizionario.json", { cache: "no-store" }),
         fetch("data/grammatica.json", { cache: "no-store" }),
         fetch("data/corpus.json", { cache: "no-store" }),
         fetch("data/checklist-raccolta.json", { cache: "no-store" }),
-        fetch("data/fonti.json", { cache: "no-store" })
+        fetch("data/fonti.json", { cache: "no-store" }),
+        fetch("data/ipotesi.json", { cache: "no-store" })
       ]);
-      const [d, g, c, m, f] = await Promise.all([dR.json(), gR.json(), cR.json(), mR.json(), fR.json()]);
+      const [d, g, c, m, f, ipo] = await Promise.all([
+        dR.json(),
+        gR.json(),
+        cR.json(),
+        mR.json(),
+        fR.json(),
+        iR.ok ? iR.json() : { ipotesi: [] }
+      ]);
       state.meta = d.meta;
       state.baseEntries = d.voci || [];
       state.grammar = g;
       state.corpus = c.testi || [];
       state.checklist = m;
       state.sources = f.fonti || [];
+      state.baseIpotesi = ipo.ipotesi || [];
       renderAll();
       predictVerb("scasciare");
       handleHash();

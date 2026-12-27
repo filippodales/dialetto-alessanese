@@ -139,6 +139,54 @@
 
     <!-- ==================== 3. IA & NONNA ==================== -->
     <section id="panel-ia" class="tab-panel" role="tabpanel" hidden>
+      <!-- Blocco 0: Moltiplicatore di conoscenza -->
+      <div class="simple-card" id="block-multiplier">
+        <div class="card-head-row">
+          <h2>Moltiplicatore di conoscenza</h2>
+          <span class="model-tag" id="mult-counter">— ipotesi</span>
+        </div>
+        <p class="muted">
+          Ipotesi dedotte collegando i puntini delle tue parole verificate. Conferma, correggi o mandane 5 su WhatsApp.
+        </p>
+
+        <div id="mult-card" class="mult-card">
+          <div class="mult-top">
+            <strong class="mult-word" id="mult-word">—</strong>
+            <span class="mult-it" id="mult-it">—</span>
+          </div>
+          <p class="mult-dots" id="mult-dots"></p>
+          <p class="word-ex" id="mult-ex"></p>
+
+          <div id="mult-fix-row" class="inline-row" style="margin-top: 10px;" hidden>
+            <input type="text" id="mult-fix-input" placeholder="Come si dice davvero ad Alessano?" />
+            <button type="button" class="btn-primary btn-sm" id="btn-mult-fix-save">Salva forma vera</button>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-primary btn-sm" id="btn-mult-yes">✓ Sì, si dice così</button>
+            <button type="button" class="btn-ghost btn-sm" id="btn-mult-fix">✎ No, si dice…</button>
+            <button type="button" class="btn-ghost btn-sm" id="btn-mult-skip">Salta →</button>
+          </div>
+        </div>
+
+        <div class="mult-footer">
+          <button type="button" class="btn-whatsapp btn-sm" id="btn-mult-wa-batch">Manda 5 ipotesi su WhatsApp</button>
+          <button type="button" class="btn-link" id="btn-mult-expand">Moltiplica da 5–10 nuove parole →</button>
+        </div>
+
+        <div id="mult-gen-box" class="mult-gen-box" hidden>
+          <textarea
+            id="mult-seed-input"
+            rows="2"
+            placeholder="Scrivi 5–10 nuove parole o frasi (es. petra, focu, caddina, urpe…) e l'IA collegherà i puntini generando 20–30 nuove ipotesi…"
+          ></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn-primary btn-sm" id="btn-mult-run-ai">Genera 25 ipotesi con Gemini Helium</button>
+            <button type="button" class="btn-ghost btn-sm" id="btn-mult-copy-prompt">Copia prompt moltiplicatore</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Blocco 1: IA (Gemini Helium High) -->
       <div class="simple-card" id="block-ia">
         <div class="card-head-row">

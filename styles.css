@@ -111,6 +111,7 @@ code {
 
 /* Nonna focus mode */
 body.nonna-focus .nav-tabs,
+body.nonna-focus #block-multiplier,
 body.nonna-focus #block-ia,
 body.nonna-focus #block-extras,
 body.nonna-focus #nonna-share-row {
@@ -508,6 +509,63 @@ body.nonna-focus #nonna-share-row {
 
 .missing-list, .local-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
 .missing-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; background: var(--bg); border-radius: 8px; font-size: 0.9rem; }
+
+/* Multiplier */
+.mult-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.mult-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+}
+
+.mult-word {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--ink);
+}
+
+.mult-it {
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.mult-dots {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.mult-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.mult-gen-box {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--bg-soft);
+}
+
+.mult-gen-box textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.94rem;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
 
 /* ==================== BUTTONS & TOAST ==================== */
 
