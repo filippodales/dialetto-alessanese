@@ -114,9 +114,13 @@
   }
 
   function persistLocal() {
-    localStorage.setItem(STORAGE_DICT_KEY, JSON.stringify(state.localEntries));
-    localStorage.setItem(STORAGE_DYN_Q_KEY, JSON.stringify(state.dynamicQuestions));
-    localStorage.setItem(STORAGE_DONE_Q_KEY, JSON.stringify(state.doneQuestions));
+    try {
+      localStorage.setItem(STORAGE_DICT_KEY, JSON.stringify(state.localEntries));
+      localStorage.setItem(STORAGE_DYN_Q_KEY, JSON.stringify(state.dynamicQuestions));
+      localStorage.setItem(STORAGE_DONE_Q_KEY, JSON.stringify(state.doneQuestions));
+    } catch {
+      // Ignora errori storage in ambienti restrittivi
+    }
   }
 
   function upsertLocalEntry(entry) {
@@ -974,8 +978,18 @@
     });
     if (updateHash) {
       const target = focusMode ? "#domande" : name === "dizionario" ? "" : `#${name}`;
-      history.replaceState(null, "", target || window.location.pathname + window.location.search);
+      try {
+        history.replaceState(null, "", target || window.location.pathname + window.location.search);
+      } catch {
+        window.location.hash = target;
+      }
     }
+  }
+
+  function publicBaseUrl() {
+    return window.location.protocol === "https:" || (window.location.protocol === "http:" && !/^(127\.0\.0\.1|localhost)$/.test(window.location.hostname))
+      ? `${window.location.origin}${window.location.pathname}`
+      : "https://filippodales.github.io/dialetto-alessanese/";
   }
 
   function handleHash() {
@@ -1032,7 +1046,7 @@
 
     document.getElementById("entries-list").addEventListener("click", (e) => {
       const cp = e.target.closest("[data-copy-id]");
-      if (cp) return copy(`${window.location.origin}${window.location.pathname}#voce-${cp.dataset.copyId}`, "Link copiato!");
+      if (cp) return copy(`${publicBaseUrl()}#voce-${cp.dataset.copyId}`, "Link copiato!");
       const wa = e.target.closest("[data-wa-id]");
       if (wa) {
         const item = allEntries().find((x) => x.id === wa.dataset.waId);
@@ -1092,7 +1106,7 @@
       window.open(waUrl(`Dialetto di Alessano:\n${promptLine}${tail}`), "_blank", "noopener");
     });
 
-    const shareLink = () => `${window.location.origin}${window.location.pathname}#domande`;
+    const shareLink = () => `${publicBaseUrl()}#domande`;
     document.getElementById("btn-copy-share-link").addEventListener("click", () => copy(shareLink(), "Link copiato!"));
     document.getElementById("btn-wa-invite").addEventListener("click", () => {
       window.open(
@@ -1181,6 +1195,44 @@
     renderSettings();
   }
 
+  function loadLocalBundle() {
+    return new Promise((resolve, reject) => {
+      if (window.__ALESSANESE_DATA__) return resolve(window.__ALESSANESE_DATA__);
+      const s = document.createElement("script");
+      s.src = "data/bundle.js";
+      s.onload = () => (window.__ALESSANESE_DATA__ ? resolve(window.__ALESSANESE_DATA__) : reject(new Error("Bundle locale vuoto")));
+      s.onerror = () => reject(new Error("Impossibile caricare data/bundle.js"));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function loadAllData() {
+    if (window.location.protocol === "file:") {
+      return loadLocalBundle();
+    }
+    try {
+      const [dictRes, gramRes, corpRes, checkRes, srcRes, ipoRes] = await Promise.all([
+        fetch("data/dizionario.json"),
+        fetch("data/grammatica.json"),
+        fetch("data/corpus.json"),
+        fetch("data/checklist-raccolta.json"),
+        fetch("data/fonti.json"),
+        fetch("data/ipotesi.json").catch(() => null)
+      ]);
+      if (!dictRes.ok) throw new Error(`HTTP ${dictRes.status}`);
+      return {
+        dizionario: await dictRes.json(),
+        grammatica: await gramRes.json(),
+        corpus: await corpRes.json(),
+        checklist: await checkRes.json(),
+        fonti: await srcRes.json(),
+        ipotesi: ipoRes && ipoRes.ok ? await ipoRes.json() : { ipotesi: [] }
+      };
+    } catch {
+      return loadLocalBundle();
+    }
+  }
+
   async function init() {
     try {
       state.localEntries = JSON.parse(localStorage.getItem(STORAGE_DICT_KEY) || "[]");
@@ -1201,23 +1253,15 @@
       state.doneQuestions = [];
     }
 
-    const [dictRes, gramRes, corpRes, checkRes, srcRes, ipoRes] = await Promise.all([
-      fetch("data/dizionario.json"),
-      fetch("data/grammatica.json"),
-      fetch("data/corpus.json"),
-      fetch("data/checklist-raccolta.json"),
-      fetch("data/fonti.json"),
-      fetch("data/ipotesi.json").catch(() => null)
-    ]);
-
-    const dictData = await dictRes.json();
+    const loaded = await loadAllData();
+    const dictData = loaded.dizionario || {};
     state.meta = dictData.meta;
     state.baseEntries = dictData.voci || [];
-    state.grammar = await gramRes.json();
-    state.corpus = (await corpRes.json()).testi || [];
-    state.checklist = await checkRes.json();
-    state.sources = (await srcRes.json()).fonti || [];
-    state.baseIpotesi = ipoRes && ipoRes.ok ? (await ipoRes.json()).ipotesi || [] : [];
+    state.grammar = loaded.grammatica || null;
+    state.corpus = (loaded.corpus || {}).testi || [];
+    state.checklist = loaded.checklist || null;
+    state.sources = (loaded.fonti || {}).fonti || [];
+    state.baseIpotesi = (loaded.ipotesi || {}).ipotesi || [];
 
     bindEvents();
     refreshKeyUi();
