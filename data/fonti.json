@@ -10,10 +10,10 @@
       "tipo": "Archivio Audio & Fonetico",
       "titolo": "LFSAG — «A tramuntana e llu sule» (Alessano - Montesardo)",
       "autore": "Antonio Romano & Valentina De Iacovo · Università di Torino",
-      "url": "https://www.lfsag.unito.it/",
+      "url": "https://www.lfsag.unito.it/ark/table_ita.html",
       "rilevanza": "Altissima · Audio e trascrizione scientifica specifica di Alessano/Montesardo",
       "estratto": "«A tramuntana e llu sule sta' sse llitacàvane su cci' era lu cchiù forte… lu sule allora ssìu picca picca e ttantu bbastò cu fface schiattare de cóvutu…»",
-      "cosaConferma": "Conferma direttamente ad Alessano/Montesardo: covutu (caldo), sule (sole), tramuntana, picca (poco), de (di), sta + verbo, chiru (quello) e l'assenza di dittongazione della Ŏ."
+      "cosaConferma": "Audio originale ⋆⋆⋆ di Alessano-Montesardo (ora ascoltabile e trascritto integralmente nella scheda Proverbi e frasi!): conferma doi, chiru, covutu, de, aci, sule, tramuntana, nzignò, picca picca, spicciatu, torna."
     },
     {
       "id": "rohlfs-vds",
@@ -30,10 +30,10 @@
       "tipo": "Libro · Dialettologia",
       "titolo": "Salento — Carta dei Dialetti Italiani (CDI) & Studi Linguistici Salentini",
       "autore": "Giovan Battista Mancarella · Università del Salento",
-      "url": "https://www.unisalento.it/",
+      "url": "https://ese-journals.unisalento.it/index.php/idomeneo/article/download/15280/13276",
       "rilevanza": "Alta · Classificazione fonetica del Capo di Leuca",
       "estratto": "Traccia la linea Gallipoli–Maglie–Otranto che separa il salentino centrale (leccese) dal salentino meridionale estremo dove si colloca Alessano.",
-      "cosaConferma": "Spiega scientificamente l'asimmetria vocalica riscontrata nel nostro archivio: Ŏ sempre monottongo (focu, core, bonu, novu, scola) e Ĕ metafonetica in ie davanti a -u (mieru, ientu vs petra, pedi)."
+      "cosaConferma": "PDF open-access letto: colloca la fascia Maglie–Ruffano–Alessano–Gagliano nel tipo fonetico senza dittongazione leccese e cita il documento del 1577 (Brancaccio) in cui Alessano figura tra i centri di parlata romanza con clero greco e latino."
     },
     {
       "id": "apa-alessano",
@@ -60,10 +60,10 @@
       "tipo": "Video · Reportage",
       "titolo": "Borghi d'Italia — Alessano (Lecce) · TV2000",
       "autore": "TV2000 (disponibile su YouTube)",
-      "url": "https://www.youtube.com/results?search_query=Borghi+d%27Italia+Alessano+Lecce",
+      "url": "https://www.youtube.com/watch?v=zbXT3z_rbCM",
       "rilevanza": "Media · Video culturale su Alessano, piatti tipici e parlato locale",
       "estratto": "Reportage televisivo dedicato al centro storico di Alessano, Montesardo, tradizioni, cucina e interviste agli abitanti.",
-      "cosaConferma": "Analizzabile con lo script scripts/analizza_fonte.py per estrarre eventuali espressioni dialettali e nomi di piatti/luoghi dal parlato."
+      "cosaConferma": "Analizzato con gemini-helium: contiene un invito in dialetto alessanese (27:12–27:25: vaniti, fi, frati, ulia, percé, iddu, puru) e piatti locali (21:23–23:18: paparotta, marenna, ficandò, massa, pupiddi)."
     },
     {
       "id": "dialettosalentino-comp",

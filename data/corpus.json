@@ -160,6 +160,30 @@
       "fonte": "Madre (Alessano)",
       "audio": "",
       "stato": "verificato"
+    },
+    {
+      "id": "corpus-lfsag-tramuntana",
+      "titolo": "A tramuntana e lu sule (Audio LFSAG Alessano–Montesardo)",
+      "contesto": "Registrazione fonetica ufficiale · LFSAG Università di Torino (V. De Iacovo & A. Romano)",
+      "alessanese": "Nu giurnu a tramuntana e lu sule aci se litacavane cu bbìdene ci de tutti doi era u cchiù forte. Quannu àne vistu nu ristianu ca ci rravava tuttu ccucciatu ntra na giacca, se mìsene d'accordu ca u cchiù forte de tutti doi era d'essere chiru ca riuscìa cu li leva a giacca lu ristianu. A tramuntana nzignò ppe prima cu ttira cu tutta a forza ca tenìa, ma chiù ttarava e chiù u ristianu se strincìa ntra a giacca, finca quannu a tramuntana nu ll'àne lassatu scire. U sule allora ssìu picca picca, e tantu bastò cu se face scattare de covutu u ristianu, ca se n'è llavatu fucennu a giacca. Cusì è spicciatu, ca a tramuntana n'à persa a scummessa. T'è piaciutu stu fattu? Vo' cu tu cuntu torna?",
+      "italiano": "Un giorno la tramontana e il sole litigavano per vedere chi dei due fosse il più forte. Quando videro un uomo che arrivava tutto imbacuccato in una giacca, si misero d'accordo che il più forte dei due sarebbe stato quello che riusciva a togliergli la giacca. La tramontana incominciò per prima a soffiare con tutta la forza che aveva, ma più soffiava e più l'uomo si stringeva nella giacca, finché la tramontana non lo lasciò andare. Il sole allora uscì pian piano, e tanto bastò a far scoppiare dal caldo l'uomo, che se la tolse in fretta. Così è finita, che la tramontana ha perso la scommessa. Ti è piaciuto questo racconto? Vuoi che te lo racconti di nuovo?",
+      "glossa": "aci se litacavane [stavano litigando] cu bbìdene [per vedere] ci de tutti doi [chi dei due] u cchiù forte [il più forte] | ristianu [cristiano/uomo] ccucciatu [avvolto] ntra [dentro] | chiru [quello] cu li leva [a togliergli] | nzignò [cominciò] cu ttira [a soffiare] | ssìu picca picca [uscì piano piano] scattare de covutu [scoppiare di caldo] fucennu [di corsa] | è spicciatu [è finita] | vo' cu tu cuntu torna [vuoi che te lo racconti di nuovo].",
+      "note": "Trascrizione integrale (inedita sul sito LFSAG) ricavata dall'audio originale ⋆⋆⋆ di Alessano-Montesardo con gemini-helium e verifica uditiva. Conferma doi, chiru, covutu, de, aci, -ò (nzignò, bastò), -ene (bbìdene, mìsene) e Ŏ senza dittongo.",
+      "fonte": "LFSAG Università di Torino (Alessano-Montesardo)",
+      "audio": "https://www.lfsag.unito.it/ark/tramontane/trm_itdia_le_f_alessano_montesardo.mp3",
+      "stato": "verificato"
+    },
+    {
+      "id": "corpus-tv2000-calzolaio",
+      "titolo": "Invito ad Alessano nel ricordo di don Tonino Bello (TV2000)",
+      "contesto": "Parlato televisivo · Borghi d'Italia — Alessano (Antonio Calzolaio, 27:12–27:25)",
+      "alessanese": "Ulia v'invitu tutti cu vaniti Alessano, a lu paese de don Tonino Bello, percé iddu ne vulia bene e ne trattava comu fi e comu frati. E se vaniti, ve trattamu puru nui così, comu iddu.",
+      "italiano": "Vorrei invitarvi tutti a venire ad Alessano, al paese di don Tonino Bello, perché lui ci voleva bene e ci trattava come figli e come fratelli. E se venite, vi trattiamo pure noi così, come lui.",
+      "glossa": "ulia [vorrei] cu vaniti [a venire] a lu paese de [al paese di] percé [perché] iddu [lui] ne vulia bene [ci voleva bene] ne trattava comu fi e comu frati [ci trattava come figli e fratelli] ve trattamu puru nui [vi trattiamo pure noi].",
+      "note": "Estratto dal video TV2000 (min. 27:12–27:25) tramite gemini-helium. Conferma dal vivo ad Alessano: vaniti, fi (caduta di -LJ- dopo i), frati, ulia/vulia, ne/ve, percé, comu, iddu, puru, nui.",
+      "fonte": "TV2000 · Borghi d'Italia: Alessano",
+      "audio": "",
+      "stato": "verificato"
     }
   ]
 }

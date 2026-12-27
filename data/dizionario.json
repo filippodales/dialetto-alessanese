@@ -7,7 +7,7 @@
     "linguaIso": "nap/scn-salentino-meridionale (varietà locale: Alessano)",
     "principio": "Solo forme autentiche di Alessano: ogni lacuna resta esplicitamente segnata come da verificare, senza mai riempirla con forme del leccese o di altri comuni.",
     "ultimoAggiornamento": "2026-12-27",
-    "versione": "2.4"
+    "versione": "2.5"
   },
   "voci": [
     {
@@ -15,7 +15,8 @@
       "alessanese": "istu",
       "varianti": [
         "ista",
-        "isti"
+        "isti",
+        "stu"
       ],
       "ipa": "/ˈistu/",
       "categoria": "Dimostrativi e Pronomi",
@@ -251,7 +252,9 @@
       "id": "voju",
       "alessanese": "voju",
       "varianti": [
-        "vulia"
+        "vulia",
+        "ulia",
+        "vo' (vuoi)"
       ],
       "ipa": "/ˈvɔju/",
       "categoria": "Verbi",
@@ -2568,7 +2571,7 @@
           "italiano": "Io vengo domani, loro vengono dopodomani."
         }
       ],
-      "note": "Coniugazione presente completa: vegnu, ve, vene, vanimu, vaniti, venene. Mostra l'apertura protonica e → a in vanimu/vaniti e la 3ª pl. in -ene.",
+      "note": "Coniugazione presente completa: vegnu, ve, vene, vanimu, vaniti, venene. Mostra l'apertura protonica e → a in vanimu/vaniti e la 3ª pl. in -ene. Confermata dal vivo la 2ª plurale vaniti anche nel parlato TV2000 di Alessano (27:13).",
       "correlate": [
         "vo",
         "su-sciutu",
@@ -3018,7 +3021,9 @@
     {
       "id": "cristianu",
       "alessanese": "cristianu",
-      "varianti": [],
+      "varianti": [
+        "ristianu"
+      ],
       "ipa": "/krisˈtjanu/",
       "categoria": "Persone e Luoghi",
       "tipo": "sostantivo",
@@ -3029,7 +3034,7 @@
           "italiano": "Non c'è nessuna persona per strada."
         }
       ],
-      "note": "Usato in senso universale per «persona» (non solo religioso).",
+      "note": "Usato in senso universale per «persona» (non solo religioso). Nell'audio LFSAG di Alessano-Montesardo compare sistematicamente con caduta di c- dopo vocale: nu ristianu / u ristianu.",
       "correlate": [
         "omu",
         "fimmana",
@@ -4791,7 +4796,7 @@
       "tipo": "numerali (1–10, 20, 100)",
       "italiano": "uno/una, due, tre, quattro, cinque, sei, sette, otto, nove, dieci, venti, cento",
       "esempi": [],
-      "note": "Raccolti con la madre (Alessano): forme come doi, quattru, ottu, vinti, centu seguono fedelmente il vocalismo del Capo di Leuca; da riverificare con Nonna eventuali sfumature (es. unu/una, dece/dieci).",
+      "note": "Raccolti con la madre (Alessano): forme come doi, quattru, ottu, vinti, centu seguono fedelmente il vocalismo del Capo di Leuca; da riverificare con Nonna eventuali sfumature (es. unu/una, dece/dieci). La forma «doi» (due) è confermata anche nell'audio LFSAG di Alessano-Montesardo («tutti doi»).",
       "correlate": [
         "mutu",
         "picca"
@@ -4869,6 +4874,533 @@
         "terra"
       ],
       "fonte": "Madre (Alessano) · da confermare",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "aci",
+      "alessanese": "aci",
+      "varianti": [],
+      "ipa": "/ˈatʃi/",
+      "categoria": "Verbi",
+      "tipo": "particella progressiva",
+      "italiano": "marca progressiva (sta / stavano + verbo)",
+      "esempi": [
+        {
+          "dialetto": "Chiru aci me llesa!",
+          "italiano": "Quello mi sta davvero stancando!"
+        },
+        {
+          "dialetto": "A tramuntana e lu sule aci se litacavane.",
+          "italiano": "La tramontana e il sole stavano litigando."
+        }
+      ],
+      "note": "Particella progressiva caratteristica di Alessano e Montesardo, confermata sia dal vivo (aci me llesa) sia nell'audio LFSAG UniTo (aci se litacavane).",
+      "correlate": [
+        "aci-me-llesa",
+        "sta-progressivo",
+        "liticare"
+      ],
+      "fonte": "Parlante di Alessano + LFSAG UniTo",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "cu",
+      "alessanese": "cu",
+      "varianti": [],
+      "ipa": "/ku/",
+      "categoria": "Dimostrativi e Pronomi",
+      "tipo": "congiunzione / preposizione",
+      "italiano": "che, a, per (introduce verbi al posto dell'infinito); anche «con»",
+      "esempi": [
+        {
+          "dialetto": "Ulia v'invitu tutti cu vaniti Alessano.",
+          "italiano": "Vorrei invitarvi tutti a venire ad Alessano."
+        },
+        {
+          "dialetto": "Moi daffore nce cu mori de covutu.",
+          "italiano": "Adesso là fuori c'è da morire dal caldo."
+        }
+      ],
+      "note": "Congiunzione cardine del salentino (provoca raddoppiamento consonantico: cu vvo, cu ttira, cu bbìdene). Nel parlato rapido spesso cade dopo voju e tocca.",
+      "correlate": [
+        "vo",
+        "nce-cu",
+        "venire"
+      ],
+      "fonte": "Parlante di Alessano + LFSAG + TV2000",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "puru",
+      "alessanese": "puru",
+      "varianti": [],
+      "ipa": "/ˈpuɾu/",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "avverbio",
+      "italiano": "pure, anche, perfino",
+      "esempi": [
+        {
+          "dialetto": "Dalli, dalli e dalli, se rumpene puru i metalli!",
+          "italiano": "A forza di insistere si rompono perfino i metalli!"
+        },
+        {
+          "dialetto": "Ve trattamu puru nui così.",
+          "italiano": "Vi trattiamo pure noi così."
+        }
+      ],
+      "note": "Confermato sia dal vivo ad Alessano sia nel video TV2000 (27:23).",
+      "correlate": [
+        "dalli",
+        "nui"
+      ],
+      "fonte": "Parlante di Alessano + TV2000",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "cchiu",
+      "alessanese": "cchiù",
+      "varianti": [
+        "chiù"
+      ],
+      "ipa": "/ˈcːu/",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "avverbio",
+      "italiano": "più",
+      "esempi": [
+        {
+          "dialetto": "Era u cchiù forte de tutti doi.",
+          "italiano": "Era il più forte di tutti e due."
+        }
+      ],
+      "note": "Dal latino plus (pl- → chi-). Documentato nell'audio LFSAG di Alessano-Montesardo; da confermare ad Alessano centro.",
+      "correlate": [
+        "mutu",
+        "picca"
+      ],
+      "fonte": "LFSAG UniTo · Alessano-Montesardo",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "nzignare",
+      "alessanese": "nzignare",
+      "varianti": [
+        "nzignò"
+      ],
+      "ipa": "/ntsiɲˈɲaɾe/",
+      "categoria": "Verbi",
+      "tipo": "verbo",
+      "italiano": "cominciare, iniziare",
+      "esempi": [
+        {
+          "dialetto": "A tramuntana nzignò ppe prima cu ttira.",
+          "italiano": "La tramontana incominciò per prima a soffiare."
+        }
+      ],
+      "note": "Passato remoto nzignò (-au → -ò). Estratto dall'audio LFSAG di Alessano-Montesardo.",
+      "correlate": [
+        "spicciare",
+        "tramuntana"
+      ],
+      "fonte": "LFSAG UniTo · Alessano-Montesardo",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "ccucciatu",
+      "alessanese": "ccucciatu",
+      "varianti": [],
+      "ipa": "/kːutːˈʃatu/",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "aggettivo",
+      "italiano": "imbacuccato, avvolto ben stretto nei vestiti",
+      "esempi": [
+        {
+          "dialetto": "Nu ristianu tuttu ccucciatu ntra na giacca.",
+          "italiano": "Un uomo tutto avvolto in una giacca."
+        }
+      ],
+      "note": "Estratto dall'audio LFSAG di Alessano-Montesardo.",
+      "correlate": [
+        "ntra",
+        "cristianu",
+        "friddu"
+      ],
+      "fonte": "LFSAG UniTo · Alessano-Montesardo",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "ntra",
+      "alessanese": "ntra",
+      "varianti": [],
+      "ipa": "/ntra/",
+      "categoria": "Dimostrativi e Pronomi",
+      "tipo": "preposizione",
+      "italiano": "dentro, in",
+      "esempi": [
+        {
+          "dialetto": "Se strincìa ntra a giacca.",
+          "italiano": "Si stringeva dentro la giacca."
+        }
+      ],
+      "note": "Dal latino intra con aferesi di i-. Estratto dall'audio LFSAG di Alessano-Montesardo.",
+      "correlate": [
+        "ccucciatu",
+        "strincere"
+      ],
+      "fonte": "LFSAG UniTo · Alessano-Montesardo",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "levare",
+      "alessanese": "levare",
+      "varianti": [
+        "leva",
+        "llavatu"
+      ],
+      "ipa": "/leˈvaɾe/",
+      "categoria": "Verbi",
+      "tipo": "verbo",
+      "italiano": "togliere, levare",
+      "esempi": [
+        {
+          "dialetto": "Cu li leva a giacca lu ristianu.",
+          "italiano": "A togliere la giacca all'uomo."
+        }
+      ],
+      "note": "Estratto dall'audio LFSAG di Alessano-Montesardo.",
+      "correlate": [
+        "piare",
+        "ccucciatu"
+      ],
+      "fonte": "LFSAG UniTo · Alessano-Montesardo",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "strincere",
+      "alessanese": "strincere",
+      "varianti": [
+        "strincìa"
+      ],
+      "ipa": "/ˈstrintʃeɾe/",
+      "categoria": "Verbi",
+      "tipo": "verbo",
+      "italiano": "stringere",
+      "esempi": [
+        {
+          "dialetto": "U ristianu se strincìa ntra a giacca.",
+          "italiano": "L'uomo si stringeva nella giacca."
+        }
+      ],
+      "note": "Conferma la regola dell'affricata palatale sorda [tʃ] (strincìa, come manciu). Fonte: LFSAG Alessano-Montesardo.",
+      "correlate": [
+        "ntra",
+        "manciare"
+      ],
+      "fonte": "LFSAG UniTo · Alessano-Montesardo",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "ssire",
+      "alessanese": "ssire",
+      "varianti": [
+        "ssìu"
+      ],
+      "ipa": "/ˈsːiɾe/",
+      "categoria": "Verbi",
+      "tipo": "verbo",
+      "italiano": "uscire (pass. rem. 3ª sing.: ssìu = uscì)",
+      "esempi": [
+        {
+          "dialetto": "U sule allora ssìu picca picca.",
+          "italiano": "Il sole allora uscì pian piano."
+        }
+      ],
+      "note": "Aferesi di e- iniziale (< essìu). Estratto dall'audio LFSAG di Alessano-Montesardo.",
+      "correlate": [
+        "sule",
+        "picca",
+        "fore"
+      ],
+      "fonte": "LFSAG UniTo · Alessano-Montesardo",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "scattare",
+      "alessanese": "scattare",
+      "varianti": [],
+      "ipa": "/skatːˈaɾe/",
+      "categoria": "Verbi",
+      "tipo": "verbo",
+      "italiano": "scoppiare, schiattare (es. dal caldo)",
+      "esempi": [
+        {
+          "dialetto": "Tantu bastò cu se face scattare de covutu.",
+          "italiano": "Tanto bastò a far scoppiare di caldo."
+        }
+      ],
+      "note": "Estratto dall'audio LFSAG di Alessano-Montesardo.",
+      "correlate": [
+        "covutu",
+        "sta-moiuru"
+      ],
+      "fonte": "LFSAG UniTo · Alessano-Montesardo",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "fucire",
+      "alessanese": "fucire",
+      "varianti": [
+        "fucennu"
+      ],
+      "ipa": "/fuˈtʃiɾe/",
+      "categoria": "Verbi",
+      "tipo": "verbo",
+      "italiano": "fuggire, correre (gerundio fucennu = di corsa, in tutta fretta)",
+      "esempi": [
+        {
+          "dialetto": "Se n'è llavatu fucennu a giacca.",
+          "italiano": "Se l'è tolta in tutta fretta la giacca."
+        }
+      ],
+      "note": "Mostra c sorda [tʃ] e assimilazione -nd- → -nn- in fucennu. Fonte: LFSAG Alessano-Montesardo.",
+      "correlate": [
+        "levare",
+        "vo"
+      ],
+      "fonte": "LFSAG UniTo · Alessano-Montesardo",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "spicciare",
+      "alessanese": "spicciare",
+      "varianti": [
+        "spicciatu"
+      ],
+      "ipa": "/spitːˈʃaɾe/",
+      "categoria": "Verbi",
+      "tipo": "verbo",
+      "italiano": "finire, terminare, concludere",
+      "esempi": [
+        {
+          "dialetto": "Cusì è spicciatu.",
+          "italiano": "Così è finita."
+        }
+      ],
+      "note": "Opposto di nzignare (cominciare). Fonte: LFSAG Alessano-Montesardo.",
+      "correlate": [
+        "nzignare"
+      ],
+      "fonte": "LFSAG UniTo · Alessano-Montesardo",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "torna",
+      "alessanese": "torna",
+      "varianti": [
+        "ttorna"
+      ],
+      "ipa": "/ˈtɔrna/",
+      "categoria": "Tempo",
+      "tipo": "avverbio",
+      "italiano": "di nuovo, ancora, un'altra volta",
+      "esempi": [
+        {
+          "dialetto": "Vo' cu tu cuntu torna?",
+          "italiano": "Vuoi che te lo racconti di nuovo?"
+        }
+      ],
+      "note": "Conferma la Ŏ latina senza dittongazione. Fonte: LFSAG Alessano-Montesardo.",
+      "correlate": [
+        "cuntare",
+        "moi"
+      ],
+      "fonte": "LFSAG UniTo · Alessano-Montesardo",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "liticare",
+      "alessanese": "liticare",
+      "varianti": [
+        "se litacavane"
+      ],
+      "ipa": "/litiˈkaɾe/",
+      "categoria": "Verbi",
+      "tipo": "verbo",
+      "italiano": "litigare",
+      "esempi": [
+        {
+          "dialetto": "A tramuntana e lu sule aci se litacavane.",
+          "italiano": "La tramontana e il sole stavano litigando."
+        }
+      ],
+      "note": "Imperfetto 3ª pl. in -avane (litacavane). Fonte: LFSAG Alessano-Montesardo.",
+      "correlate": [
+        "aci",
+        "tramuntana",
+        "sule"
+      ],
+      "fonte": "LFSAG UniTo · Alessano-Montesardo",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "fi",
+      "alessanese": "fi",
+      "varianti": [],
+      "ipa": "/ˈfi/",
+      "categoria": "Famiglia",
+      "tipo": "sostantivo (pl.)",
+      "italiano": "figli",
+      "esempi": [
+        {
+          "dialetto": "Ne trattava comu fi e comu frati.",
+          "italiano": "Ci trattava come figli e come fratelli."
+        }
+      ],
+      "note": "Plurale perfettamente coerente con fia (figlia) e fima (mio figlio): caduta totale del nesso -LJ- dopo i. Attestato nel parlato di Alessano (TV2000, 27:19).",
+      "correlate": [
+        "fia",
+        "fima",
+        "frati"
+      ],
+      "fonte": "TV2000 Borghi d'Italia · Alessano",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "frati",
+      "alessanese": "frati",
+      "varianti": [],
+      "ipa": "/ˈfrati/",
+      "categoria": "Famiglia",
+      "tipo": "sostantivo (pl.)",
+      "italiano": "fratelli",
+      "esempi": [
+        {
+          "dialetto": "Ne trattava comu fi e comu frati.",
+          "italiano": "Ci trattava come figli e come fratelli."
+        }
+      ],
+      "note": "Plurale del sostantivo base da cui derivano fratama / fravata. Attestato nel video TV2000 su Alessano (27:20).",
+      "correlate": [
+        "fratama",
+        "fi"
+      ],
+      "fonte": "TV2000 Borghi d'Italia · Alessano",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "paparotta",
+      "alessanese": "paparotta",
+      "varianti": [
+        "marenna"
+      ],
+      "ipa": "/papaˈrɔtːa/",
+      "categoria": "Cucina e Casa",
+      "tipo": "piatto tradizionale",
+      "italiano": "piatto contadino povero con pane raffermo fritto e legumi o verdure avanzati",
+      "esempi": [
+        {
+          "dialetto": "A paparotta (o marenna).",
+          "italiano": "La paparotta (o merenda contadina)."
+        }
+      ],
+      "note": "Documentato nella cucina tradizionale di Alessano (TV2000 Borghi d'Italia, 21:23).",
+      "correlate": [
+        "marenna",
+        "pane",
+        "pasuli"
+      ],
+      "fonte": "TV2000 Borghi d'Italia · Alessano",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "marenna",
+      "alessanese": "marenna",
+      "varianti": [],
+      "ipa": "/maˈrɛnːa/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo",
+      "italiano": "merenda / colazione contadina sostanziosa (anche sinonimo di paparotta)",
+      "esempi": [],
+      "note": "Conferma l'assimilazione -nd- → -nn- (< merenda). Attestata nel video TV2000 su Alessano (21:24).",
+      "correlate": [
+        "paparotta",
+        "pane",
+        "mmane"
+      ],
+      "fonte": "TV2000 Borghi d'Italia · Alessano",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "ficando",
+      "alessanese": "ficandò",
+      "varianti": [],
+      "ipa": "/fikanˈdɔ/",
+      "categoria": "Cucina e Casa",
+      "tipo": "piatto tradizionale",
+      "italiano": "peperoni fritti con sponsali e pomodori",
+      "esempi": [],
+      "note": "Piatto tradizionale legato a una sagra estiva di Alessano (TV2000, 21:56); da confermare la grafia/pronuncia locale esatta (ficandò / fricandò).",
+      "correlate": [
+        "spunzali",
+        "oiu"
+      ],
+      "fonte": "TV2000 Borghi d'Italia · Alessano",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "massa",
+      "alessanese": "massa",
+      "varianti": [],
+      "ipa": "/ˈmasːa/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo / piatto tradizionale",
+      "italiano": "tagliatelle fresche fatte a mano di semola e acqua (es. massa cu li ciciri)",
+      "esempi": [],
+      "note": "Documentata nella gastronomia di Alessano (TV2000, 22:13).",
+      "correlate": [
+        "ciciri",
+        "sagne-torte",
+        "simula"
+      ],
+      "fonte": "TV2000 Borghi d'Italia · Alessano",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "pupiddi",
+      "alessanese": "pupiddi",
+      "varianti": [],
+      "ipa": "/puˈpiɖːi/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo (pl.)",
+      "italiano": "zerri / menole (piccoli pesci poveri locali)",
+      "esempi": [],
+      "note": "Conserva la doppia d retroflessa [ɖː]. Documentato nel video TV2000 su Alessano (23:18).",
+      "correlate": [
+        "paseddi",
+        "beddu"
+      ],
+      "fonte": "TV2000 Borghi d'Italia · Alessano",
       "audio": "",
       "stato": "da_verificare"
     }
