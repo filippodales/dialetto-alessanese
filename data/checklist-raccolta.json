@@ -7,116 +7,360 @@
     {
       "nome": "Pronomi, Dimostrativi e Particelle",
       "items": [
-        { "concetto": "io", "idCollegato": "ieu" },
-        { "concetto": "tu", "idCollegato": "" },
-        { "concetto": "lui / lei", "idCollegato": "iddu" },
-        { "concetto": "noi", "idCollegato": "" },
-        { "concetto": "voi", "idCollegato": "" },
-        { "concetto": "loro", "idCollegato": "" },
-        { "concetto": "questo / questa / questi", "idCollegato": "istu" },
-        { "concetto": "quello / quella / quelli", "idCollegato": "chiru" },
-        { "concetto": "chi / che cosa", "idCollegato": "ci" },
-        { "concetto": "dove", "idCollegato": "addu" },
-        { "concetto": "quando / come / perché", "idCollegato": "" },
-        { "concetto": "non / niente / nessuno", "idCollegato": "nenzi" }
+        {
+          "concetto": "io",
+          "idCollegato": "ieu"
+        },
+        {
+          "concetto": "tu / Lei di cortesia",
+          "idCollegato": "tie"
+        },
+        {
+          "concetto": "lui / lei",
+          "idCollegato": "iddu"
+        },
+        {
+          "concetto": "noi",
+          "idCollegato": "nui"
+        },
+        {
+          "concetto": "voi (da confermare: vui?)",
+          "idCollegato": "vui"
+        },
+        {
+          "concetto": "loro",
+          "idCollegato": "iddi"
+        },
+        {
+          "concetto": "questo / questa / questi",
+          "idCollegato": "istu"
+        },
+        {
+          "concetto": "quello / quella / quelli",
+          "idCollegato": "chiru"
+        },
+        {
+          "concetto": "chi / che cosa",
+          "idCollegato": "ci"
+        },
+        {
+          "concetto": "dove",
+          "idCollegato": "addu"
+        },
+        {
+          "concetto": "quando / come / perché",
+          "idCollegato": "quannu"
+        },
+        {
+          "concetto": "non / niente / nessuno",
+          "idCollegato": "ciuveddi"
+        }
       ]
     },
     {
       "nome": "Verbi Fondamentali (Presente & Passato)",
       "items": [
-        { "concetto": "essere (presente e passato)", "idCollegato": "ete" },
-        { "concetto": "stare / trovarsi", "idCollegato": "sto" },
-        { "concetto": "avere / dovere", "idCollegato": "aggiu" },
-        { "concetto": "andare (presente)", "idCollegato": "vo" },
-        { "concetto": "andare (passato)", "idCollegato": "su-sciutu" },
-        { "concetto": "venire", "idCollegato": "" },
-        { "concetto": "fare", "idCollegato": "faci" },
-        { "concetto": "dire / parlare", "idCollegato": "" },
-        { "concetto": "mangiare", "idCollegato": "manciare" },
-        { "concetto": "bere", "idCollegato": "" },
-        { "concetto": "dormire", "idCollegato": "" },
-        { "concetto": "vedere / guardare", "idCollegato": "ne-vitimu" },
-        { "concetto": "sentire / ascoltare", "idCollegato": "" },
-        { "concetto": "sapere / capire", "idCollegato": "nu-sacciu" },
-        { "concetto": "volere", "idCollegato": "voju" },
-        { "concetto": "potere", "idCollegato": "" },
-        { "concetto": "dare / prendere / portare", "idCollegato": "" },
-        { "concetto": "lavorare", "idCollegato": "" }
+        {
+          "concetto": "essere (presente e passato)",
+          "idCollegato": "ete"
+        },
+        {
+          "concetto": "stare / trovarsi",
+          "idCollegato": "sto"
+        },
+        {
+          "concetto": "avere / dovere",
+          "idCollegato": "aggiu"
+        },
+        {
+          "concetto": "andare (presente)",
+          "idCollegato": "vo"
+        },
+        {
+          "concetto": "andare (passato)",
+          "idCollegato": "su-sciutu"
+        },
+        {
+          "concetto": "venire",
+          "idCollegato": "venire"
+        },
+        {
+          "concetto": "fare",
+          "idCollegato": "faci"
+        },
+        {
+          "concetto": "dire / parlare",
+          "idCollegato": "cuntare"
+        },
+        {
+          "concetto": "mangiare",
+          "idCollegato": "manciare"
+        },
+        {
+          "concetto": "bere",
+          "idCollegato": "vavire"
+        },
+        {
+          "concetto": "dormire / appisolarsi",
+          "idCollegato": "durmire"
+        },
+        {
+          "concetto": "vedere / guardare",
+          "idCollegato": "ne-vitimu"
+        },
+        {
+          "concetto": "sentire / sentito",
+          "idCollegato": "ntisu"
+        },
+        {
+          "concetto": "sapere / capire",
+          "idCollegato": "sapire"
+        },
+        {
+          "concetto": "volere",
+          "idCollegato": "voju"
+        },
+        {
+          "concetto": "potere",
+          "idCollegato": "putire"
+        },
+        {
+          "concetto": "dare / prendere",
+          "idCollegato": "dare"
+        },
+        {
+          "concetto": "lavorare",
+          "idCollegato": "faticare"
+        }
       ]
     },
     {
       "nome": "Famiglia e Persone",
       "items": [
-        { "concetto": "padre (mio / tuo)", "idCollegato": "sirma" },
-        { "concetto": "madre (mia / tua)", "idCollegato": "mama" },
-        { "concetto": "fratello (mio / tuo)", "idCollegato": "fratama" },
-        { "concetto": "sorella (mia / tua)", "idCollegato": "sorma" },
-        { "concetto": "cugino (1° e 2° grado)", "idCollegato": "cursupinu" },
-        { "concetto": "nonno / nonna", "idCollegato": "nonnama" },
-        { "concetto": "zio / zia", "idCollegato": "zima" },
-        { "concetto": "marito / moglie", "idCollegato": "maritama" },
-        { "concetto": "figlio / figlia / bambino", "idCollegato": "fia" },
-        { "concetto": "ragazzo / ragazza", "idCollegato": "vagnone" },
-        { "concetto": "uomo / donna / persona", "idCollegato": "" }
+        {
+          "concetto": "padre (mio / tuo)",
+          "idCollegato": "sirma"
+        },
+        {
+          "concetto": "madre (mia / tua)",
+          "idCollegato": "mama"
+        },
+        {
+          "concetto": "fratello (mio / tuo)",
+          "idCollegato": "fratama"
+        },
+        {
+          "concetto": "sorella (mia / tua)",
+          "idCollegato": "sorma"
+        },
+        {
+          "concetto": "cugino (1° e 2° grado)",
+          "idCollegato": "cursupinu"
+        },
+        {
+          "concetto": "nonno / nonna",
+          "idCollegato": "nonnama"
+        },
+        {
+          "concetto": "zio / zia",
+          "idCollegato": "zima"
+        },
+        {
+          "concetto": "marito / moglie",
+          "idCollegato": "maritama"
+        },
+        {
+          "concetto": "figlio / figlia",
+          "idCollegato": "fima"
+        },
+        {
+          "concetto": "ragazzo / ragazza",
+          "idCollegato": "vagnone"
+        },
+        {
+          "concetto": "uomo / donna / persona",
+          "idCollegato": "cristianu"
+        }
       ]
     },
     {
       "nome": "Tempo, Giorni e Stagioni",
       "items": [
-        { "concetto": "adesso", "idCollegato": "moi" },
-        { "concetto": "oggi", "idCollegato": "osci" },
-        { "concetto": "ieri", "idCollegato": "ieri" },
-        { "concetto": "l'altro ieri / giorno", "idCollegato": "l-otru-giurnu" },
-        { "concetto": "domani", "idCollegato": "crai" },
-        { "concetto": "dopodomani", "idCollegato": "pescrai" },
-        { "concetto": "fra tre giorni", "idCollegato": "perscriddi" },
-        { "concetto": "mattina / sera / notte", "idCollegato": "" },
-        { "concetto": "giorni della settimana", "idCollegato": "" },
-        { "concetto": "mesi e stagioni", "idCollegato": "" }
+        {
+          "concetto": "adesso",
+          "idCollegato": "moi"
+        },
+        {
+          "concetto": "oggi",
+          "idCollegato": "osci"
+        },
+        {
+          "concetto": "ieri",
+          "idCollegato": "ieri"
+        },
+        {
+          "concetto": "l'altro ieri / giorno",
+          "idCollegato": "l-otru-giurnu"
+        },
+        {
+          "concetto": "domani",
+          "idCollegato": "crai"
+        },
+        {
+          "concetto": "dopodomani",
+          "idCollegato": "pescrai"
+        },
+        {
+          "concetto": "fra tre giorni",
+          "idCollegato": "perscriddi"
+        },
+        {
+          "concetto": "mattina / sera / notte",
+          "idCollegato": "mmane"
+        },
+        {
+          "concetto": "giorni della settimana (lun/sab/dom)",
+          "idCollegato": "lunadia"
+        },
+        {
+          "concetto": "mesi e stagioni",
+          "idCollegato": ""
+        }
       ]
     },
     {
       "nome": "Natura, Meteo e Territorio",
       "items": [
-        { "concetto": "caldo", "idCollegato": "covutu" },
-        { "concetto": "freddo / gelare", "idCollegato": "friddu" },
-        { "concetto": "favonio / afa", "idCollegato": "faugnu" },
-        { "concetto": "arsura / secchezza", "idCollegato": "siccarizza" },
-        { "concetto": "piovere / diluviare", "idCollegato": "sta-la-mina" },
-        { "concetto": "sole / luna / stelle / cielo", "idCollegato": "" },
-        { "concetto": "vento / tramontana / scirocco", "idCollegato": "ientu" },
-        { "concetto": "lampi / tuoni / fulmini", "idCollegato": "lampu" },
-        { "concetto": "ulivo / podere / campagna", "idCollegato": "cisura" },
-        { "concetto": "toponimi locali (da confermare)", "idCollegato": "" }
+        {
+          "concetto": "caldo",
+          "idCollegato": "covutu"
+        },
+        {
+          "concetto": "freddo / gelare",
+          "idCollegato": "friddu"
+        },
+        {
+          "concetto": "favonio / afa",
+          "idCollegato": "faugnu"
+        },
+        {
+          "concetto": "arsura / secchezza",
+          "idCollegato": "siccarizza"
+        },
+        {
+          "concetto": "piovere / diluviare",
+          "idCollegato": "sta-la-mina"
+        },
+        {
+          "concetto": "sole",
+          "idCollegato": "sule"
+        },
+        {
+          "concetto": "luna / stelle / cielo",
+          "idCollegato": ""
+        },
+        {
+          "concetto": "vento / tramontana / scirocco",
+          "idCollegato": "ientu"
+        },
+        {
+          "concetto": "lampi / tuoni / fulmini",
+          "idCollegato": "lampu"
+        },
+        {
+          "concetto": "terra / pietra / fuoco",
+          "idCollegato": "focu"
+        },
+        {
+          "concetto": "ulivo / podere / campagna",
+          "idCollegato": "cisura"
+        },
+        {
+          "concetto": "toponimi locali (da confermare)",
+          "idCollegato": ""
+        }
       ]
     },
     {
       "nome": "Casa, Cucina e Vita Quotidiana",
       "items": [
-        { "concetto": "casa / a casa", "idCollegato": "ccasa" },
-        { "concetto": "pane / semola / pasta", "idCollegato": "pane" },
-        { "concetto": "olio / olive / vino", "idCollegato": "mieru" },
-        { "concetto": "verdure e legumi locali", "idCollegato": "foje-reste" },
-        { "concetto": "oggetti di casa (cassetto…)", "idCollegato": "tiraturu" },
-        { "concetto": "strada / piazza / chiesa", "idCollegato": "" }
+        {
+          "concetto": "casa / a casa",
+          "idCollegato": "ccasa"
+        },
+        {
+          "concetto": "pane / semola / pasta",
+          "idCollegato": "pane"
+        },
+        {
+          "concetto": "olio / olive / vino",
+          "idCollegato": "mieru"
+        },
+        {
+          "concetto": "verdure, legumi e frutta",
+          "idCollegato": "maranci"
+        },
+        {
+          "concetto": "tavola / sedia / cassetto",
+          "idCollegato": "banca"
+        },
+        {
+          "concetto": "strada / piazza / chiesa",
+          "idCollegato": "chiazza"
+        }
       ]
     },
     {
       "nome": "Corpo Umano, Numeri e Aggettivi",
       "items": [
-        { "concetto": "testa / occhi / bocca / naso", "idCollegato": "capu-tosta" },
-        { "concetto": "mani / piedi / cuore / schiena", "idCollegato": "" },
-        { "concetto": "numeri da 1 a 20 (e 100)", "idCollegato": "" },
-        { "concetto": "colori base (bianco, nero, rosso…)", "idCollegato": "" },
-        { "concetto": "bello / brutto", "idCollegato": "beddu" },
-        { "concetto": "buono / cattivo", "idCollegato": "bonu" },
-        { "concetto": "grande / piccolo", "idCollegato": "" },
-        { "concetto": "vecchio / giovane / nuovo", "idCollegato": "" },
-        { "concetto": "tanto / poco / tutto / niente", "idCollegato": "" },
-        { "concetto": "saluti ed espressioni cortesi", "idCollegato": "ne-vitimu" },
-        { "concetto": "avvertimenti e modi di dire", "idCollegato": "nu-me-codda" },
-        { "concetto": "animali comuni (cavallo, cane, gatto…)", "idCollegato": "cavaddu" },
-        { "concetto": "proverbi tradizionali di Alessano", "idCollegato": "simula" }
+        {
+          "concetto": "testa / bocca",
+          "idCollegato": "mucca"
+        },
+        {
+          "concetto": "mani / piedi / cuore / schiena",
+          "idCollegato": "spadda"
+        },
+        {
+          "concetto": "occhi / naso / orecchie",
+          "idCollegato": ""
+        },
+        {
+          "concetto": "numeri da 1 a 20 (e 100)",
+          "idCollegato": ""
+        },
+        {
+          "concetto": "colori base (bianco, rosso, nero)",
+          "idCollegato": "nivuru"
+        },
+        {
+          "concetto": "bello / buono",
+          "idCollegato": "beddu"
+        },
+        {
+          "concetto": "brutto / cattivo",
+          "idCollegato": ""
+        },
+        {
+          "concetto": "grande / piccolo",
+          "idCollegato": "ranne"
+        },
+        {
+          "concetto": "nuovo",
+          "idCollegato": "novu"
+        },
+        {
+          "concetto": "vecchio / giovane",
+          "idCollegato": ""
+        },
+        {
+          "concetto": "tanto / poco / niente",
+          "idCollegato": "mutu"
+        },
+        {
+          "concetto": "saluti, modi di dire e proverbi",
+          "idCollegato": "nu-me-codda"
+        }
       ]
     }
   ]

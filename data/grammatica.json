@@ -9,101 +9,215 @@
       "grafia": "dd",
       "ipa": "[ɖː]",
       "descrizione": "Occlusiva retroflessa sonora intensa (da -LL- latino): punta della lingua arrotolata indietro sul palato duro.",
-      "esempi": ["iddu", "idda", "beddu", "cavaddu", "friddu", "paseddi", "nu me codda", "perscriddi"]
+      "esempi": [
+        "iddu",
+        "iddi",
+        "beddu",
+        "cavaddu",
+        "friddu",
+        "spadda",
+        "paseddi",
+        "ciuveddi",
+        "nu me codda"
+      ]
     },
     {
       "grafia": "r (in chiru)",
       "ipa": "[ɾ]",
       "descrizione": "Monovibrante nel dimostrativo lontano (a differenza di quiḍḍu del salentino centrale).",
-      "esempi": ["chiru", "chira", "chiri"]
+      "esempi": [
+        "chiru",
+        "chira",
+        "chiri"
+      ]
     },
     {
-      "grafia": "ie vs o (vocalismo)",
-      "ipa": "[jɛ] vs [ɔ]",
-      "descrizione": "Asimmetria vocalica cruciale di Alessano: la Ĕ latina dittonga in ie (mieru, ientu, muierama), mentre la Ŏ resta monottongo o (bonu, fore, covutu, tronu).",
-      "esempi": ["mieru", "ientu", "muierama", "bonu", "fore", "covutu", "tronu"]
+      "grafia": "ie (metafonetico) vs e / o",
+      "ipa": "[jɛ] vs [ɛ] / [ɔ]",
+      "descrizione": "Legge vocalica cardine di Alessano: la Ĕ latina dittonga in ie davanti a -u finale (mieru, ientu), ma resta e davanti ad -a/-i (petra, terra, pedi). La Ŏ non dittonga MAI (focu, core, novu, notte, omu, bonu, fore, tronu).",
+      "esempi": [
+        "mieru",
+        "ientu",
+        "petra",
+        "pedi",
+        "focu",
+        "core",
+        "novu",
+        "omu",
+        "notte"
+      ]
     },
     {
       "grafia": "-o (da -au)",
       "ipa": "[ɔ]",
       "descrizione": "Chiusura sistematica del dittongo -au in -o nei verbi ad alta frequenza e nella 3ª sing. del passato remoto in -are.",
-      "esempi": ["vo", "sto", "manciò"]
+      "esempi": [
+        "vo",
+        "sto",
+        "do",
+        "manciò"
+      ]
     },
     {
-      "grafia": "j / i (da -LJ-)",
+      "grafia": "j / i / ∅ (da -LJ-)",
       "ipa": "[j] / ∅",
-      "descrizione": "Il gruppo latino -LJ- si risolve sempre in semivocale j / i o cade dopo i (mai nell'esito velarizzato -gghj-).",
-      "esempi": ["voju", "oiu", "foje / foie", "muierama", "fia"]
+      "descrizione": "Il gruppo latino -LJ- si risolve sempre in j/i oppure cade dopo i (mai velarizzato in -gghj-).",
+      "esempi": [
+        "voju",
+        "oiu",
+        "foje / foie",
+        "muierama",
+        "fia",
+        "fima",
+        "piare"
+      ]
     },
     {
-      "grafia": "c + i/e",
-      "ipa": "[tʃ]",
-      "descrizione": "Affricata palatale sempre sorda anche dove l'italiano ha la sonora (mangiare → manciare).",
-      "esempi": ["sta manciu", "ci", "faci", "fici", "cisura", "ciciri"]
+      "grafia": "chi- (da pl-)",
+      "ipa": "[kj] / [cː]",
+      "descrizione": "Evoluzione meridionale del nesso latino pl- (e cl-) in chi-.",
+      "esempi": [
+        "chiazza",
+        "chiesia",
+        "sta cchiove"
+      ]
     },
     {
-      "grafia": "sc + i/e",
-      "ipa": "[ʃ]",
-      "descrizione": "Fricativa postalveolare sorda (anche come esito di g palatale latina: gelare → scelare).",
-      "esempi": ["sciamu", "su sciutu", "se scela", "osci", "cuscinu", "sciroccu"]
+      "grafia": "-nn- (da -nd-)",
+      "ipa": "[nː]",
+      "descrizione": "Assimilazione progressiva di -nd- in -nn-.",
+      "esempi": [
+        "quannu",
+        "ranne"
+      ]
     },
     {
-      "grafia": "l + cons. → r / ov",
-      "ipa": "[r] / [ov]",
-      "descrizione": "Rotacismo o vocalizzazione di l davanti a consonante.",
-      "esempi": ["furmine", "covutu", "l'otru giurnu"]
+      "grafia": "dileguo iniziale (b-, v-, g-)",
+      "ipa": "∅",
+      "descrizione": "Caduta della consonante iniziale in parole specifiche ad alta frequenza.",
+      "esempi": [
+        "iancu (bianco)",
+        "ientu (vento)",
+        "ranne (grande)"
+      ]
     },
     {
-      "grafia": "r + t → rd",
-      "ipa": "[rd]",
-      "descrizione": "Sonorizzazione della t del possessivo enclitico -ta dopo consonante r.",
-      "esempi": ["sirda", "sorda"]
+      "grafia": "c + i/e · sc + i/e",
+      "ipa": "[tʃ] · [ʃ]",
+      "descrizione": "Affricata palatale sempre sorda (manciu, perce, cisura) e fricativa sc- (sciamu, su sciutu, se scela, osci).",
+      "esempi": [
+        "sta manciu",
+        "perce",
+        "cisura",
+        "sciamu",
+        "su sciutu",
+        "se scela"
+      ]
+    },
+    {
+      "grafia": "l + cons. → r / ov / ∅",
+      "ipa": "[r] / [ov] / ∅",
+      "descrizione": "Rotacismo, vocalizzazione o caduta di l davanti a consonante.",
+      "esempi": [
+        "furmine",
+        "covutu",
+        "l'otru giurnu",
+        "mutu"
+      ]
+    },
+    {
+      "grafia": "r + t → rd · b → m",
+      "ipa": "[rd] · [m]",
+      "descrizione": "Sonorizzazione di -ta dopo r nei possessivi di parentela (sirda, sorda) e passaggio labiale b → m in mucca (bocca).",
+      "esempi": [
+        "sirda",
+        "sorda",
+        "mucca"
+      ]
     },
     {
       "grafia": "raddoppiamento",
       "ipa": "[Cː]",
       "descrizione": "Raddoppiamento fonosintattico della consonante iniziale dopo sta, aggiu, cu, a (spesso fusa).",
-      "esempi": ["sta ccasa", "sta cchiove", "aggiu ffare", "cu vvo"]
+      "esempi": [
+        "sta ccasa",
+        "sta cchiove",
+        "aggiu ffare",
+        "cu vvo"
+      ]
     }
   ],
   "regoleSintassi": [
     {
       "numero": "01",
-      "titolo": "Chiusura -au → -o e vocalismo asimmetrico (ie sì, ue no)",
-      "spiegazione": "Ad Alessano -au si chiude sempre in -o (vo, sto, manciò). Nel vocalismo tonico la Ĕ latina dittonga in ie (mieru, ientu, muierama), mentre la Ŏ non dittonga mai (bonu, fore, covutu, tronu).",
+      "titolo": "Desinenza -ene per la 3ª plurale presente e chiusura -o",
+      "spiegazione": "Quasi tutti i verbi regolari e semiregolari formano la 3ª persona plurale presente in -ene atona (venene, dicene, cuntene, vivene, capiscene, potene, piene, fatichene), mentre i monosillabi chiudono in -annu (sannu, dannu). Alla 1ª singolare vo, sto, do chiudono in -o (mai -au).",
       "esempi": [
-        { "dialetto": "ieu vo · sto bonu · manciò", "italiano": "io vado · sto bene · mangiò" },
-        { "dialetto": "mieru · ientu · muierama", "italiano": "vino · vento · mia moglie" }
+        {
+          "dialetto": "venene · dicene · cuntene · vivene · potene · piene · fatichene",
+          "italiano": "vengono · dicono · parlano · bevono · possono · prendono · lavorano"
+        },
+        {
+          "dialetto": "ieu vo · sto bonu · do · manciò",
+          "italiano": "io vado · sto bene · do · mangiò"
+        }
       ]
     },
     {
       "numero": "02",
       "titolo": "Stare per il luogo, ete a fine frase per l'identità",
-      "spiegazione": "La localizzazione nello spazio usa sempre stare (sta). La copula ete (è) esprime identità/natura e nel parlato autentico va spesso in chiusura di frase dopo il predicato focalizzato.",
+      "spiegazione": "La localizzazione nello spazio usa sempre stare (sta). La copula ete (è) esprime identità/natura e nel parlato autentico va spesso a fine frase dopo il predicato focalizzato.",
       "esempi": [
-        { "dialetto": "Addu sta sorda? Sta ccasa.", "italiano": "Dov'è tua sorella? È a casa." },
-        { "dialetto": "U faugnu ete, no u covutu.", "italiano": "È il favonio, non il caldo." },
-        { "dialetto": "Chiru vagnone cursupinu de sorda ete?", "italiano": "Quel ragazzo è cugino di 2° grado di tua sorella?" }
+        {
+          "dialetto": "Addu sta sorda? Sta ccasa.",
+          "italiano": "Dov'è tua sorella? È a casa."
+        },
+        {
+          "dialetto": "U faugnu ete, no u covutu.",
+          "italiano": "È il favonio, non il caldo."
+        },
+        {
+          "dialetto": "Chiru vagnone cursupinu de sorda ete?",
+          "italiano": "Quel ragazzo è cugino di 2° grado di tua sorella?"
+        }
       ]
     },
     {
       "numero": "03",
-      "titolo": "Costrutti verbali, negazione nu e passato misto",
-      "spiegazione": "Progressivo con sta + presente, dovere con aggiu + infinito raddoppiato, negazione con nu (nu sacciu, nu me codda filu). Al passato coesistono il passato remoto (manciai, fici) e il passato prossimo con essere per i verbi di moto (ieri su sciutu alla cisura).",
+      "titolo": "Pronomi, cortesia (signuria), interrogativi e negazione",
+      "spiegazione": "I pronomi soggetto sono ieu, tie (cortesia: signuria), iddu/idda, nui, vui(?), iddi. La negazione è nu (nu sacciu, nu me codda filu), accompagnata da nenzi (niente) e ciuveddi (nessuno).",
       "esempi": [
-        { "dialetto": "Ci sta faci moi? Sta manciu.", "italiano": "Cosa stai facendo adesso? Sto mangiando." },
-        { "dialetto": "Ieri su sciutu fore / allu fore / alla cisura.", "italiano": "Ieri sono andato in campagna / al podere." },
-        { "dialetto": "Nu sacciu, nu me codda filu.", "italiano": "Non lo so, non ne ho per niente voglia." }
+        {
+          "dialetto": "ieu · tie / signuria · iddu / idda · nui · vui(?) · iddi",
+          "italiano": "io · tu / Lei · lui / lei · noi · voi · loro"
+        },
+        {
+          "dialetto": "ci · addu · quannu · com · perce",
+          "italiano": "cosa/chi · dove · quando · come · perché"
+        },
+        {
+          "dialetto": "nu · nenzi · ciuveddi",
+          "italiano": "non · niente · nessuno"
+        }
       ]
     },
     {
       "numero": "04",
-      "titolo": "Dimostrativi arcaici, conservazione di dd ed esito -lj- → -j-/-i-",
-      "spiegazione": "I dimostrativi vicini conservano il latino istum senza prefisso (istu/ista/isti). Il dimostrativo lontano ha la -r- (chiru/chira/chiri), mentre la doppia d retroflessa [ɖː] resta salda altrove. Il gruppo -lj- dà sempre j/i (voju, oiu, foie, fia, muierama).",
+      "titolo": "Costrutti verbali e tempi del passato",
+      "spiegazione": "Progressivo con sta + presente, dovere con aggiu + infinito raddoppiato (aggiu ffare), caduta di cu dopo voju e tocca (voju vo, tocca sciamu). Al passato coesistono il passato remoto (manciai, fici) e il passato prossimo con essere o avere (su sciutu, aggiu vipputu).",
       "esempi": [
-        { "dialetto": "istu / ista / isti · chiru / chira / chiri", "italiano": "questo/a/i · quello/a/i" },
-        { "dialetto": "iddu, beddu, cavaddu, friddu, paseddi, codda", "italiano": "doppia d retroflessa conservata" },
-        { "dialetto": "voju, oiu, foje, fia, muierama", "italiano": "esito di -LJ- senza -gghj-" }
+        {
+          "dialetto": "Ci sta faci moi? Sta manciu.",
+          "italiano": "Cosa stai facendo adesso? Sto mangiando."
+        },
+        {
+          "dialetto": "Ieri su sciutu alla cisura · Aggiù vipputu.",
+          "italiano": "Ieri sono andato al podere · Ho bevuto."
+        },
+        {
+          "dialetto": "Moi daffore nce cu mori de covutu.",
+          "italiano": "Adesso là fuori c'è da morire dal caldo."
+        }
       ]
     }
   ],
@@ -112,94 +226,595 @@
       "verbo": "essere (essere)",
       "tempo": "Presente indicativo",
       "forme": {
-        "ieu": { "forma": "su", "stato": "verificato" },
-        "tie": { "forma": "? (da verificare)", "stato": "da_verificare" },
-        "iddu / idda": { "forma": "ete", "stato": "verificato" },
-        "nui": { "forma": "? (da verificare)", "stato": "da_verificare" },
-        "ui": { "forma": "? (da verificare)", "stato": "da_verificare" },
-        "iddi": { "forma": "? (da verificare)", "stato": "da_verificare" }
+        "ieu": {
+          "forma": "su",
+          "stato": "verificato"
+        },
+        "tie": {
+          "forma": "? (da verificare)",
+          "stato": "da_verificare"
+        },
+        "iddu / idda": {
+          "forma": "ete",
+          "stato": "verificato"
+        },
+        "nui": {
+          "forma": "? (da verificare)",
+          "stato": "da_verificare"
+        },
+        "vui (?)": {
+          "forma": "? (da verificare)",
+          "stato": "da_verificare"
+        },
+        "iddi": {
+          "forma": "? (da verificare)",
+          "stato": "da_verificare"
+        }
       }
     },
     {
       "verbo": "stare (stare / trovarsi)",
       "tempo": "Presente indicativo",
       "forme": {
-        "ieu": { "forma": "sto", "stato": "verificato" },
-        "tie": { "forma": "? (da verificare)", "stato": "da_verificare" },
-        "iddu / idda": { "forma": "sta", "stato": "verificato" },
-        "nui": { "forma": "? (da verificare)", "stato": "da_verificare" },
-        "ui": { "forma": "? (da verificare)", "stato": "da_verificare" },
-        "iddi": { "forma": "? (da verificare)", "stato": "da_verificare" }
+        "ieu": {
+          "forma": "sto",
+          "stato": "verificato"
+        },
+        "tie": {
+          "forma": "? (da verificare)",
+          "stato": "da_verificare"
+        },
+        "iddu / idda": {
+          "forma": "sta",
+          "stato": "verificato"
+        },
+        "nui": {
+          "forma": "? (da verificare)",
+          "stato": "da_verificare"
+        },
+        "vui (?)": {
+          "forma": "? (da verificare)",
+          "stato": "da_verificare"
+        },
+        "iddi": {
+          "forma": "? (da verificare)",
+          "stato": "da_verificare"
+        }
       }
     },
     {
       "verbo": "scire (andare)",
       "tempo": "Presente & Passato",
       "forme": {
-        "ieu (pres.)": { "forma": "vo (cu vvo)", "stato": "verificato" },
-        "nui (pres.)": { "forma": "sciamu", "stato": "verificato" },
-        "ieu (pass.)": { "forma": "su sciutu", "stato": "verificato" },
-        "iddu (pass.)": { "forma": "? (da verificare)", "stato": "da_verificare" },
-        "nui (pass.)": { "forma": "? (da verificare)", "stato": "da_verificare" },
-        "iddi (pass.)": { "forma": "? (da verificare)", "stato": "da_verificare" }
+        "ieu (pres.)": {
+          "forma": "vo (cu vvo)",
+          "stato": "verificato"
+        },
+        "nui (pres.)": {
+          "forma": "sciamu",
+          "stato": "verificato"
+        },
+        "ieu (pass.)": {
+          "forma": "su sciutu",
+          "stato": "verificato"
+        },
+        "iddu (pass.)": {
+          "forma": "? (da verificare)",
+          "stato": "da_verificare"
+        },
+        "nui (pass.)": {
+          "forma": "? (da verificare)",
+          "stato": "da_verificare"
+        },
+        "iddi (pass.)": {
+          "forma": "? (da verificare)",
+          "stato": "da_verificare"
+        }
       }
     },
     {
-      "verbo": "manciare (mangiare)",
-      "tempo": "Passato remoto",
+      "verbo": "venire (venire)",
+      "tempo": "Presente indicativo",
       "forme": {
-        "ieu": { "forma": "manciai", "stato": "verificato" },
-        "tie": { "forma": "manciasti", "stato": "verificato" },
-        "iddu / idda": { "forma": "manciò", "stato": "verificato" },
-        "nui": { "forma": "manciammu", "stato": "verificato" },
-        "ui": { "forma": "? (da verificare)", "stato": "da_verificare" },
-        "iddi": { "forma": "manciaru? (da confermare)", "stato": "da_verificare" }
+        "ieu": {
+          "forma": "vegnu",
+          "stato": "verificato"
+        },
+        "tie": {
+          "forma": "ve",
+          "stato": "verificato"
+        },
+        "iddu / idda": {
+          "forma": "vene",
+          "stato": "verificato"
+        },
+        "nui": {
+          "forma": "vanimu",
+          "stato": "verificato"
+        },
+        "vui (?)": {
+          "forma": "vaniti",
+          "stato": "verificato"
+        },
+        "iddi": {
+          "forma": "venene",
+          "stato": "verificato"
+        }
       }
     },
     {
-      "verbo": "fare (fare)",
-      "tempo": "Passato remoto",
+      "verbo": "dire (dire)",
+      "tempo": "Presente indicativo",
       "forme": {
-        "ieu": { "forma": "fici", "stato": "verificato" },
-        "tie": { "forma": "facisti", "stato": "verificato" },
-        "iddu / idda": { "forma": "fice", "stato": "verificato" },
-        "nui": { "forma": "? (da verificare)", "stato": "da_verificare" },
-        "ui": { "forma": "? (da verificare)", "stato": "da_verificare" },
-        "iddi": { "forma": "? (da verificare)", "stato": "da_verificare" }
+        "ieu": {
+          "forma": "dicu",
+          "stato": "verificato"
+        },
+        "tie": {
+          "forma": "dici",
+          "stato": "verificato"
+        },
+        "iddu / idda": {
+          "forma": "dice",
+          "stato": "verificato"
+        },
+        "nui": {
+          "forma": "dicimu",
+          "stato": "verificato"
+        },
+        "vui (?)": {
+          "forma": "diciti",
+          "stato": "verificato"
+        },
+        "iddi": {
+          "forma": "dicene",
+          "stato": "verificato"
+        }
+      }
+    },
+    {
+      "verbo": "cuntare (parlare / raccontare)",
+      "tempo": "Presente indicativo",
+      "forme": {
+        "ieu": {
+          "forma": "cuntu",
+          "stato": "verificato"
+        },
+        "tie": {
+          "forma": "cunti",
+          "stato": "verificato"
+        },
+        "iddu / idda": {
+          "forma": "cunta",
+          "stato": "verificato"
+        },
+        "nui": {
+          "forma": "cuntamu",
+          "stato": "verificato"
+        },
+        "vui (?)": {
+          "forma": "cuntati",
+          "stato": "verificato"
+        },
+        "iddi": {
+          "forma": "cuntene",
+          "stato": "verificato"
+        }
+      }
+    },
+    {
+      "verbo": "vavire (bere)",
+      "tempo": "Presente & Passato",
+      "forme": {
+        "ieu": {
+          "forma": "viu",
+          "stato": "verificato"
+        },
+        "tie": {
+          "forma": "vivi",
+          "stato": "verificato"
+        },
+        "iddu / idda": {
+          "forma": "vie",
+          "stato": "verificato"
+        },
+        "nui": {
+          "forma": "vavimu",
+          "stato": "verificato"
+        },
+        "vui (?)": {
+          "forma": "vaviti",
+          "stato": "verificato"
+        },
+        "iddi": {
+          "forma": "vivene",
+          "stato": "verificato"
+        },
+        "passato (1ª sing.)": {
+          "forma": "aggiu vipputu",
+          "stato": "verificato"
+        }
+      }
+    },
+    {
+      "verbo": "durmire (dormire)",
+      "tempo": "Presente & Participio",
+      "forme": {
+        "ieu": {
+          "forma": "dormu",
+          "stato": "verificato"
+        },
+        "tie": {
+          "forma": "dormi",
+          "stato": "verificato"
+        },
+        "iddu / idda": {
+          "forma": "dorme",
+          "stato": "verificato"
+        },
+        "nui": {
+          "forma": "? (da verificare)",
+          "stato": "da_verificare"
+        },
+        "iddi": {
+          "forma": "? (da verificare)",
+          "stato": "da_verificare"
+        },
+        "participio": {
+          "forma": "durmutu",
+          "stato": "verificato"
+        }
       }
     },
     {
       "verbo": "sapire (sapere)",
       "tempo": "Presente indicativo",
       "forme": {
-        "ieu": { "forma": "(nu) sacciu", "stato": "verificato" },
-        "tie": { "forma": "(ci) sai", "stato": "verificato" },
-        "iddu / idda": { "forma": "? (da verificare)", "stato": "da_verificare" },
-        "nui": { "forma": "? (da verificare)", "stato": "da_verificare" },
-        "ui": { "forma": "? (da verificare)", "stato": "da_verificare" },
-        "iddi": { "forma": "? (da verificare)", "stato": "da_verificare" }
+        "ieu": {
+          "forma": "sacciu",
+          "stato": "verificato"
+        },
+        "tie": {
+          "forma": "sai",
+          "stato": "verificato"
+        },
+        "iddu / idda": {
+          "forma": "sape",
+          "stato": "verificato"
+        },
+        "nui": {
+          "forma": "sapimu",
+          "stato": "verificato"
+        },
+        "vui (?)": {
+          "forma": "sapiti",
+          "stato": "verificato"
+        },
+        "iddi": {
+          "forma": "sannu",
+          "stato": "verificato"
+        }
+      }
+    },
+    {
+      "verbo": "capire (capire)",
+      "tempo": "Presente indicativo",
+      "forme": {
+        "ieu": {
+          "forma": "capisciu",
+          "stato": "verificato"
+        },
+        "tie": {
+          "forma": "capisci",
+          "stato": "verificato"
+        },
+        "iddu / idda": {
+          "forma": "capisce",
+          "stato": "verificato"
+        },
+        "nui": {
+          "forma": "capimu",
+          "stato": "verificato"
+        },
+        "vui (?)": {
+          "forma": "capiti",
+          "stato": "verificato"
+        },
+        "iddi": {
+          "forma": "capiscene",
+          "stato": "verificato"
+        }
+      }
+    },
+    {
+      "verbo": "putire (potere)",
+      "tempo": "Presente indicativo",
+      "forme": {
+        "ieu": {
+          "forma": "pozzu",
+          "stato": "verificato"
+        },
+        "tie": {
+          "forma": "poti",
+          "stato": "verificato"
+        },
+        "iddu / idda": {
+          "forma": "pote",
+          "stato": "verificato"
+        },
+        "nui": {
+          "forma": "putimu",
+          "stato": "verificato"
+        },
+        "vui (?)": {
+          "forma": "putiti",
+          "stato": "verificato"
+        },
+        "iddi": {
+          "forma": "potene",
+          "stato": "verificato"
+        }
+      }
+    },
+    {
+      "verbo": "dare (dare)",
+      "tempo": "Presente & Participio",
+      "forme": {
+        "ieu": {
+          "forma": "do",
+          "stato": "verificato"
+        },
+        "tie": {
+          "forma": "dai",
+          "stato": "verificato"
+        },
+        "iddu / idda": {
+          "forma": "dane",
+          "stato": "verificato"
+        },
+        "nui": {
+          "forma": "damu",
+          "stato": "verificato"
+        },
+        "vui (?)": {
+          "forma": "dati",
+          "stato": "verificato"
+        },
+        "iddi": {
+          "forma": "dannu",
+          "stato": "verificato"
+        },
+        "participio": {
+          "forma": "datu",
+          "stato": "verificato"
+        }
+      }
+    },
+    {
+      "verbo": "piare (prendere)",
+      "tempo": "Presente indicativo",
+      "forme": {
+        "ieu": {
+          "forma": "piu",
+          "stato": "verificato"
+        },
+        "tie": {
+          "forma": "pi",
+          "stato": "verificato"
+        },
+        "iddu / idda": {
+          "forma": "pia",
+          "stato": "verificato"
+        },
+        "nui": {
+          "forma": "piamu",
+          "stato": "verificato"
+        },
+        "vui (?)": {
+          "forma": "piati",
+          "stato": "verificato"
+        },
+        "iddi": {
+          "forma": "piene",
+          "stato": "verificato"
+        }
+      }
+    },
+    {
+      "verbo": "faticare (lavorare)",
+      "tempo": "Presente indicativo",
+      "forme": {
+        "ieu": {
+          "forma": "faticu",
+          "stato": "verificato"
+        },
+        "tie": {
+          "forma": "fatichi",
+          "stato": "verificato"
+        },
+        "iddu / idda": {
+          "forma": "fatica",
+          "stato": "verificato"
+        },
+        "nui": {
+          "forma": "faticamu",
+          "stato": "verificato"
+        },
+        "vui (?)": {
+          "forma": "faticati",
+          "stato": "verificato"
+        },
+        "iddi": {
+          "forma": "fatichene",
+          "stato": "verificato"
+        }
+      }
+    },
+    {
+      "verbo": "manciare (mangiare)",
+      "tempo": "Passato remoto",
+      "forme": {
+        "ieu": {
+          "forma": "manciai",
+          "stato": "verificato"
+        },
+        "tie": {
+          "forma": "manciasti",
+          "stato": "verificato"
+        },
+        "iddu / idda": {
+          "forma": "manciò",
+          "stato": "verificato"
+        },
+        "nui": {
+          "forma": "manciammu",
+          "stato": "verificato"
+        },
+        "vui (?)": {
+          "forma": "? (da verificare)",
+          "stato": "da_verificare"
+        },
+        "iddi": {
+          "forma": "manciaru? (da confermare)",
+          "stato": "da_verificare"
+        }
+      }
+    },
+    {
+      "verbo": "fare (fare)",
+      "tempo": "Passato remoto",
+      "forme": {
+        "ieu": {
+          "forma": "fici",
+          "stato": "verificato"
+        },
+        "tie": {
+          "forma": "facisti",
+          "stato": "verificato"
+        },
+        "iddu / idda": {
+          "forma": "fice",
+          "stato": "verificato"
+        },
+        "nui": {
+          "forma": "? (da verificare)",
+          "stato": "da_verificare"
+        },
+        "vui (?)": {
+          "forma": "? (da verificare)",
+          "stato": "da_verificare"
+        },
+        "iddi": {
+          "forma": "? (da verificare)",
+          "stato": "da_verificare"
+        }
       }
     }
   ],
   "famiglia": [
-    { "italiano": "Padre", "mio": "sirma", "tuo": "sirda", "note": "r + t → rd" },
-    { "italiano": "Madre", "mio": "mama", "tuo": "mammata", "note": "contratto per mio, pieno per tuo" },
-    { "italiano": "Fratello", "mio": "fratama", "tuo": "fravata", "note": "a Tricase: fraima" },
-    { "italiano": "Sorella", "mio": "sorma", "tuo": "sorda", "note": "r + t → rd" },
-    { "italiano": "Nonno / Nonna", "mio": "nonnama", "tuo": "?", "note": "possessivo enclitico -ma" },
-    { "italiano": "Zio / Zia", "mio": "zima", "tuo": "?", "note": "forma contratta zima" },
-    { "italiano": "Marito", "mio": "maritama", "tuo": "?", "note": "possessivo enclitico -ma" },
-    { "italiano": "Moglie", "mio": "muierama", "tuo": "?", "note": "dittongo ie + -j- + -ma" },
-    { "italiano": "Figlia / Ragazza", "mio": "fia", "tuo": "—", "note": "lat. filia senza -gghj-" },
-    { "italiano": "Cugino (1° grado)", "mio": "cuscinu", "tuo": "—", "note": "primo grado" },
-    { "italiano": "Cugino (2° grado)", "mio": "cursupinu", "tuo": "—", "note": "dal latino consobrinum" }
+    {
+      "italiano": "Padre",
+      "mio": "sirma",
+      "tuo": "sirda",
+      "note": "r + t → rd"
+    },
+    {
+      "italiano": "Madre",
+      "mio": "mama",
+      "tuo": "mammata",
+      "note": "contratto per mio, pieno per tuo"
+    },
+    {
+      "italiano": "Fratello",
+      "mio": "fratama",
+      "tuo": "fravata",
+      "note": "a Tricase: fraima"
+    },
+    {
+      "italiano": "Sorella",
+      "mio": "sorma",
+      "tuo": "sorda",
+      "note": "r + t → rd"
+    },
+    {
+      "italiano": "Nonno / Nonna",
+      "mio": "nonnama",
+      "tuo": "?",
+      "note": "possessivo enclitico -ma"
+    },
+    {
+      "italiano": "Zio / Zia",
+      "mio": "zima",
+      "tuo": "?",
+      "note": "forma contratta zima"
+    },
+    {
+      "italiano": "Marito",
+      "mio": "maritama",
+      "tuo": "?",
+      "note": "possessivo enclitico -ma"
+    },
+    {
+      "italiano": "Moglie",
+      "mio": "muierama",
+      "tuo": "?",
+      "note": "dittongo ie + -j- + -ma"
+    },
+    {
+      "italiano": "Figlio",
+      "mio": "fima",
+      "tuo": "?",
+      "note": "contratto fiu + ma → fima"
+    },
+    {
+      "italiano": "Figlia / Ragazza",
+      "mio": "fia",
+      "tuo": "—",
+      "note": "lat. filia senza -gghj-"
+    },
+    {
+      "italiano": "Cugino (1° grado)",
+      "mio": "cuscinu",
+      "tuo": "—",
+      "note": "primo grado"
+    },
+    {
+      "italiano": "Cugino (2° grado)",
+      "mio": "cursupinu",
+      "tuo": "—",
+      "note": "dal latino consobrinum"
+    }
   ],
   "lineaTempo": [
-    { "alessanese": "l'otru giurnu", "italiano": "l'altro ieri / giorno", "presente": false },
-    { "alessanese": "ieri", "italiano": "ieri", "presente": false },
-    { "alessanese": "moi · osci", "italiano": "adesso · oggi", "presente": true },
-    { "alessanese": "crai", "italiano": "domani", "presente": false },
-    { "alessanese": "pescrai", "italiano": "dopodomani", "presente": false },
-    { "alessanese": "perscriddi", "italiano": "fra tre giorni", "presente": false }
+    {
+      "alessanese": "l'otru giurnu",
+      "italiano": "l'altro ieri / giorno",
+      "presente": false
+    },
+    {
+      "alessanese": "ieri",
+      "italiano": "ieri",
+      "presente": false
+    },
+    {
+      "alessanese": "moi · osci",
+      "italiano": "adesso · oggi",
+      "presente": true
+    },
+    {
+      "alessanese": "crai",
+      "italiano": "domani",
+      "presente": false
+    },
+    {
+      "alessanese": "pescrai",
+      "italiano": "dopodomani",
+      "presente": false
+    },
+    {
+      "alessanese": "perscriddi",
+      "italiano": "fra tre giorni",
+      "presente": false
+    }
   ]
 }

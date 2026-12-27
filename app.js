@@ -7,22 +7,22 @@
 
   const NONNA_QUESTIONS = [
     {
-      id: "q-scire-altre-persone",
-      categoria: "Verbi al passato",
-      domanda: "Nonna, sappiamo già «ieri su sciutu alla cisura». Come si dice invece «ieri è andato», «siamo andati» e «sono andati»?",
-      suggerimento: "Dille proprio come le diresti parlando di tuo fratello o dei vicini!",
-      prefillIt: "è andato / siamo andati / sono andati",
-      prefillCat: "Verbi",
-      prefillTipo: "verbo (andare · passato)"
+      id: "q-numeri",
+      categoria: "Numeri (mancanti!)",
+      domanda: "Nonna, come si conta da 1 a 10 (e 20, 100) nel dialetto stretto di Alessano?",
+      suggerimento: "Puoi contarli tranquillamente in un messaggio vocale su WhatsApp!",
+      prefillIt: "numeri da 1 a 10",
+      prefillCat: "Corpo e Numeri",
+      prefillTipo: "numerale"
     },
     {
-      id: "q-manciaru",
-      categoria: "Verbi al passato",
-      domanda: "Si dice davvero «manciaru» per dire «ieri hanno mangiato» ad Alessano? E «voi avete mangiato»?",
-      suggerimento: "Abbiamo già confermato: manciai, manciasti, manciò, manciammu.",
-      prefillIt: "mangiarono / avete mangiato",
-      prefillCat: "Verbi",
-      prefillTipo: "verbo (manciare · pass. rem.)"
+      id: "q-giorni-mesi",
+      categoria: "Giorni e Mesi",
+      domanda: "Abbiamo già «lunadia», «sabbutu» e «duminaca». Come si dicono martedì, mercoledì, giovedì, venerdì e i mesi/stagioni?",
+      suggerimento: "Anche solo i 4 giorni che mancano o le stagioni (inverno, primavera, estate, autunno)!",
+      prefillIt: "giorni della settimana / mesi / stagioni",
+      prefillCat: "Tempo",
+      prefillTipo: "sostantivo"
     },
     {
       id: "q-toponimi",
@@ -34,64 +34,55 @@
       prefillTipo: "toponimo"
     },
     {
-      id: "q-pronomi",
-      categoria: "Pronomi e Verbi base",
-      domanda: "Come si dicono «tu, noi, voi, loro» e «tu sei, noi siamo, voi siete, loro sono» ad Alessano?",
-      suggerimento: "Abbiamo già «ieu su» (io sono) e «iddu ete» (lui è).",
-      prefillIt: "pronomi / verbo essere",
-      prefillCat: "Dimostrativi e Pronomi",
-      prefillTipo: "pronome / verbo"
-    },
-    {
-      id: "q-verbi-giorno",
-      categoria: "Verbi di ogni giorno",
-      domanda: "Come si dicono in alessanese «venire, bere, dormire, parlare, lavorare, prendere»?",
-      suggerimento: "Anche dentro una frasetta corta, per esempio «devo dormire» o «bevo un po' di vino»!",
-      prefillIt: "verbi quotidiani",
+      id: "q-conferme-verbi",
+      categoria: "Conferme grammaticali",
+      domanda: "Si dice «vui» o «ui» per «voi»? E come si dice «tu sei, noi siamo, loro sono» e «ieri hanno mangiato»?",
+      suggerimento: "Sappiamo già «ieu su» e «iddu ete», e «manciai, manciasti, manciò, manciammu».",
+      prefillIt: "voi / verbo essere / passato remoto",
       prefillCat: "Verbi",
       prefillTipo: "verbo"
     },
     {
-      id: "q-numeri-corpo",
-      categoria: "Numeri e Corpo",
-      domanda: "Come si conta da 1 a 10 in dialetto stretto? E come si dicono occhi, bocca, mani, piedi e cuore?",
-      suggerimento: "Abbiamo già «capu» (testa, come in capu tosta!).",
-      prefillIt: "numeri / parti del corpo",
+      id: "q-scire-passato",
+      categoria: "Verbi al passato",
+      domanda: "Sappiamo già «ieri su sciutu alla cisura». Come si dice «ieri è andato», «siamo andati» e «sono andati»?",
+      suggerimento: "Dille come le diresti parlando di tuo fratello o dei vicini!",
+      prefillIt: "è andato / siamo andati / sono andati",
+      prefillCat: "Verbi",
+      prefillTipo: "verbo (andare · passato)"
+    },
+    {
+      id: "q-aggettivi-opposti",
+      categoria: "Aggettivi mancanti",
+      domanda: "Abbiamo già «beddu, bonu, ranne, piccinnu, novu». Come si dicono «brutto, cattivo, vecchio, giovane»?",
+      suggerimento: "Gli aggettivi opposti servono tantissimo per completare la mappa della lingua!",
+      prefillIt: "brutto / cattivo / vecchio / giovane",
+      prefillCat: "Frasi e Modi di dire",
+      prefillTipo: "aggettivo"
+    },
+    {
+      id: "q-viso-cielo",
+      categoria: "Corpo e Cielo",
+      domanda: "Come si dicono «occhi, naso, orecchie» e «luna, stelle, cielo, acqua, mare» ad Alessano?",
+      suggerimento: "Abbiamo già capu, mucca, mani, pedi, core, spadda e sule, terra, petra, focu!",
+      prefillIt: "occhi / naso / luna / stelle / mare",
       prefillCat: "Corpo e Numeri",
-      prefillTipo: "sostantivo"
-    },
-    {
-      id: "q-giorni-stagioni",
-      categoria: "Tempo e Stagioni",
-      domanda: "Come si dicono i giorni della settimana (lunedì… domenica) e «mattina, sera, notte» ad Alessano?",
-      suggerimento: "Abbiamo già tutta la scala: l'otru giurnu, ieri, moi, osci, crai, pescrai, perscriddi!",
-      prefillIt: "giorni della settimana / parti del giorno",
-      prefillCat: "Tempo",
-      prefillTipo: "sostantivo"
-    },
-    {
-      id: "q-natura",
-      categoria: "Natura e Cielo",
-      domanda: "Come si dicono «sole, luna, stelle, acqua, fuoco, pietra, mare» ad Alessano?",
-      suggerimento: "Abbiamo già ientu, tramuntana, sciroccu, lampu, tronu e furmine!",
-      prefillIt: "elementi della natura",
-      prefillCat: "Meteo",
       prefillTipo: "sostantivo"
     },
     {
       id: "q-oggetti-vecchi",
       categoria: "Memoria viva",
-      domanda: "Oltre al «tiraturu» (cassetto), quali altre parole vecchie di casa o campagna ricordi che oggi non dice più nessuno?",
-      suggerimento: "Attrezzi da campagna, mobili, vestiti, giochi di quando eri bambina!",
+      domanda: "Oltre al «tiraturu» (cassetto) e alla «banca» (tavola), quali parole antiche di casa o campagna ricordi?",
+      suggerimento: "Attrezzi da campagna, vestiti, pentole, giochi di quando eri bambina!",
       prefillIt: "parola antica di Alessano",
       prefillCat: "Cucina e Casa",
       prefillTipo: "sostantivo"
     },
     {
       id: "q-proverbi-racconto",
-      categoria: "Proverbi e Racconto (Vocale)",
-      domanda: "Raccontami con un vocale un altro proverbio di Alessano o com'era una giornata di festa quando eri giovane!",
-      suggerimento: "Abbiamo già salvato «Uh c'è bedda chira fia, tutta simula e nenzi cania!» — un tuo vocale è il tesoro più bello.",
+      categoria: "Racconto libero (Audio)",
+      domanda: "Raccontami in 30 secondi con un vocale un altro proverbio di Alessano o com'era una domenica quando eri giovane!",
+      suggerimento: "Un vocale naturale vale oro: conserva per sempre l'accento e il ritmo veri di Alessano.",
       prefillIt: "proverbio o racconto in alessanese",
       prefillCat: "Frasi e Modi di dire",
       prefillTipo: "proverbio"
