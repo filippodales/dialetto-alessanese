@@ -92,6 +92,7 @@ def run_analysis(args):
                 config=types.GenerateContentConfig(
                     system_instruction=system_prompt,
                     response_mime_type="application/json",
+                    thinking_config=types.ThinkingConfig(thinking_level="high"),
                 ),
             )
             output = resp.text
@@ -117,7 +118,7 @@ def main():
     parser.add_argument("--audio", help="Percorso file audio (.ogg, .m4a, .mp3, .wav)")
     parser.add_argument("--youtube", help="URL video YouTube")
     parser.add_argument("--testo", help="Percorso file di testo (.txt/.md)")
-    parser.add_argument("--model", default="gemini-2.5-flash", help="Modello Gemini (default: gemini-2.5-flash)")
+    parser.add_argument("--model", default="gemini-helium", help="Modello Gemini (default: gemini-helium)")
     parser.add_argument("--out", help="File JSON di output opzionale")
     args = parser.parse_args()
     run_analysis(args)

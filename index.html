@@ -3,17 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dialetto Alessanese — Archivio di Alessano (LE)</title>
+  <title>Dialetto Alessanese — Alessano (LE)</title>
   <meta
     name="description"
-    content="Archivio aperto del dialetto di Alessano (Lecce): dizionario Alessanese ↔ Italiano, fonetica IPA, coniugazioni, proverbi, fonti storiche e strumenti IA."
+    content="Dizionario semplice e archivio aperto del dialetto di Alessano (Lecce): parole, proverbi, grammatica e assistente IA."
   />
-  <meta property="og:title" content="Dialetto Alessanese — Alessano (LE)" />
-  <meta
-    property="og:description"
-    content="Dizionario, grammatica, proverbi e raccolta viva del dialetto autentico di Alessano (Capo di Leuca)."
-  />
-  <meta property="og:type" content="website" />
   <link
     rel="icon"
     type="image/svg+xml"
@@ -28,480 +22,241 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="top-accent" aria-hidden="true"></div>
-
-  <header class="site-header" id="site-header">
+  <header class="site-header">
     <div class="container header-row">
-      <div class="brand">
+      <div>
         <h1 class="site-title">Dialetto Alessanese</h1>
-        <p class="site-meta" id="site-meta">Alessano (LE) · Capo di Leuca</p>
+        <p class="site-meta" id="site-meta">Alessano (LE)</p>
       </div>
 
       <nav class="nav-tabs" role="tablist" aria-label="Sezioni">
-        <button class="nav-tab is-active" role="tab" aria-selected="true" data-tab="dizionario" id="tab-dizionario">
-          Dizionario
-        </button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-tab="grammatica" id="tab-grammatica">
-          Grammatica
-        </button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-tab="testi" id="tab-testi">
-          Testi &amp; Fonti
-        </button>
-        <button class="nav-tab nav-tab--accent" role="tab" aria-selected="false" data-tab="strumenti" id="tab-strumenti">
-          Raccolta &amp; IA
-        </button>
+        <button class="nav-tab is-active" role="tab" aria-selected="true" data-tab="dizionario">Dizionario</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="grammatica">Grammatica</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="ia">IA &amp; Nonna</button>
       </nav>
     </div>
   </header>
 
   <main class="container main-content">
     <!-- ==================== 1. DIZIONARIO ==================== -->
-    <section id="panel-dizionario" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-dizionario">
-      <div class="search-bar-card">
-        <div class="search-row">
-          <div class="search-box-wrap">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
-            </svg>
-            <input
-              type="search"
-              id="search-input"
-              class="search-input"
-              placeholder="Cerca in alessanese o italiano (es. chiru, caldo, spriculare, cannizzu)…"
-              autocomplete="off"
-              aria-label="Cerca nel dizionario"
-            />
-            <button type="button" id="search-clear" class="search-clear" aria-label="Cancella ricerca" hidden>×</button>
-          </div>
+    <section id="panel-dizionario" class="tab-panel" role="tabpanel">
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Cerca una parola in alessanese o in italiano…"
+          autocomplete="off"
+          aria-label="Cerca nel dizionario"
+        />
+        <button type="button" id="search-clear" class="search-clear" aria-label="Cancella" hidden>×</button>
+      </div>
 
-          <select id="category-select" class="compact-select" aria-label="Filtra per categoria">
-            <option value="Tutte">Tutte le categorie</option>
-          </select>
-
-          <select id="dir-select" class="compact-select" aria-label="Direzione ricerca">
-            <option value="all">Alessanese ↔ Italiano</option>
-            <option value="alessanese">Solo Alessanese</option>
-            <option value="italiano">Solo Italiano</option>
-          </select>
-
-          <button type="button" id="btn-toggle-pending" class="filter-toggle" aria-pressed="false">
-            Da confermare (<span id="pending-count">0</span>)
-          </button>
+      <div class="filter-strip">
+        <div class="filter-pills" role="group" aria-label="Vista">
+          <button type="button" class="pill is-active" data-view="parole">Parole (<span id="count-parole">—</span>)</button>
+          <button type="button" class="pill" data-view="proverbi">Proverbi e frasi (<span id="count-proverbi">—</span>)</button>
+          <button type="button" class="pill" data-view="dubbi">Da confermare (<span id="count-dubbi">—</span>)</button>
         </div>
-
-        <div class="alpha-bar" id="alpha-bar" aria-label="Indice alfabetico"></div>
+        <span class="results-note" id="results-note"></span>
       </div>
 
-      <div id="local-banner" class="local-banner" hidden>
-        <span><strong><span id="local-count">0</span> modifiche locali</strong> non ancora esportate.</span>
-        <button type="button" class="btn-secondary btn-sm" id="btn-banner-export">Scarica Capsula JSON</button>
-      </div>
-
-      <div class="results-meta">
-        <span id="results-count" class="results-count">Caricamento…</span>
-        <button type="button" id="btn-reset-filters" class="btn-link" hidden>Azzera filtri</button>
-      </div>
-
-      <div id="entries-grid" class="entries-grid" aria-live="polite"></div>
+      <div id="entries-list" class="entries-list" aria-live="polite"></div>
 
       <div id="empty-state" class="empty-state" hidden>
-        <p id="empty-state-text">Nessuna voce trovata.</p>
-        <div class="empty-actions">
-          <button type="button" class="btn-primary btn-sm" id="btn-empty-add">+ Aggiungi voce</button>
-          <button type="button" class="btn-whatsapp btn-sm" id="btn-empty-nonna">Chiedi su WhatsApp</button>
-        </div>
+        <p id="empty-text">Parola non ancora presente.</p>
+        <button type="button" class="btn-primary btn-sm" id="btn-empty-add">Aggiungila</button>
+        <button type="button" class="btn-whatsapp btn-sm" id="btn-empty-wa">Chiedila su WhatsApp</button>
       </div>
     </section>
 
-    <!-- ==================== 2. GRAMMATICA & PATTERN ==================== -->
-    <section id="panel-grammatica" class="tab-panel" role="tabpanel" aria-labelledby="tab-grammatica" hidden>
-      <div class="sub-block">
-        <h2 class="section-heading">Fonetica IPA e pattern estratti dall'archivio</h2>
-        <div class="table-wrap card-surface">
-          <table class="dialect-table">
-            <thead>
-              <tr>
-                <th>Tratto</th>
-                <th>IPA</th>
-                <th>Regola</th>
-                <th>Prove in archivio</th>
-              </tr>
-            </thead>
-            <tbody id="ipa-tbody"></tbody>
-          </table>
-        </div>
+    <!-- ==================== 2. GRAMMATICA ==================== -->
+    <section id="panel-grammatica" class="tab-panel" role="tabpanel" hidden>
+      <div class="rules-box">
+        <h2>Le 4 regole chiave di Alessano</h2>
+        <ul class="clean-list" id="rules-list"></ul>
       </div>
 
-      <div class="sub-block">
-        <h2 class="section-heading">Sintassi essenziale</h2>
-        <div class="cards-2col" id="syntax-grid"></div>
-      </div>
-
-      <div class="sub-block">
-        <div class="heading-with-tool">
-          <h2 class="section-heading">Coniugazioni verbali (<span id="paradigms-count">0</span> verbi)</h2>
-        </div>
-        <div class="paradigms-grid" id="paradigms-grid"></div>
-
-        <div class="predictor-strip">
-          <div class="predictor-head">
-            <strong>Predittore verbi in <code>-are</code></strong>
-            <span>Applica i pattern verificati (<code>-ene</code> alla 3ª pl., <code>-ò</code> al pass. rem.)</span>
+      <details class="accordion" open>
+        <summary>Famiglia e linea del tempo</summary>
+        <div class="accordion-body">
+          <div class="timeline" id="timeline-container"></div>
+          <div class="table-wrap" style="margin-top: 14px;">
+            <table class="simple-table">
+              <thead>
+                <tr>
+                  <th>Italiano</th>
+                  <th>Mio / Mia</th>
+                  <th>Tuo / Tua</th>
+                </tr>
+              </thead>
+              <tbody id="family-tbody"></tbody>
+            </table>
           </div>
-          <div class="inline-form">
-            <input type="text" id="pred-verb-input" placeholder="es. scasciare, spriculare, buccare, ssettare…" value="scasciare" />
-            <button type="button" class="btn-primary btn-sm" id="btn-predict-verb">Coniuga</button>
-          </div>
-          <div id="pred-verb-output"></div>
         </div>
-      </div>
+      </details>
 
-      <div class="sub-block">
-        <h2 class="section-heading">Tempo e famiglia</h2>
-        <div class="timeline" id="timeline-container"></div>
-        <div class="table-wrap card-surface" style="margin-top: 14px;">
-          <table class="dialect-table">
-            <thead>
-              <tr>
-                <th>Italiano</th>
-                <th>Mio / Mia</th>
-                <th>Tuo / Tua</th>
-                <th>Note</th>
-              </tr>
-            </thead>
-            <tbody id="family-tbody"></tbody>
-          </table>
+      <details class="accordion">
+        <summary>Verbi coniugati (<span id="paradigms-count">0</span>) e predittore</summary>
+        <div class="accordion-body">
+          <div class="paradigms-grid" id="paradigms-grid"></div>
+          <div class="mini-tool">
+            <label for="pred-verb-input">Prova a coniugare un verbo in <code>-are</code>:</label>
+            <div class="inline-row">
+              <input type="text" id="pred-verb-input" placeholder="es. scasciare, spriculare, buccare" value="scasciare" />
+              <button type="button" class="btn-primary btn-sm" id="btn-predict-verb">Coniuga</button>
+            </div>
+            <div id="pred-verb-output"></div>
+          </div>
         </div>
-      </div>
+      </details>
+
+      <details class="accordion">
+        <summary>Pronuncia (IPA) e pattern automatici</summary>
+        <div class="accordion-body">
+          <div class="table-wrap">
+            <table class="simple-table">
+              <thead>
+                <tr>
+                  <th>Suono</th>
+                  <th>IPA</th>
+                  <th>Regola ed esempi</th>
+                </tr>
+              </thead>
+              <tbody id="ipa-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="accordion">
+        <summary>Fonti storiche, libri e video su Alessano (<span id="sources-count">0</span>)</summary>
+        <div class="accordion-body">
+          <div class="sources-list" id="sources-list"></div>
+        </div>
+      </details>
     </section>
 
-    <!-- ==================== 3. TESTI & FONTI ==================== -->
-    <section id="panel-testi" class="tab-panel" role="tabpanel" aria-labelledby="tab-testi" hidden>
-      <div class="sub-block">
-        <h2 class="section-heading">Proverbi, dialoghi e parlato autentico</h2>
-        <div id="corpus-grid" class="corpus-grid"></div>
+    <!-- ==================== 3. IA & NONNA ==================== -->
+    <section id="panel-ia" class="tab-panel" role="tabpanel" hidden>
+      <!-- Blocco 1: IA (Gemini Helium High) -->
+      <div class="simple-card" id="block-ia">
+        <div class="card-head-row">
+          <h2>Chiedi all'IA</h2>
+          <span class="model-tag">gemini-helium · high</span>
+        </div>
+        <p class="muted">
+          Scrivi una frase italiana da tradurre in alessanese, oppure incolla una poesia o un testo dialettale da spiegare.
+        </p>
 
-        <details class="collapsible-card">
-          <summary>+ Trascrivi una nuova frase, un proverbio o un vocale</summary>
-          <form id="corpus-form" class="clean-form" novalidate>
-            <div class="form-row">
-              <div class="field">
-                <label for="c-titolo">Titolo *</label>
-                <input type="text" id="c-titolo" required placeholder="es. Proverbio sulla pioggia" />
-              </div>
-              <div class="field">
-                <label for="c-contesto">Contesto</label>
-                <input type="text" id="c-contesto" placeholder="es. Proverbio, Dialogo, Campagna" />
-              </div>
-            </div>
-            <div class="field">
-              <label for="c-alessanese">Testo in alessanese *</label>
-              <textarea id="c-alessanese" rows="2" required></textarea>
-            </div>
-            <div class="field">
-              <label for="c-italiano">Traduzione in italiano *</label>
-              <textarea id="c-italiano" rows="2" required></textarea>
-            </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="c-glossa">Glossa parola per parola (opzionale)</label>
-                <input type="text" id="c-glossa" placeholder="es. chiru [quello] vagnone [ragazzo] ete [è]" />
-              </div>
-              <div class="field">
-                <label for="c-audio">File audio (opzionale, es. audio/nonna.ogg)</label>
-                <input type="text" id="c-audio" placeholder="audio/nome-file.ogg" />
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="c-fonte">Fonte</label>
-                <input type="text" id="c-fonte" placeholder="es. Nonna (Alessano)" />
-              </div>
-              <div class="field">
-                <label for="c-note">Note</label>
-                <input type="text" id="c-note" />
-              </div>
-            </div>
-            <div class="form-actions">
-              <button type="submit" class="btn-primary btn-sm">Salva nel Corpus</button>
-              <button type="button" class="btn-secondary btn-sm" id="btn-export-corpus">Scarica corpus.json</button>
-            </div>
-          </form>
+        <textarea
+          id="ai-input"
+          rows="3"
+          placeholder="Es. Come si dice «domani mattina vado al podere con mio figlio»?"
+        ></textarea>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="btn-run-ai">Chiedi a Gemini</button>
+          <button type="button" class="btn-ghost" id="btn-copy-prompt">Copia prompt (senza chiave)</button>
+        </div>
+
+        <div id="ai-output" class="ai-output" hidden></div>
+
+        <details class="sub-details" id="ai-key-details">
+          <summary id="ai-key-summary">Imposta chiave API Gemini (salvata solo sul tuo dispositivo)</summary>
+          <div class="inline-row" style="margin-top: 10px;">
+            <input type="password" id="ai-key-input" placeholder="Incolla chiave API (AIza…)" autocomplete="off" />
+            <button type="button" class="btn-primary btn-sm" id="btn-save-key">Salva</button>
+            <button type="button" class="btn-ghost btn-sm" id="btn-clear-key" hidden>Rimuovi</button>
+          </div>
         </details>
       </div>
 
-      <div class="sub-block">
-        <h2 class="section-heading">Fonti storiche, libri, audio e video su Alessano</h2>
-        <div class="sources-grid" id="sources-grid"></div>
-      </div>
-    </section>
-
-    <!-- ==================== 4. RACCOLTA & IA ==================== -->
-    <section id="panel-strumenti" class="tab-panel" role="tabpanel" aria-labelledby="tab-strumenti" hidden>
-      <div class="subtabs" id="tools-subtabs" role="tablist" aria-label="Strumenti di raccolta e IA">
-        <button type="button" class="subtab is-active" data-sub="nonna">Chiedi alla Nonna</button>
-        <button type="button" class="subtab" data-sub="mappa">Mappa (<span id="subtab-map-pct">—</span>)</button>
-        <button type="button" class="subtab" data-sub="ia">IA &amp; Analisi</button>
-        <button type="button" class="subtab" data-sub="export">+ Voce &amp; Export</button>
-      </div>
-
-      <!-- 4A: CHIEDI ALLA NONNA -->
-      <div id="sub-nonna" class="sub-panel">
-        <div class="nonna-top-bar" id="nonna-top-bar">
-          <div class="segmented" role="group" aria-label="Vista domande">
-            <button type="button" class="seg-btn is-active" data-nonna-view="single">1 domanda alla volta</button>
-            <button type="button" class="seg-btn" data-nonna-view="all">Lista completa</button>
-          </div>
-          <div class="nonna-share-inline">
-            <button type="button" class="btn-ghost btn-sm" id="btn-copy-nonna-link">Copia link Nonna</button>
-            <button type="button" class="btn-whatsapp btn-sm" id="btn-invite-nonna-wa">Manda link su WhatsApp</button>
-          </div>
+      <!-- Blocco 2: Chiedi alla Nonna -->
+      <div class="simple-card" id="block-nonna">
+        <div class="nonna-header">
+          <h2>Chiedi alla Nonna</h2>
+          <span class="nonna-counter" id="nonna-counter">1 / 9</span>
         </div>
 
-        <div id="nonna-single-view" class="nonna-card">
-          <div class="nonna-q-meta">
-            <span class="tag-pill" id="nonna-q-cat">Domanda</span>
-            <span class="nonna-q-counter" id="nonna-q-num">1 / 9</span>
-          </div>
-          <h2 class="nonna-question" id="nonna-q-text">…</h2>
-          <p class="nonna-hint" id="nonna-q-hint"></p>
+        <p class="nonna-question" id="nonna-q-text">…</p>
+        <p class="muted" id="nonna-q-hint"></p>
 
-          <textarea
-            id="nonna-answer-input"
-            class="nonna-textarea"
-            rows="2"
-            placeholder="Scrivi qui oppure lascia vuoto e manda un vocale su WhatsApp…"
-            aria-label="Risposta opzionale"
-          ></textarea>
+        <textarea
+          id="nonna-answer"
+          rows="2"
+          class="nonna-input"
+          placeholder="Scrivi qui oppure lascia vuoto e manda un vocale su WhatsApp…"
+        ></textarea>
 
-          <div class="nonna-actions">
-            <button type="button" class="btn-whatsapp btn-xl" id="btn-nonna-wa">
-              Rispondi su WhatsApp (testo o vocale)
-            </button>
-            <button type="button" class="btn-ghost" id="btn-nonna-save-dict">
-              Segna subito nel dizionario
-            </button>
-          </div>
-
-          <div class="nonna-nav">
+        <div class="nonna-btns">
+          <button type="button" class="btn-whatsapp btn-big" id="btn-nonna-wa">
+            Rispondi su WhatsApp (testo o vocale)
+          </button>
+          <div class="nonna-nav-row">
             <button type="button" class="btn-ghost" id="btn-nonna-prev">← Prima</button>
             <button type="button" class="btn-primary" id="btn-nonna-next">Prossima →</button>
           </div>
         </div>
 
-        <div id="nonna-all-view" class="nonna-list" hidden></div>
+        <div class="nonna-share-row" id="nonna-share-row">
+          <button type="button" class="btn-link" id="btn-copy-nonna-link">Copia link diretto per Nonna</button>
+          <button type="button" class="btn-link" id="btn-invite-nonna">Manda invito WhatsApp</button>
+        </div>
 
-        <div class="nonna-exit-bar" id="nonna-exit-bar" hidden>
-          <button type="button" class="btn-link" id="btn-exit-nonna-mode">Apri l'archivio completo →</button>
+        <div class="nonna-exit" id="nonna-exit" hidden>
+          <button type="button" class="btn-link" id="btn-exit-nonna">Apri tutto il dizionario →</button>
         </div>
       </div>
 
-      <!-- 4B: MAPPA DI RACCOLTA -->
-      <div id="sub-mappa" class="sub-panel" hidden>
-        <div class="progress-card">
-          <div class="progress-head">
-            <div>
-              <strong id="checklist-summary">—</strong>
-              <span id="checklist-percent" class="progress-pct">—</span>
-            </div>
-            <div class="segmented" role="group" aria-label="Filtro mappa">
-              <button type="button" class="seg-btn is-active" data-map-filter="missing">Mancanti</button>
-              <button type="button" class="seg-btn" data-map-filter="all">Tutti</button>
-              <button type="button" class="seg-btn" data-map-filter="done">Salvati</button>
+      <!-- Blocco 3: Aggiungi / Esporta (richiudibili per zero confusione) -->
+      <div id="block-extras">
+        <details class="accordion">
+          <summary>+ Aggiungi una nuova parola</summary>
+          <div class="accordion-body">
+            <form id="add-form" novalidate>
+              <div class="form-2col">
+                <div class="field">
+                  <label for="f-alessanese">Parola in alessanese *</label>
+                  <input type="text" id="f-alessanese" required placeholder="es. chiru" />
+                </div>
+                <div class="field">
+                  <label for="f-italiano">Significato in italiano *</label>
+                  <input type="text" id="f-italiano" required placeholder="es. quello" />
+                </div>
+              </div>
+              <div class="form-2col">
+                <div class="field">
+                  <label for="f-esempio">Esempio in alessanese (opzionale)</label>
+                  <input type="text" id="f-esempio" placeholder="es. Chiru vagnone…" />
+                </div>
+                <div class="field">
+                  <label for="f-note">Nota (opzionale)</label>
+                  <input type="text" id="f-note" placeholder="es. detta da nonna" />
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="submit" class="btn-primary btn-sm">Salva parola</button>
+                <button type="button" class="btn-ghost btn-sm" id="btn-dl-dict">Scarica dizionario.json</button>
+              </div>
+            </form>
+            <div id="local-list" class="local-list"></div>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>Cosa manca ancora (<span id="missing-count">0</span>) e backup archivio</summary>
+          <div class="accordion-body">
+            <div id="missing-list" class="missing-list"></div>
+            <div class="btn-row" style="margin-top: 14px;">
+              <button type="button" class="btn-primary btn-sm" id="btn-dl-md">Scarica Manuale AI (.md)</button>
+              <button type="button" class="btn-ghost btn-sm" id="btn-dl-json">Scarica Capsula completa (.json)</button>
             </div>
           </div>
-          <div class="progress-track" aria-hidden="true">
-            <div class="progress-fill" id="checklist-bar" style="width: 0%"></div>
-          </div>
-        </div>
-
-        <div id="checklist-groups" class="checklist-groups"></div>
-      </div>
-
-      <!-- 4C: IA & ANALISI -->
-      <div id="sub-ia" class="sub-panel" hidden>
-        <div class="cards-2col">
-          <article class="card-surface pad-20">
-            <h3 class="card-heading">Assistente IA Gemini (istruito sull'archivio)</h3>
-            <div class="ai-key-controls">
-              <input type="password" id="ai-api-key" placeholder="Chiave Gemini AI Studio (solo locale)" autocomplete="off" />
-              <select id="ai-model-select" aria-label="Modello Gemini">
-                <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-                <option value="gemini-2.5-pro">gemini-2.5-pro</option>
-              </select>
-              <button type="button" class="btn-secondary btn-sm" id="btn-save-ai-key">Salva</button>
-              <button type="button" class="btn-ghost btn-sm" id="btn-clear-ai-key" hidden>Rimuovi</button>
-            </div>
-            <p class="tiny-note" id="ai-key-status">Senza chiave puoi copiare il prompt pronto per qualsiasi IA.</p>
-
-            <div class="segmented" style="margin: 10px 0;" role="group" aria-label="Modalità IA">
-              <button type="button" class="seg-btn is-active" data-ai-mode="translate">Traduci IT → Alessanese</button>
-              <button type="button" class="seg-btn" data-ai-mode="gloss">Glossa &amp; parole nuove</button>
-              <button type="button" class="seg-btn" data-ai-mode="gaps">Prossime domande</button>
-            </div>
-
-            <textarea
-              id="ai-prompt-input"
-              rows="3"
-              placeholder="Scrivi una frase italiana da tradurre, o un testo dialettale da analizzare…"
-            ></textarea>
-
-            <div class="form-actions">
-              <button type="button" class="btn-primary btn-sm" id="btn-run-ai">Chiedi a Gemini</button>
-              <button type="button" class="btn-ghost btn-sm" id="btn-copy-ai-prompt">Copia prompt</button>
-            </div>
-
-            <div id="ai-response-box" class="ai-response-box" hidden></div>
-
-            <p class="tiny-note" style="margin-top: 12px;">
-              Per audio WhatsApp e YouTube sul PC: <code>python scripts/analizza_fonte.py --audio audio/file.ogg</code>
-            </p>
-          </article>
-
-          <article class="card-surface pad-20">
-            <h3 class="card-heading">Estrattore parole nuove da testi (offline)</h3>
-            <p class="tiny-note">Incolla una poesia, un proverbio o una trascrizione: separa le parole già in archivio da quelle mancanti.</p>
-            <textarea
-              id="analyzer-input"
-              rows="4"
-              placeholder="Incolla qui un testo in dialetto…"
-              style="margin-top: 8px;"
-            ></textarea>
-            <div class="form-actions">
-              <button type="button" class="btn-secondary btn-sm" id="btn-analyze-text">Analizza</button>
-              <button type="button" class="btn-ghost btn-sm" id="btn-load-lfsag-sample">Esempio LFSAG</button>
-            </div>
-            <div id="analyzer-output" class="analyzer-output"></div>
-          </article>
-        </div>
-      </div>
-
-      <!-- 4D: + VOCE & EXPORT -->
-      <div id="sub-export" class="sub-panel" hidden>
-        <div class="export-strip card-surface">
-          <div>
-            <strong>Capsula Autosufficiente</strong>
-            <p class="tiny-note">Esporta tutto l'archivio (dizionario, IPA, 16 paradigmi, corpus e fonti) in formato aperto per studio o IA.</p>
-          </div>
-          <div class="export-actions">
-            <button type="button" class="btn-primary btn-sm" id="btn-download-ai-md">Manuale AI (.md)</button>
-            <button type="button" class="btn-secondary btn-sm" id="btn-download-capsule-json">Capsula (.json)</button>
-            <button type="button" class="btn-ghost btn-sm" id="btn-export-json">dizionario.json</button>
-            <button type="button" class="btn-ghost btn-sm" id="btn-copy-ai-md">Copia .md</button>
-          </div>
-        </div>
-
-        <div class="add-layout" style="margin-top: 16px;">
-          <form id="add-form" class="card-surface pad-20" novalidate>
-            <h3 class="card-heading">Aggiungi una voce</h3>
-            <div class="form-row">
-              <div class="field">
-                <label for="f-alessanese">Alessanese *</label>
-                <input type="text" id="f-alessanese" required placeholder="es. chiru, spriculare" />
-              </div>
-              <div class="field">
-                <label for="f-varianti">Varianti (virgola)</label>
-                <input type="text" id="f-varianti" placeholder="es. chira, chiri" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="field">
-                <label for="f-italiano">Italiano *</label>
-                <input type="text" id="f-italiano" required placeholder="es. quello" />
-              </div>
-              <div class="field">
-                <label for="f-ipa">IPA (opzionale)</label>
-                <input type="text" id="f-ipa" placeholder="es. /ˈkiɾu/" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="field">
-                <label for="f-categoria">Categoria</label>
-                <select id="f-categoria">
-                  <option value="Frasi e Modi di dire">Frasi e Modi di dire</option>
-                  <option value="Verbi">Verbi</option>
-                  <option value="Famiglia">Famiglia</option>
-                  <option value="Meteo">Meteo</option>
-                  <option value="Tempo">Tempo</option>
-                  <option value="Dimostrativi e Pronomi">Dimostrativi e Pronomi</option>
-                  <option value="Persone e Luoghi">Persone e Luoghi</option>
-                  <option value="Cucina e Casa">Cucina e Casa</option>
-                  <option value="Corpo e Numeri">Corpo e Numeri</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="f-tipo">Tipo</label>
-                <input type="text" id="f-tipo" value="sostantivo" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="field">
-                <label for="f-esempio-dial">Esempio in alessanese</label>
-                <input type="text" id="f-esempio-dial" />
-              </div>
-              <div class="field">
-                <label for="f-esempio-it">Traduzione esempio</label>
-                <input type="text" id="f-esempio-it" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="field">
-                <label for="f-fonte">Fonte</label>
-                <input type="text" id="f-fonte" value="Parlante di Alessano" />
-              </div>
-              <div class="field">
-                <label for="f-audio">Audio (opzionale)</label>
-                <input type="text" id="f-audio" placeholder="audio/file.ogg" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="field">
-                <label for="f-note">Note</label>
-                <input type="text" id="f-note" placeholder="es. pronuncia, confronti…" />
-              </div>
-              <div class="field">
-                <label for="f-stato">Stato</label>
-                <select id="f-stato">
-                  <option value="verificato">Verificato</option>
-                  <option value="da_verificare">Da confermare</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-actions">
-              <button type="submit" class="btn-primary btn-sm">Salva</button>
-              <button type="button" class="btn-whatsapp btn-sm" id="btn-share-proposal-wa">Invia su WhatsApp</button>
-              <button type="button" class="btn-ghost btn-sm" id="btn-reset-form">Pulisci</button>
-            </div>
-          </form>
-
-          <div class="add-sidebar">
-            <div class="card-surface pad-20">
-              <p class="preview-title">Anteprima</p>
-              <div id="live-preview"></div>
-            </div>
-            <div id="local-entries-box" class="card-surface pad-20" hidden>
-              <p class="preview-title">Bozze locali (<span id="export-local-count">0</span>)</p>
-              <div id="local-entries-list" class="local-entries-list"></div>
-            </div>
-          </div>
-        </div>
+        </details>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer" id="site-footer">
-    <div class="container footer-inner">
-      <span><strong>Dialetto Alessanese</strong> · Archivio aperto di Alessano (LE)</span>
-      <span class="footer-sub">JSON aperti in <code>data/</code> · Audio in <code>audio/</code></span>
-    </div>
-  </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
