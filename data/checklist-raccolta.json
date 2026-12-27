@@ -18,7 +18,7 @@
         { "concetto": "chi / che cosa", "idCollegato": "ci" },
         { "concetto": "dove", "idCollegato": "addu" },
         { "concetto": "quando / come / perché", "idCollegato": "" },
-        { "concetto": "non / niente / nessuno", "idCollegato": "" }
+        { "concetto": "non / niente / nessuno", "idCollegato": "nenzi" }
       ]
     },
     {
@@ -28,7 +28,7 @@
         { "concetto": "stare / trovarsi", "idCollegato": "sto" },
         { "concetto": "avere / dovere", "idCollegato": "aggiu" },
         { "concetto": "andare (presente)", "idCollegato": "vo" },
-        { "concetto": "andare (passato remoto)", "idCollegato": "" },
+        { "concetto": "andare (passato)", "idCollegato": "su-sciutu" },
         { "concetto": "venire", "idCollegato": "" },
         { "concetto": "fare", "idCollegato": "faci" },
         { "concetto": "dire / parlare", "idCollegato": "" },
@@ -37,7 +37,7 @@
         { "concetto": "dormire", "idCollegato": "" },
         { "concetto": "vedere / guardare", "idCollegato": "ne-vitimu" },
         { "concetto": "sentire / ascoltare", "idCollegato": "" },
-        { "concetto": "sapere / capire", "idCollegato": "" },
+        { "concetto": "sapere / capire", "idCollegato": "nu-sacciu" },
         { "concetto": "volere", "idCollegato": "voju" },
         { "concetto": "potere", "idCollegato": "" },
         { "concetto": "dare / prendere / portare", "idCollegato": "" },
@@ -52,10 +52,10 @@
         { "concetto": "fratello (mio / tuo)", "idCollegato": "fratama" },
         { "concetto": "sorella (mia / tua)", "idCollegato": "sorma" },
         { "concetto": "cugino (1° e 2° grado)", "idCollegato": "cursupinu" },
-        { "concetto": "nonno / nonna", "idCollegato": "" },
-        { "concetto": "zio / zia", "idCollegato": "" },
-        { "concetto": "marito / moglie", "idCollegato": "" },
-        { "concetto": "figlio / figlia / bambino", "idCollegato": "" },
+        { "concetto": "nonno / nonna", "idCollegato": "nonnama" },
+        { "concetto": "zio / zia", "idCollegato": "zima" },
+        { "concetto": "marito / moglie", "idCollegato": "maritama" },
+        { "concetto": "figlio / figlia / bambino", "idCollegato": "fia" },
         { "concetto": "ragazzo / ragazza", "idCollegato": "vagnone" },
         { "concetto": "uomo / donna / persona", "idCollegato": "" }
       ]
@@ -84,27 +84,27 @@
         { "concetto": "arsura / secchezza", "idCollegato": "siccarizza" },
         { "concetto": "piovere / diluviare", "idCollegato": "sta-la-mina" },
         { "concetto": "sole / luna / stelle / cielo", "idCollegato": "" },
-        { "concetto": "vento / tramontana / scirocco", "idCollegato": "" },
-        { "concetto": "terra / pietra / fuoco / acqua", "idCollegato": "" },
-        { "concetto": "ulivo / albero / campagna", "idCollegato": "fore" },
-        { "concetto": "mare / paesi vicini (toponimi)", "idCollegato": "" }
+        { "concetto": "vento / tramontana / scirocco", "idCollegato": "ientu" },
+        { "concetto": "lampi / tuoni / fulmini", "idCollegato": "lampu" },
+        { "concetto": "ulivo / podere / campagna", "idCollegato": "cisura" },
+        { "concetto": "toponimi locali (da confermare)", "idCollegato": "" }
       ]
     },
     {
       "nome": "Casa, Cucina e Vita Quotidiana",
       "items": [
         { "concetto": "casa / a casa", "idCollegato": "ccasa" },
-        { "concetto": "pane / farina / pasta", "idCollegato": "" },
-        { "concetto": "olio / vino / sale", "idCollegato": "" },
-        { "concetto": "frutta e verdura locale", "idCollegato": "" },
-        { "concetto": "tavola / sedia / letto / porta", "idCollegato": "" },
+        { "concetto": "pane / semola / pasta", "idCollegato": "pane" },
+        { "concetto": "olio / olive / vino", "idCollegato": "mieru" },
+        { "concetto": "verdure e legumi locali", "idCollegato": "foje-reste" },
+        { "concetto": "oggetti di casa (cassetto…)", "idCollegato": "tiraturu" },
         { "concetto": "strada / piazza / chiesa", "idCollegato": "" }
       ]
     },
     {
       "nome": "Corpo Umano, Numeri e Aggettivi",
       "items": [
-        { "concetto": "testa / occhi / bocca / naso", "idCollegato": "" },
+        { "concetto": "testa / occhi / bocca / naso", "idCollegato": "capu-tosta" },
         { "concetto": "mani / piedi / cuore / schiena", "idCollegato": "" },
         { "concetto": "numeri da 1 a 20 (e 100)", "idCollegato": "" },
         { "concetto": "colori base (bianco, nero, rosso…)", "idCollegato": "" },
@@ -114,9 +114,9 @@
         { "concetto": "vecchio / giovane / nuovo", "idCollegato": "" },
         { "concetto": "tanto / poco / tutto / niente", "idCollegato": "" },
         { "concetto": "saluti ed espressioni cortesi", "idCollegato": "ne-vitimu" },
-        { "concetto": "avvertimenti e modi di dire", "idCollegato": "statte-ccortu" },
+        { "concetto": "avvertimenti e modi di dire", "idCollegato": "nu-me-codda" },
         { "concetto": "animali comuni (cavallo, cane, gatto…)", "idCollegato": "cavaddu" },
-        { "concetto": "proverbi tradizionali di Alessano", "idCollegato": "" }
+        { "concetto": "proverbi tradizionali di Alessano", "idCollegato": "simula" }
       ]
     }
   ]

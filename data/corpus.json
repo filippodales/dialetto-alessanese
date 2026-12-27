@@ -1,7 +1,7 @@
 {
   "meta": {
     "titolo": "Corpus del Parlato Autentico di Alessano",
-    "scopo": "Frasi reali, micro-dialoghi e testi paralleli con glosse sintattiche per insegnare a futuri studiosi e modelli di IA il ritmo, la pragmatica e l'ordine reale delle parole dell'alessanese.",
+    "scopo": "Frasi reali, micro-dialoghi, proverbi e testi paralleli con glosse sintattiche per insegnare a futuri studiosi e modelli di IA il ritmo, la pragmatica e l'ordine reale delle parole dell'alessanese.",
     "ultimoAggiornamento": "2026-12-27"
   },
   "testi": [
@@ -49,6 +49,42 @@
       "italiano": "Cosa stai facendo adesso? — Vado a casa, ci vediamo domani. Dobbiamo andare!",
       "glossa": "ci [cosa] sta [prog.] faci [fai] moi [adesso] | vo [vado] casa [a casa] ne [ci] vitimu [vediamo] crai [domani] | tocca [bisogna] sciamu [andiamo].",
       "note": "Illustra il presente progressivo con sta, l'interrogativo ci, la 2ª pers. faci, la chiusura -o di vo e la caduta del complementatore cu in tocca sciamu.",
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "corpus-proverbio-simula-cania",
+      "titolo": "Proverbio sulla bellezza senza difetti",
+      "contesto": "Proverbio tradizionale · Cultura contadina del grano",
+      "alessanese": "Uh c'è bedda chira fia, tutta simula e nenzi cania!",
+      "italiano": "Oh com'è bella quella ragazza, tutta semola fine e niente crusca!",
+      "glossa": "uh [oh] c'è [quanto è / che] bedda [bella] chira [quella] fia [ragazza/figlia] | tutta [tutta] simula [semola fine] e nenzi [niente] cania [crusca].",
+      "note": "Metafora della molitura del grano per lodare una ragazza bellissima e priva di difetti: tutta fior di farina (simula) e zero scarto (cania). Documenta fia (-lj- → caduta), nenzi e l'esclamativa c'è bedda.",
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "corpus-ieri-su-sciutu-cisura",
+      "titolo": "Andare in campagna ieri",
+      "contesto": "Parlato quotidiano · Passato e campagna",
+      "alessanese": "Ieri su sciutu fore / allu fore / alla cisura.",
+      "italiano": "Ieri sono andato fuori / in campagna / al podere.",
+      "glossa": "ieri [ieri] su [sono] sciutu [andato] fore [fuori] / allu [al] fore [campagna] / alla [alla] cisura [podere cinto da muretti].",
+      "note": "Documenta la vitalità del passato prossimo su sciutu (1ª sing. di essere su + participio sciutu) insieme alle tre espressioni locali per la campagna.",
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "corpus-nu-me-codda",
+      "titolo": "Non sapere e non aver voglia",
+      "contesto": "Parlato quotidiano · Negazione e stati d'animo",
+      "alessanese": "Nu sacciu, nu me codda filu (nu me codda propriu).",
+      "italiano": "Non lo so, non ne ho per niente voglia (non mi va proprio).",
+      "glossa": "nu [non] sacciu [so] | nu [non] me [mi] codda [va/garba] filu [affatto/per niente] (propriu [proprio]).",
+      "note": "Documenta la negazione nu, il verbo sacciu (sapere), l'espressione idiomatica nu me codda e i rafforzativi negativi filu e propriu.",
       "fonte": "Parlante di Alessano",
       "audio": "",
       "stato": "verificato"

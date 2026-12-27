@@ -7,103 +7,94 @@
 
   const NONNA_QUESTIONS = [
     {
-      id: "q-scire-passato",
+      id: "q-scire-altre-persone",
       categoria: "Verbi al passato",
-      domanda: "Nonna, come si dice ad Alessano «Ieri sono andato in campagna» e «Ieri è andato»?",
-      suggerimento: "Sappiamo già «ieu vo fore» (io vado), ci manca come si dice al passato!",
-      prefillIt: "andai / andò (passato remoto di andare)",
+      domanda: "Nonna, sappiamo già «ieri su sciutu alla cisura». Come si dice invece «ieri è andato», «siamo andati» e «sono andati»?",
+      suggerimento: "Dille proprio come le diresti parlando di tuo fratello o dei vicini!",
+      prefillIt: "è andato / siamo andati / sono andati",
       prefillCat: "Verbi",
-      prefillTipo: "verbo (andare · pass. rem.)"
+      prefillTipo: "verbo (andare · passato)"
     },
     {
       id: "q-manciaru",
       categoria: "Verbi al passato",
-      domanda: "Si dice davvero «manciaru» per dire «hanno mangiato» ad Alessano?",
-      suggerimento: "Abbiamo già confermato: manciai, manciasti, manciò, manciammu. Ci manca «loro hanno mangiato»!",
-      prefillIt: "mangiarono / hanno mangiato",
+      domanda: "Si dice davvero «manciaru» per dire «ieri hanno mangiato» ad Alessano? E «voi avete mangiato»?",
+      suggerimento: "Abbiamo già confermato: manciai, manciasti, manciò, manciammu.",
+      prefillIt: "mangiarono / avete mangiato",
       prefillCat: "Verbi",
-      prefillTipo: "verbo (manciare · 3ª pl.)"
+      prefillTipo: "verbo (manciare · pass. rem.)"
+    },
+    {
+      id: "q-toponimi",
+      categoria: "Conferma nomi dei paesi",
+      domanda: "Come si pronunciano davvero in alessanese Alessano, Montesardo, Tricase, Corsano, Marina Serra e Novaglie?",
+      suggerimento: "Abbiamo segnato come ipotesi: Muntasardu, Cicase, Cursanu, a Serra, Nuvaie — sono giusti?",
+      prefillIt: "nomi dialettali dei paesi del Capo di Leuca",
+      prefillCat: "Persone e Luoghi",
+      prefillTipo: "toponimo"
     },
     {
       id: "q-pronomi",
       categoria: "Pronomi e Verbi base",
-      domanda: "Come si dicono «tu, noi, voi, loro» e «io sono, tu sei, noi siamo» ad Alessano?",
-      suggerimento: "Abbiamo già «ieu» (io), «iddu / idda» (lui / lei) e «ete» (è).",
+      domanda: "Come si dicono «tu, noi, voi, loro» e «tu sei, noi siamo, voi siete, loro sono» ad Alessano?",
+      suggerimento: "Abbiamo già «ieu su» (io sono) e «iddu ete» (lui è).",
       prefillIt: "pronomi / verbo essere",
       prefillCat: "Dimostrativi e Pronomi",
       prefillTipo: "pronome / verbo"
     },
     {
-      id: "q-non-lo-so",
-      categoria: "Frasi di ogni giorno",
-      domanda: "Come dici in alessanese «Non lo so», «Non ho voglia» e «Non c'è nessuno»?",
-      suggerimento: "Dille proprio come ti vengono naturali parlando in famiglia.",
-      prefillIt: "non lo so / non ho voglia",
-      prefillCat: "Frasi e Modi di dire",
-      prefillTipo: "espressione"
-    },
-    {
-      id: "q-cucina-domenica",
-      categoria: "Cucina e Casa",
-      domanda: "Come si chiamavano in dialetto il pane, l'olio, le olive, il vino e i piatti della domenica?",
-      suggerimento: "Anche solo 3 o 4 parole della cucina di una volta ad Alessano!",
-      prefillIt: "termini della cucina tradizionale di Alessano",
-      prefillCat: "Cucina e Casa",
-      prefillTipo: "sostantivo"
-    },
-    {
-      id: "q-meteo-venti",
-      categoria: "Meteo e Campagna",
-      domanda: "Oltre a «covutu», «faugnu» e «sta la mina», che parole usi per il sole, la tramontana, i lampi o la rugiada?",
-      suggerimento: "Le parole del tempo in campagna sono tra le più preziose.",
-      prefillIt: "termini meteo e campagna",
-      prefillCat: "Meteo",
-      prefillTipo: "sostantivo"
-    },
-    {
-      id: "q-proverbio",
-      categoria: "Proverbi e Detti",
-      domanda: "Qual è un proverbio o un modo di dire di Alessano che dicevano sempre i tuoi genitori?",
-      suggerimento: "Puoi raccontarlo benissimo con un vocale su WhatsApp!",
-      prefillIt: "proverbio tradizionale di Alessano",
-      prefillCat: "Frasi e Modi di dire",
-      prefillTipo: "proverbio"
-    },
-    {
-      id: "q-parenti",
-      categoria: "Famiglia",
-      domanda: "Come si dicono «mio nonno / mia nonna», «mio zio / mia zia» e «mio marito / mia moglie» ad Alessano?",
-      suggerimento: "Abbiamo già sirma/sirda, mama/mammata, fratama/fravata, sorma/sorda, cuscinu e cursupinu!",
-      prefillIt: "termini di parentela",
-      prefillCat: "Famiglia",
-      prefillTipo: "sostantivo"
+      id: "q-verbi-giorno",
+      categoria: "Verbi di ogni giorno",
+      domanda: "Come si dicono in alessanese «venire, bere, dormire, parlare, lavorare, prendere»?",
+      suggerimento: "Anche dentro una frasetta corta, per esempio «devo dormire» o «bevo un po' di vino»!",
+      prefillIt: "verbi quotidiani",
+      prefillCat: "Verbi",
+      prefillTipo: "verbo"
     },
     {
       id: "q-numeri-corpo",
       categoria: "Numeri e Corpo",
-      domanda: "Come si contava da 1 a 10 in dialetto stretto? E come si dicono testa, occhi, mani e piedi?",
-      suggerimento: "I numeri e le parti del corpo sono fondamentali per ricostruire una lingua.",
+      domanda: "Come si conta da 1 a 10 in dialetto stretto? E come si dicono occhi, bocca, mani, piedi e cuore?",
+      suggerimento: "Abbiamo già «capu» (testa, come in capu tosta!).",
       prefillIt: "numeri / parti del corpo",
       prefillCat: "Corpo e Numeri",
       prefillTipo: "sostantivo"
     },
     {
-      id: "q-luoghi",
-      categoria: "Persone e Luoghi",
-      domanda: "Come chiamavate in dialetto Alessano, Montesardo, Tricase, Corsano e il mare di Marina Serra o Novaglie?",
-      suggerimento: "I nomi dialettali dei paesi e delle contrade si stanno perdendo: salviamoli!",
-      prefillIt: "toponimo / luogo del Capo di Leuca",
-      prefillCat: "Persone e Luoghi",
-      prefillTipo: "toponimo"
+      id: "q-giorni-stagioni",
+      categoria: "Tempo e Stagioni",
+      domanda: "Come si dicono i giorni della settimana (lunedì… domenica) e «mattina, sera, notte» ad Alessano?",
+      suggerimento: "Abbiamo già tutta la scala: l'otru giurnu, ieri, moi, osci, crai, pescrai, perscriddi!",
+      prefillIt: "giorni della settimana / parti del giorno",
+      prefillCat: "Tempo",
+      prefillTipo: "sostantivo"
     },
     {
-      id: "q-storia",
-      categoria: "Racconto libero (Audio)",
-      domanda: "Raccontami in 30 secondi com'era una giornata d'estate o di festa ad Alessano quando eri giovane!",
-      suggerimento: "Un vocale naturale vale più di cento domande: salva la pronuncia e il ritmo vero del paese.",
-      prefillIt: "racconto in alessanese",
+      id: "q-natura",
+      categoria: "Natura e Cielo",
+      domanda: "Come si dicono «sole, luna, stelle, acqua, fuoco, pietra, mare» ad Alessano?",
+      suggerimento: "Abbiamo già ientu, tramuntana, sciroccu, lampu, tronu e furmine!",
+      prefillIt: "elementi della natura",
+      prefillCat: "Meteo",
+      prefillTipo: "sostantivo"
+    },
+    {
+      id: "q-oggetti-vecchi",
+      categoria: "Memoria viva",
+      domanda: "Oltre al «tiraturu» (cassetto), quali altre parole vecchie di casa o campagna ricordi che oggi non dice più nessuno?",
+      suggerimento: "Attrezzi da campagna, mobili, vestiti, giochi di quando eri bambina!",
+      prefillIt: "parola antica di Alessano",
+      prefillCat: "Cucina e Casa",
+      prefillTipo: "sostantivo"
+    },
+    {
+      id: "q-proverbi-racconto",
+      categoria: "Proverbi e Racconto (Vocale)",
+      domanda: "Raccontami con un vocale un altro proverbio di Alessano o com'era una giornata di festa quando eri giovane!",
+      suggerimento: "Abbiamo già salvato «Uh c'è bedda chira fia, tutta simula e nenzi cania!» — un tuo vocale è il tesoro più bello.",
+      prefillIt: "proverbio o racconto in alessanese",
       prefillCat: "Frasi e Modi di dire",
-      prefillTipo: "racconto"
+      prefillTipo: "proverbio"
     }
   ];
 

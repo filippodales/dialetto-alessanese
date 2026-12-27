@@ -851,18 +851,690 @@
     },
     {
       "id": "scire-passato",
-      "alessanese": "scire (passato remoto)",
-      "varianti": ["?"],
+      "alessanese": "scire (3ª pers. / pass. rem.)",
+      "varianti": ["su sciutu (1ª sing. pass. pross.)"],
       "ipa": "",
       "categoria": "Verbi",
-      "tipo": "verbo (andare · pass. rem.)",
-      "italiano": "andai / andò (forme del passato remoto di andare)",
+      "tipo": "verbo (andare · passato)",
+      "italiano": "è andato / andai / andò (altre persone al passato)",
       "esempi": [
-        { "dialetto": "Ieri [?] fore.", "italiano": "Ieri sono andato in campagna." }
+        { "dialetto": "Ieri su sciutu fore / allu fore / alla cisura.", "italiano": "Ieri sono andato in campagna." }
       ],
-      "note": "Lacuna esplicita da raccogliere con i parlanti nativi anziani di Alessano senza importare forme da altri comuni.",
-      "correlate": ["vo", "sciamu", "ieri"],
-      "fonte": "Da raccogliere",
+      "note": "Confermato il passato prossimo 1ª sing. (su sciutu). Restano da raccogliere con gli anziani le altre persone (es. lui è andato / passato remoto).",
+      "correlate": ["su-sciutu", "vo", "sciamu", "ieri"],
+      "fonte": "Parziale · da completare",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "su-sciutu",
+      "alessanese": "su sciutu",
+      "varianti": ["su", "sciutu", "allu fore"],
+      "ipa": "/su ˈʃutu/",
+      "categoria": "Verbi",
+      "tipo": "verbo (andare · pass. pross. 1ª sing.)",
+      "italiano": "sono andato",
+      "esempi": [
+        { "dialetto": "Ieri su sciutu fore.", "italiano": "Ieri sono andato fuori / in campagna." },
+        { "dialetto": "Ieri su sciutu allu fore / alla cisura.", "italiano": "Ieri sono andato in campagna / al podere." }
+      ],
+      "note": "Conferma sia la 1ª sing. di essere (su) sia il participio passato di scire (sciutu) e la preposizione articolata allu.",
+      "correlate": ["vo", "sciamu", "fore", "cisura", "ieri"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "cisura",
+      "alessanese": "cisura",
+      "varianti": ["alla cisura"],
+      "ipa": "/tʃiˈsuɾa/",
+      "categoria": "Persone e Luoghi",
+      "tipo": "sostantivo",
+      "italiano": "podere, campo chiuso da muretti a secco, campagna coltivata",
+      "esempi": [
+        { "dialetto": "Ieri su sciutu alla cisura.", "italiano": "Ieri sono andato al podere / in campagna." }
+      ],
+      "note": "Dal latino clausura (terreno recintato da muri a secco, tipico del paesaggio rurale del Capo di Leuca).",
+      "correlate": ["fore", "su-sciutu", "vulie"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "nu-sacciu",
+      "alessanese": "nu sacciu",
+      "varianti": ["nu", "sacciu"],
+      "ipa": "/nu ˈsatːʃu/",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "espressione verbale",
+      "italiano": "non lo so (nu = non)",
+      "esempi": [
+        { "dialetto": "Nu sacciu.", "italiano": "Non lo so." }
+      ],
+      "note": "Documenta la negazione base nu (non) e la 1ª persona singolare del verbo sapere (sacciu, dal latino sapio).",
+      "correlate": ["nu-me-codda", "nenzi"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "nu-me-codda",
+      "alessanese": "nu me codda",
+      "varianti": ["nu me codda filu", "nu me codda propriu"],
+      "ipa": "/nu me ˈkɔɖːa/",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "espressione",
+      "italiano": "non ho voglia, non mi va (filu = per niente, propriu = proprio)",
+      "esempi": [
+        { "dialetto": "Osci nu me codda filu!", "italiano": "Oggi non ne ho per niente voglia!" },
+        { "dialetto": "Nu me codda propriu.", "italiano": "Non mi va proprio." }
+      ],
+      "note": "Espressione autentica e vivissima ad Alessano con doppia d retroflessa [ɖː]. Rafforzabile con filu (affatto) o propriu (proprio).",
+      "correlate": ["nu-sacciu", "nenzi"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "nenzi",
+      "alessanese": "nenzi",
+      "varianti": [],
+      "ipa": "/ˈnɛntsi/",
+      "categoria": "Dimostrativi e Pronomi",
+      "tipo": "pronome indefinito",
+      "italiano": "niente, nulla",
+      "esempi": [
+        { "dialetto": "Uh c'è bedda chira fia, tutta simula e nenzi cania!", "italiano": "Oh com'è bella quella ragazza, tutta semola fine e niente crusca!" }
+      ],
+      "note": "Dal latino nec entem. Forma autentica di Alessano per niente.",
+      "correlate": ["nu-sacciu", "simula", "cania"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "fia",
+      "alessanese": "fia",
+      "varianti": [],
+      "ipa": "/ˈfia/",
+      "categoria": "Famiglia",
+      "tipo": "sostantivo",
+      "italiano": "figlia, ragazza",
+      "esempi": [
+        { "dialetto": "Uh c'è bedda chira fia, tutta simula e nenzi cania!", "italiano": "Oh com'è bella quella ragazza, tutta semola fine e niente crusca!" }
+      ],
+      "note": "Dal latino filia: conferma l'esito alessanese di -lj- senza velarizzazione (mai figghia), come in voju, oiu, foie e muierama.",
+      "correlate": ["vagnone", "beddu", "chiru", "simula"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "simula",
+      "alessanese": "simula",
+      "varianti": [],
+      "ipa": "/ˈsimula/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo",
+      "italiano": "semola fine, fior di farina",
+      "esempi": [
+        { "dialetto": "Uh c'è bedda chira fia, tutta simula e nenzi cania!", "italiano": "Oh com'è bella quella ragazza, tutta semola fine e niente crusca!" }
+      ],
+      "note": "Dal latino simila. Nel proverbio indica bellezza pura e senza difetti, contrapposta alla crusca (cania).",
+      "correlate": ["cania", "nenzi", "fia", "pane"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "cania",
+      "alessanese": "cania",
+      "varianti": [],
+      "ipa": "/kaˈnia/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo",
+      "italiano": "crusca (scarto della macinatura del grano)",
+      "esempi": [
+        { "dialetto": "Uh c'è bedda chira fia, tutta simula e nenzi cania!", "italiano": "Oh com'è bella quella ragazza, tutta semola fine e niente crusca!" }
+      ],
+      "note": "Dal latino canilia (lo scarto del grano dato ai cani). Usata nel proverbio in contrasto con simula.",
+      "correlate": ["simula", "nenzi", "pane"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "capu-tosta",
+      "alessanese": "capu tosta",
+      "varianti": ["capu"],
+      "ipa": "/ˈkapu ˈtɔsta/",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "espressione / sostantivo",
+      "italiano": "testa dura, testardo (capu = testa)",
+      "esempi": [
+        { "dialetto": "Chiru vagnone capu tosta ete!", "italiano": "Quel ragazzo è proprio testa dura!" }
+      ],
+      "note": "Nota il genere femminile di capu (la testa) accordato con l'aggettivo tosta.",
+      "correlate": ["vagnone", "ete"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "tiraturu",
+      "alessanese": "tiraturu",
+      "varianti": [],
+      "ipa": "/tiɾaˈtuɾu/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo",
+      "italiano": "cassetto",
+      "esempi": [
+        { "dialetto": "Sta intra allu tiraturu.", "italiano": "È dentro al cassetto." }
+      ],
+      "note": "Parola tradizionale della memoria domestica di Alessano (da tirare + suffisso strumentale -turu).",
+      "correlate": ["ccasa"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "nonnama",
+      "alessanese": "nonnama",
+      "varianti": [],
+      "ipa": "/ˈnɔnːama/",
+      "categoria": "Famiglia",
+      "tipo": "sostantivo",
+      "italiano": "mio nonno / mia nonna",
+      "esempi": [
+        { "dialetto": "Nonnama sta ccasa.", "italiano": "Mia nonna / Mio nonno è a casa." }
+      ],
+      "note": "Segue il sistema dei possessivi enclitici di parentela (-ma fuso alla fine del nome).",
+      "correlate": ["sirma", "mama", "zima"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "zima",
+      "alessanese": "zima",
+      "varianti": [],
+      "ipa": "/ˈtsima/",
+      "categoria": "Famiglia",
+      "tipo": "sostantivo",
+      "italiano": "mio zio / mia zia",
+      "esempi": [
+        { "dialetto": "Zima sta fore.", "italiano": "Mio zio è in campagna." }
+      ],
+      "note": "Possessivo enclitico contratto (ziu/zia + ma → zima).",
+      "correlate": ["nonnama", "cuscinu", "cursupinu"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "maritama",
+      "alessanese": "maritama",
+      "varianti": [],
+      "ipa": "/maˈɾitama/",
+      "categoria": "Famiglia",
+      "tipo": "sostantivo",
+      "italiano": "mio marito",
+      "esempi": [
+        { "dialetto": "Maritama sta alla cisura.", "italiano": "Mio marito è in campagna." }
+      ],
+      "note": "Possessivo enclitico fuso in fondo al nome (maritu + ma).",
+      "correlate": ["muierama", "sirma", "mama"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "muierama",
+      "alessanese": "muierama",
+      "varianti": [],
+      "ipa": "/muˈjɛɾama/",
+      "categoria": "Famiglia",
+      "tipo": "sostantivo",
+      "italiano": "mia moglie",
+      "esempi": [
+        { "dialetto": "Muierama sta ccasa.", "italiano": "Mia moglie è a casa." }
+      ],
+      "note": "Mostra contemporaneamente tre tratti tipici di Alessano: dittongo ie da Ĕ, esito di -lj- in -i-/-j- (senza -gghj-) e possessivo enclitico -ma.",
+      "correlate": ["maritama", "fia", "mama"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "sagne-torte",
+      "alessanese": "sagne torte",
+      "varianti": [],
+      "ipa": "/ˈsaɲːe ˈtɔrte/",
+      "categoria": "Cucina e Casa",
+      "tipo": "piatto tradizionale",
+      "italiano": "sagne 'ncannulate (pasta fresca ritorta a spirale tipica della domenica)",
+      "esempi": [
+        { "dialetto": "Osci mama face sagne torte.", "italiano": "Oggi mia madre fa le sagne torte." }
+      ],
+      "note": "Uno dei grandi classici della tavola domenicale salentina e di Alessano.",
+      "correlate": ["ricchie-e-maccarruni", "ciciri", "simula"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "ricchie-e-maccarruni",
+      "alessanese": "ricchie e maccarruni",
+      "varianti": [],
+      "ipa": "/ˈrikːje e makːaˈrːuni/",
+      "categoria": "Cucina e Casa",
+      "tipo": "piatto tradizionale",
+      "italiano": "orecchiette e maccheroni fatti a mano",
+      "esempi": [
+        { "dialetto": "A dumenica manciammu ricchie e maccarruni.", "italiano": "La domenica abbiamo mangiato orecchiette e maccheroni." }
+      ],
+      "note": "L'accoppiata classica della pasta fatta in casa per le feste e le domeniche.",
+      "correlate": ["sagne-torte", "manciare"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "cicore",
+      "alessanese": "cicore",
+      "varianti": [],
+      "ipa": "/tʃiˈkɔɾe/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo (pl.)",
+      "italiano": "cicorie",
+      "esempi": [
+        { "dialetto": "Fave nette e cicore.", "italiano": "Purè di fave e cicorie." }
+      ],
+      "note": "Pietanza cardine della cucina contadina alessanese, spesso abbinata alle fave nette.",
+      "correlate": ["fave-nette", "foje-reste", "rape"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "rape",
+      "alessanese": "rape",
+      "varianti": [],
+      "ipa": "/ˈɾape/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo (pl.)",
+      "italiano": "cime di rapa / rape",
+      "esempi": [
+        { "dialetto": "Rape cu oiu e pane.", "italiano": "Cime di rapa con olio e pane." }
+      ],
+      "note": "Verdura invernale centrale nella cucina locale.",
+      "correlate": ["cicore", "foje-reste", "oiu"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "foje-reste",
+      "alessanese": "foje reste",
+      "varianti": ["foie reste", "foje"],
+      "ipa": "/ˈfɔje ˈrɛste/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo (pl.)",
+      "italiano": "erbe selvatiche di campagna (lett. foglie selvatiche)",
+      "esempi": [
+        { "dialetto": "Alla cisura stannu foje reste.", "italiano": "Nel podere ci sono erbe selvatiche." }
+      ],
+      "note": "Verdure spontanee raccolte nei campi. Conferma l'esito alessanese -lj- → -j-/-i- (foje/foie).",
+      "correlate": ["cicore", "rape", "cisura", "vulie"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "spunzali",
+      "alessanese": "spunzali",
+      "varianti": [],
+      "ipa": "/spunˈtsali/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo (pl.)",
+      "italiano": "sponsali (cipollotti lunghi teneri tipici del Salento)",
+      "esempi": [
+        { "dialetto": "Spunzali cu le vulie.", "italiano": "Sponsali con le olive." }
+      ],
+      "note": "Bulbi giovani di cipolla molto usati nella cucina rustica del Capo di Leuca.",
+      "correlate": ["vulie", "foje-reste", "oiu"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "pasuli",
+      "alessanese": "pasuli",
+      "varianti": [],
+      "ipa": "/paˈsuli/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo (pl.)",
+      "italiano": "fagioli",
+      "esempi": [
+        { "dialetto": "Osci sta manciu pasuli.", "italiano": "Oggi sto mangiando fagioli." }
+      ],
+      "note": "Dal latino phaselum.",
+      "correlate": ["paseddi", "ciciri", "cicerchia"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "paseddi",
+      "alessanese": "paseddi",
+      "varianti": [],
+      "ipa": "/paˈsɛɖːi/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo (pl.)",
+      "italiano": "piselli",
+      "esempi": [
+        { "dialetto": "Pasta e paseddi.", "italiano": "Pasta e piselli." }
+      ],
+      "note": "Conserva la doppia d retroflessa [ɖː].",
+      "correlate": ["pasuli", "ciciri", "fave-nette"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "ciciri",
+      "alessanese": "ciciri",
+      "varianti": ["ciciri e tria"],
+      "ipa": "/ˈtʃitʃiɾi/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo / piatto tradizionale",
+      "italiano": "ceci (ciciri e tria: piatto salentino di ceci e pasta fresca in parte fritta)",
+      "esempi": [
+        { "dialetto": "Osci manciammu ciciri e tria.", "italiano": "Oggi abbiamo mangiato ceci e tria." }
+      ],
+      "note": "Ciciri e tria (dal termine arabo-siciliano itriyya per pasta) è uno dei piatti simbolo del Salento.",
+      "correlate": ["pasuli", "cicerchia", "sagne-torte"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "fave-nette",
+      "alessanese": "fave nette",
+      "varianti": ["fave cu la scorza"],
+      "ipa": "/ˈfave ˈnɛtːe/",
+      "categoria": "Cucina e Casa",
+      "tipo": "piatto tradizionale",
+      "italiano": "fave secche decorticate / purè di fave (fave cu la scorza: fave con la buccia)",
+      "esempi": [
+        { "dialetto": "Fave nette e cicore.", "italiano": "Purè di fave e cicorie." }
+      ],
+      "note": "Nette significa pulite, private della buccia; in contrasto con fave cu la scorza.",
+      "correlate": ["cicore", "oiu", "pasuli"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "cicerchia",
+      "alessanese": "cicerchia",
+      "varianti": [],
+      "ipa": "/tʃiˈtʃɛrkja/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo",
+      "italiano": "cicerchia (antico legume della cucina contadina)",
+      "esempi": [
+        { "dialetto": "Cicerchia e pane.", "italiano": "Zuppa di cicerchia e pane." }
+      ],
+      "note": "Legume rustico tradizionale delle campagne del basso Salento.",
+      "correlate": ["ciciri", "pasuli", "fave-nette"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "pane",
+      "alessanese": "pane",
+      "varianti": [],
+      "ipa": "/ˈpane/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo",
+      "italiano": "pane",
+      "esempi": [
+        { "dialetto": "Pane, oiu e vulie.", "italiano": "Pane, olio e olive." }
+      ],
+      "note": "Mantiene la -e finale piena e chiara.",
+      "correlate": ["oiu", "vulie", "mieru", "simula"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "oiu",
+      "alessanese": "oiu",
+      "varianti": [],
+      "ipa": "/ˈɔju/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo",
+      "italiano": "olio",
+      "esempi": [
+        { "dialetto": "Oiu de vulie.", "italiano": "Olio d'oliva." }
+      ],
+      "note": "Dal latino oleum: esito alessanese senza -gghj- (come voju, foie, fia).",
+      "correlate": ["vulie", "pane", "mieru"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "vulie",
+      "alessanese": "vulie",
+      "varianti": [],
+      "ipa": "/vuˈlie/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo (pl.)",
+      "italiano": "olive",
+      "esempi": [
+        { "dialetto": "Pane, oiu e vulie.", "italiano": "Pane, olio e olive." }
+      ],
+      "note": "Forma tradizionale salentina con v- protetica (da olivas).",
+      "correlate": ["oiu", "cisura", "spunzali"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "mieru",
+      "alessanese": "mieru",
+      "varianti": [],
+      "ipa": "/ˈmjɛɾu/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo",
+      "italiano": "vino",
+      "esempi": [
+        { "dialetto": "Nu bicchieri de mieru.", "italiano": "Un bicchiere di vino." }
+      ],
+      "note": "Dal latino merum (vino puro). Dato fonetico cruciale per Alessano: dimostra che la Ĕ latina dittonga in ie (mieru, ientu, muierama), mentre la Ŏ non dittonga (bonu, fore, covutu).",
+      "correlate": ["pane", "oiu", "ientu"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "ientu",
+      "alessanese": "ientu",
+      "varianti": [],
+      "ipa": "/ˈjɛntu/",
+      "categoria": "Meteo",
+      "tipo": "sostantivo",
+      "italiano": "vento",
+      "esempi": [
+        { "dialetto": "Osci tira ientu forte.", "italiano": "Oggi soffia vento forte." }
+      ],
+      "note": "Conferma il dittongo ie da Ĕ latina (ventum → ientu) con dileguo della v- iniziale.",
+      "correlate": ["tramuntana", "sciroccu", "faugnu", "mieru"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "tramuntana",
+      "alessanese": "tramuntana",
+      "varianti": [],
+      "ipa": "/tramunˈtana/",
+      "categoria": "Meteo",
+      "tipo": "sostantivo",
+      "italiano": "tramontana (vento freddo da nord)",
+      "esempi": [
+        { "dialetto": "Cu la tramuntana fore se scela.", "italiano": "Con la tramontana fuori si gela." }
+      ],
+      "note": "Chiusura della o atona in u (tramuntana), attestata anche nella registrazione LFSAG di Alessano-Montesardo.",
+      "correlate": ["ientu", "sciroccu", "se-scela", "friddu"],
+      "fonte": "Parlante di Alessano + LFSAG",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "sciroccu",
+      "alessanese": "sciroccu",
+      "varianti": [],
+      "ipa": "/ʃiˈrɔkːu/",
+      "categoria": "Meteo",
+      "tipo": "sostantivo",
+      "italiano": "scirocco (vento caldo e umido da sud-est)",
+      "esempi": [
+        { "dialetto": "U sciroccu porta u faugnu.", "italiano": "Lo scirocco porta l'afa del favonio." }
+      ],
+      "note": "Vento dominante del Capo di Leuca associato ad afa e umidità.",
+      "correlate": ["ientu", "tramuntana", "faugnu", "covutu"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "lampu",
+      "alessanese": "lampu",
+      "varianti": [],
+      "ipa": "/ˈlampu/",
+      "categoria": "Meteo",
+      "tipo": "sostantivo",
+      "italiano": "lampo",
+      "esempi": [
+        { "dialetto": "Lampu, tronu e furmine!", "italiano": "Lampo, tuono e fulmine!" }
+      ],
+      "note": "Parte della triade meteorologica popolare del temporale.",
+      "correlate": ["tronu", "furmine", "sta-la-mina"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "tronu",
+      "alessanese": "tronu",
+      "varianti": [],
+      "ipa": "/ˈtrɔnu/",
+      "categoria": "Meteo",
+      "tipo": "sostantivo",
+      "italiano": "tuono",
+      "esempi": [
+        { "dialetto": "Lampu, tronu e furmine!", "italiano": "Lampo, tuono e fulmine!" }
+      ],
+      "note": "Mantiene la r epentetica classica del meridione (tronu da tonum) e la o senza dittongo.",
+      "correlate": ["lampu", "furmine", "sta-la-mina"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "furmine",
+      "alessanese": "furmine",
+      "varianti": [],
+      "ipa": "/ˈfurmine/",
+      "categoria": "Meteo",
+      "tipo": "sostantivo",
+      "italiano": "fulmine",
+      "esempi": [
+        { "dialetto": "Lampu, tronu e furmine!", "italiano": "Lampo, tuono e fulmine!" }
+      ],
+      "note": "Mostra il tipico rotacismo di l davanti a consonante (fulmine → furmine).",
+      "correlate": ["lampu", "tronu", "sta-la-mina"],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "muntasardu",
+      "alessanese": "Muntasardu",
+      "varianti": [],
+      "ipa": "/muntaˈsardu/",
+      "categoria": "Persone e Luoghi",
+      "tipo": "toponimo",
+      "italiano": "Montesardo (frazione di Alessano)",
+      "esempi": [],
+      "note": "Forma ipotizzata: da confermare con gli anziani di Alessano e Montesardo.",
+      "correlate": ["cicase", "cursanu", "a-serra", "nuvaie"],
+      "fonte": "Da confermare con anziani",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "cicase",
+      "alessanese": "Cicase",
+      "varianti": [],
+      "ipa": "/tʃiˈkase/",
+      "categoria": "Persone e Luoghi",
+      "tipo": "toponimo",
+      "italiano": "Tricase",
+      "esempi": [],
+      "note": "Forma ipotizzata (esito tipico di tr- in affricata): da confermare con gli anziani di Alessano.",
+      "correlate": ["muntasardu", "cursanu", "fratama"],
+      "fonte": "Da confermare con anziani",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "cursanu",
+      "alessanese": "Cursanu",
+      "varianti": [],
+      "ipa": "/kurˈsanu/",
+      "categoria": "Persone e Luoghi",
+      "tipo": "toponimo",
+      "italiano": "Corsano",
+      "esempi": [],
+      "note": "Forma ipotizzata: da confermare con gli anziani di Alessano.",
+      "correlate": ["muntasardu", "cicase", "nuvaie"],
+      "fonte": "Da confermare con anziani",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "a-serra",
+      "alessanese": "a Serra",
+      "varianti": [],
+      "ipa": "/a ˈsɛrːa/",
+      "categoria": "Persone e Luoghi",
+      "tipo": "toponimo",
+      "italiano": "Marina Serra",
+      "esempi": [],
+      "note": "Forma ipotizzata: da confermare con gli anziani di Alessano.",
+      "correlate": ["nuvaie", "cicase", "muntasardu"],
+      "fonte": "Da confermare con anziani",
+      "audio": "",
+      "stato": "da_verificare"
+    },
+    {
+      "id": "nuvaie",
+      "alessanese": "Nuvaie",
+      "varianti": [],
+      "ipa": "/nuˈvaje/",
+      "categoria": "Persone e Luoghi",
+      "tipo": "toponimo",
+      "italiano": "Marina di Novaglie",
+      "esempi": [],
+      "note": "Forma ipotizzata (coerente con l'esito alessanese -lj- → -i-/-j-): da confermare con gli anziani di Alessano.",
+      "correlate": ["a-serra", "cursanu", "muntasardu"],
+      "fonte": "Da confermare con anziani",
       "audio": "",
       "stato": "da_verificare"
     }
