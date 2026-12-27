@@ -356,6 +356,7 @@
       "alessanese": "faci",
       "varianti": [
         "ffare",
+        "facimu",
         "fici",
         "facisti",
         "fice"
@@ -3706,7 +3707,9 @@
     {
       "id": "novu",
       "alessanese": "novu",
-      "varianti": [],
+      "varianti": [
+        "nova"
+      ],
       "ipa": "/ˈnɔvu/",
       "categoria": "Frasi e Modi di dire",
       "tipo": "aggettivo",
@@ -3772,6 +3775,104 @@
         "mieru"
       ],
       "fonte": "Parlante di Alessano + LFSAG",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "cannizzu",
+      "alessanese": "cannizzu",
+      "varianti": [
+        "facimu a casa a cannizzu"
+      ],
+      "ipa": "/kanˈːitːsu/",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo / proverbio",
+      "italiano": "canniccio, graticcio di canne (modo di dire: fare un lavoro precario / alla buona)",
+      "esempi": [
+        {
+          "dialetto": "Facimu a casa a cannizzu!",
+          "italiano": "Facciamo la casa col tetto di canniccio! (cioè: fare qualcosa in economia e poco solido)"
+        }
+      ],
+      "note": "Il cannizzu era il graticcio di canne intrecciate usato per seccare i fichi o per coperture povere al posto delle volte in pietra.",
+      "correlate": [
+        "ccasa",
+        "faci",
+        "petra"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "vecchia",
+      "alessanese": "vecchia",
+      "varianti": [],
+      "ipa": "/ˈvɛkːja/",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "aggettivo (f.)",
+      "italiano": "vecchia (vecchio)",
+      "esempi": [
+        {
+          "dialetto": "Ci llassa a via vecchia pe la nova, sape ci llassa ma no sape ci ttrova.",
+          "italiano": "Chi lascia la strada vecchia per la nuova sa cosa lascia, ma non sa cosa trova."
+        }
+      ],
+      "note": "Documentata nel proverbio tradizionale in coppia con nova.",
+      "correlate": [
+        "novu",
+        "via",
+        "llassa"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "llassa",
+      "alessanese": "llassa",
+      "varianti": [],
+      "ipa": "/ˈlːasːa/",
+      "categoria": "Verbi",
+      "tipo": "verbo (lasciare · 3ª sing.)",
+      "italiano": "lascia",
+      "esempi": [
+        {
+          "dialetto": "Ci llassa a via vecchia pe la nova, sape ci llassa ma no sape ci ttrova.",
+          "italiano": "Chi lascia la strada vecchia per la nuova sa cosa lascia, ma non sa cosa trova."
+        }
+      ],
+      "note": "Presenta la tipica intensificazione della consonante iniziale (llassare).",
+      "correlate": [
+        "ttrova",
+        "vecchia",
+        "sapire"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "ttrova",
+      "alessanese": "ttrova",
+      "varianti": [],
+      "ipa": "/ˈtːrɔva/",
+      "categoria": "Verbi",
+      "tipo": "verbo (trovare · 3ª sing.)",
+      "italiano": "trova",
+      "esempi": [
+        {
+          "dialetto": "Sape ci llassa ma no sape ci ttrova.",
+          "italiano": "Sa cosa lascia ma non sa cosa trova."
+        }
+      ],
+      "note": "Raddoppiamento della consonante iniziale (ttrovare) e o tonica senza dittongazione.",
+      "correlate": [
+        "llassa",
+        "sapire",
+        "via"
+      ],
+      "fonte": "Parlante di Alessano",
       "audio": "",
       "stato": "verificato"
     }

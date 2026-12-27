@@ -88,6 +88,30 @@
       "fonte": "Parlante di Alessano",
       "audio": "",
       "stato": "verificato"
+    },
+    {
+      "id": "corpus-casa-cannizzu",
+      "titolo": "Fare la casa di canniccio",
+      "contesto": "Proverbio / Modo di dire · Architettura rurale",
+      "alessanese": "Facimu a casa a cannizzu!",
+      "italiano": "Facciamo la casa col tetto di canniccio! (cioè: fare un lavoro precario, in economia, destinato a non durare)",
+      "glossa": "facimu [facciamo] a [la] casa [casa] a cannizzu [a canniccio / di canne intrecciate].",
+      "note": "Richiama le antiche coperture povere di canne intrecciate (cannizzu) usate al posto delle volte in pietra. Documenta anche la 1ª persona plurale presente facimu (fare) e l'articolo ridotto a.",
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "corpus-via-vecchia",
+      "titolo": "La strada vecchia e la nuova",
+      "contesto": "Proverbio tradizionale · Saggezza popolare",
+      "alessanese": "Ci llassa a via vecchia pe la nova, sape ci llassa ma no sape ci ttrova.",
+      "italiano": "Chi lascia la strada vecchia per la nuova sa cosa lascia, ma non sa cosa trova.",
+      "glossa": "ci [chi] llassa [lascia] a [la] via [strada] vecchia [vecchia] pe [per] la nova [la nuova] | sape [sa] ci [cosa] llassa [lascia] ma no sape [ma non sa] ci [cosa] ttrova [trova].",
+      "note": "Esempio prezioso della doppia funzione di ci (chi / cosa), del raddoppiamento iniziale di llassa e ttrova, dell'alternanza tra articolo ridotto a e pieno la (a via / pe la nova), di vecchia e della forma negativa enfatica ma no sape.",
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
     }
   ]
 }
