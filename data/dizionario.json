@@ -2721,7 +2721,7 @@
       "italiano": "addormentarsi involontariamente, appisolarsi (part. buccatu)",
       "esempi": [
         {
-          "dialetto": "Sirma ete buccatu supra la seggia.",
+          "dialetto": "Sirma ete buccatu susu alla seggia.",
           "italiano": "Mio padre si è appisolato sulla sedia."
         }
       ],
@@ -3367,7 +3367,7 @@
       "italiano": "tavola, tavolo",
       "esempi": [
         {
-          "dialetto": "U pane sta supra la banca.",
+          "dialetto": "U pane sta susu alla banca.",
           "italiano": "Il pane è sopra la tavola."
         }
       ],
@@ -3375,7 +3375,8 @@
       "correlate": [
         "seggia",
         "tiraturu",
-        "ccasa"
+        "ccasa",
+        "susu"
       ],
       "fonte": "Parlante di Alessano",
       "audio": "",
@@ -5404,6 +5405,60 @@
       "fonte": "TV2000 Borghi d'Italia · Alessano",
       "audio": "",
       "stato": "da_verificare"
+    },
+    {
+      "id": "susu",
+      "alessanese": "susu",
+      "varianti": [],
+      "ipa": "/ˈsusu/",
+      "categoria": "Persone e Luoghi",
+      "tipo": "avverbio / preposizione",
+      "italiano": "sopra, su",
+      "esempi": [
+        {
+          "dialetto": "Sta susu.",
+          "italiano": "È sopra / Sta su."
+        },
+        {
+          "dialetto": "U pane sta susu alla banca.",
+          "italiano": "Il pane è sopra la tavola."
+        }
+      ],
+      "note": "Dal latino sursum (assimilazione -rs- → -s- e conservazione della -u finale). Ad Alessano si usa susu (non supra). Coppia spaziale di base con sutta.",
+      "correlate": [
+        "sutta",
+        "fore",
+        "ntra",
+        "banca"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "sutta",
+      "alessanese": "sutta",
+      "varianti": [],
+      "ipa": "/ˈsutta/",
+      "categoria": "Persone e Luoghi",
+      "tipo": "avverbio / preposizione",
+      "italiano": "sotto, giù",
+      "esempi": [
+        {
+          "dialetto": "Sta sutta.",
+          "italiano": "È sotto / Sta giù."
+        }
+      ],
+      "note": "Dal latino subtus (assimilazione -bt- → -tt- e terminazione in -a). Coppia spaziale di base insieme a susu, fore e ntra.",
+      "correlate": [
+        "susu",
+        "fore",
+        "ntra",
+        "ccasa"
+      ],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
     }
   ]
 }

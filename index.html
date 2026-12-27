@@ -6,7 +6,7 @@
   <title>Dialetto Alessanese — Alessano (LE)</title>
   <meta
     name="description"
-    content="Dizionario semplice e archivio aperto del dialetto di Alessano (Lecce): parole, proverbi, grammatica e assistente IA."
+    content="Dizionario semplice e archivio vivo del dialetto di Alessano (Lecce): parole, proverbi, grammatica e raccolta collaborativa."
   />
   <link
     rel="icon"
@@ -32,7 +32,7 @@
       <nav class="nav-tabs" role="tablist" aria-label="Sezioni">
         <button class="nav-tab is-active" role="tab" aria-selected="true" data-tab="dizionario">Dizionario</button>
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="grammatica">Grammatica</button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-tab="ia">IA &amp; Nonna</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="contribuisci">Contribuisci</button>
       </nav>
     </div>
   </header>
@@ -137,172 +137,82 @@
       </details>
     </section>
 
-    <!-- ==================== 3. IA & NONNA ==================== -->
-    <section id="panel-ia" class="tab-panel" role="tabpanel" hidden>
-      <!-- Blocco 0: Moltiplicatore di conoscenza -->
-      <div class="simple-card" id="block-multiplier">
+    <!-- ==================== 3. CONTRIBUISCI (UN SOLO INPUT) ==================== -->
+    <section id="panel-contribuisci" class="tab-panel" role="tabpanel" hidden>
+      <div class="simple-card" id="block-contribute">
         <div class="card-head-row">
-          <h2>Moltiplicatore di conoscenza</h2>
-          <span class="model-tag" id="mult-counter">— ipotesi</span>
-        </div>
-        <p class="muted">
-          Ipotesi dedotte collegando i puntini delle tue parole verificate. Conferma, correggi o mandane 5 su WhatsApp.
-        </p>
-
-        <div id="mult-card" class="mult-card">
-          <div class="mult-top">
-            <strong class="mult-word" id="mult-word">—</strong>
-            <span class="mult-it" id="mult-it">—</span>
-          </div>
-          <p class="mult-dots" id="mult-dots"></p>
-          <p class="word-ex" id="mult-ex"></p>
-
-          <div id="mult-fix-row" class="inline-row" style="margin-top: 10px;" hidden>
-            <input type="text" id="mult-fix-input" placeholder="Come si dice davvero ad Alessano?" />
-            <button type="button" class="btn-primary btn-sm" id="btn-mult-fix-save">Salva forma vera</button>
-          </div>
-
-          <div class="btn-row">
-            <button type="button" class="btn-primary btn-sm" id="btn-mult-yes">✓ Sì, si dice così</button>
-            <button type="button" class="btn-ghost btn-sm" id="btn-mult-fix">✎ No, si dice…</button>
-            <button type="button" class="btn-ghost btn-sm" id="btn-mult-skip">Salta →</button>
-          </div>
+          <span class="q-badge" id="q-badge">Domanda</span>
+          <span class="q-counter" id="q-counter">1 / —</span>
         </div>
 
-        <div class="mult-footer">
-          <button type="button" class="btn-whatsapp btn-sm" id="btn-mult-wa-batch">Manda 5 ipotesi su WhatsApp</button>
-          <button type="button" class="btn-link" id="btn-mult-expand">Moltiplica da 5–10 nuove parole →</button>
+        <p class="q-prompt" id="q-text">Caricamento…</p>
+        <p class="muted q-hint" id="q-hint"></p>
+
+        <div class="q-quick-row" id="q-quick-row" hidden>
+          <button type="button" class="btn-primary" id="btn-q-yes">✓ Sì, si dice così</button>
         </div>
 
-        <div id="mult-gen-box" class="mult-gen-box" hidden>
+        <div class="single-input-wrap">
           <textarea
-            id="mult-seed-input"
+            id="main-input"
             rows="2"
-            placeholder="Scrivi 5–10 nuove parole o frasi (es. petra, focu, caddina, urpe…) e l'IA collegherà i puntini generando 20–30 nuove ipotesi…"
+            class="main-input"
+            placeholder="Rispondi, correggi, scrivi nuove parole (es. sopra = susu) oppure fai una domanda sul dialetto…"
+            aria-label="Scrivi una risposta, una correzione, nuove parole o una domanda"
           ></textarea>
-          <div class="btn-row">
-            <button type="button" class="btn-primary btn-sm" id="btn-mult-run-ai">Genera 25 ipotesi con Gemini Helium</button>
-            <button type="button" class="btn-ghost btn-sm" id="btn-mult-copy-prompt">Copia prompt moltiplicatore</button>
-          </div>
-        </div>
-      </div>
 
-      <!-- Blocco 1: IA (Gemini Helium High) -->
-      <div class="simple-card" id="block-ia">
-        <div class="card-head-row">
-          <h2>Chiedi all'IA</h2>
-          <span class="model-tag">gemini-helium · high</span>
-        </div>
-        <p class="muted">
-          Scrivi una frase italiana da tradurre in alessanese, oppure incolla una poesia o un testo dialettale da spiegare.
-        </p>
-
-        <textarea
-          id="ai-input"
-          rows="3"
-          placeholder="Es. Come si dice «domani mattina vado al podere con mio figlio»?"
-        ></textarea>
-
-        <div class="btn-row">
-          <button type="button" class="btn-primary" id="btn-run-ai">Chiedi a Gemini</button>
-          <button type="button" class="btn-ghost" id="btn-copy-prompt">Copia prompt (senza chiave)</button>
-        </div>
-
-        <div id="ai-output" class="ai-output" hidden></div>
-
-        <details class="sub-details" id="ai-key-details">
-          <summary id="ai-key-summary">Imposta chiave API Gemini (salvata solo sul tuo dispositivo)</summary>
-          <div class="inline-row" style="margin-top: 10px;">
-            <input type="password" id="ai-key-input" placeholder="Incolla chiave API (AIza…)" autocomplete="off" />
-            <button type="button" class="btn-primary btn-sm" id="btn-save-key">Salva</button>
-            <button type="button" class="btn-ghost btn-sm" id="btn-clear-key" hidden>Rimuovi</button>
-          </div>
-        </details>
-      </div>
-
-      <!-- Blocco 2: Chiedi alla Nonna -->
-      <div class="simple-card" id="block-nonna">
-        <div class="nonna-header">
-          <h2>Chiedi alla Nonna</h2>
-          <span class="nonna-counter" id="nonna-counter">1 / 9</span>
-        </div>
-
-        <p class="nonna-question" id="nonna-q-text">…</p>
-        <p class="muted" id="nonna-q-hint"></p>
-
-        <textarea
-          id="nonna-answer"
-          rows="2"
-          class="nonna-input"
-          placeholder="Scrivi qui oppure lascia vuoto e manda un vocale su WhatsApp…"
-        ></textarea>
-
-        <div class="nonna-btns">
-          <button type="button" class="btn-whatsapp btn-big" id="btn-nonna-wa">
-            Rispondi su WhatsApp (testo o vocale)
-          </button>
-          <div class="nonna-nav-row">
-            <button type="button" class="btn-ghost" id="btn-nonna-prev">← Prima</button>
-            <button type="button" class="btn-primary" id="btn-nonna-next">Prossima →</button>
-          </div>
-        </div>
-
-        <div class="nonna-share-row" id="nonna-share-row">
-          <button type="button" class="btn-link" id="btn-copy-nonna-link">Copia link diretto per Nonna</button>
-          <button type="button" class="btn-link" id="btn-invite-nonna">Manda invito WhatsApp</button>
-        </div>
-
-        <div class="nonna-exit" id="nonna-exit" hidden>
-          <button type="button" class="btn-link" id="btn-exit-nonna">Apri tutto il dizionario →</button>
-        </div>
-      </div>
-
-      <!-- Blocco 3: Aggiungi / Esporta (richiudibili per zero confusione) -->
-      <div id="block-extras">
-        <details class="accordion">
-          <summary>+ Aggiungi una nuova parola</summary>
-          <div class="accordion-body">
-            <form id="add-form" novalidate>
-              <div class="form-2col">
-                <div class="field">
-                  <label for="f-alessanese">Parola in alessanese *</label>
-                  <input type="text" id="f-alessanese" required placeholder="es. chiru" />
-                </div>
-                <div class="field">
-                  <label for="f-italiano">Significato in italiano *</label>
-                  <input type="text" id="f-italiano" required placeholder="es. quello" />
-                </div>
-              </div>
-              <div class="form-2col">
-                <div class="field">
-                  <label for="f-esempio">Esempio in alessanese (opzionale)</label>
-                  <input type="text" id="f-esempio" placeholder="es. Chiru vagnone…" />
-                </div>
-                <div class="field">
-                  <label for="f-note">Nota (opzionale)</label>
-                  <input type="text" id="f-note" placeholder="es. detta da nonna" />
-                </div>
-              </div>
-              <div class="btn-row">
-                <button type="submit" class="btn-primary btn-sm">Salva parola</button>
-                <button type="button" class="btn-ghost btn-sm" id="btn-dl-dict">Scarica dizionario.json</button>
-              </div>
-            </form>
-            <div id="local-list" class="local-list"></div>
-          </div>
-        </details>
-
-        <details class="accordion">
-          <summary>Cosa manca ancora (<span id="missing-count">0</span>) e backup archivio</summary>
-          <div class="accordion-body">
-            <div id="missing-list" class="missing-list"></div>
-            <div class="btn-row" style="margin-top: 14px;">
-              <button type="button" class="btn-primary btn-sm" id="btn-dl-md">Scarica Manuale AI (.md)</button>
-              <button type="button" class="btn-ghost btn-sm" id="btn-dl-json">Scarica Capsula completa (.json)</button>
+          <div class="input-actions">
+            <button type="button" class="btn-primary" id="btn-submit">Invia</button>
+            <button type="button" class="btn-whatsapp" id="btn-wa-reply">WhatsApp (vocale o testo)</button>
+            <div class="nav-mini">
+              <button type="button" class="btn-ghost btn-sm" id="btn-q-prev" aria-label="Domanda precedente">←</button>
+              <button type="button" class="btn-ghost btn-sm" id="btn-q-next">Salta →</button>
             </div>
           </div>
-        </details>
+        </div>
+
+        <div id="input-feedback" class="ai-output" hidden></div>
+
+        <div class="share-row" id="share-row">
+          <button type="button" class="btn-link" id="btn-copy-share-link">Copia link diretto alle domande</button>
+          <button type="button" class="btn-link" id="btn-wa-invite">Invita su WhatsApp</button>
+          <button type="button" class="btn-link" id="btn-wa-batch">Manda 5 domande su WhatsApp</button>
+        </div>
+
+        <div class="focus-exit" id="focus-exit" hidden>
+          <button type="button" class="btn-link" id="btn-exit-focus">Apri tutto il dizionario →</button>
+        </div>
       </div>
+
+      <details class="accordion" id="block-settings">
+        <summary>Impostazioni IA (Gemini Helium), salvataggi locali (<span id="local-count">0</span>) e backup</summary>
+        <div class="accordion-body">
+          <div class="settings-group">
+            <label class="settings-label" for="ai-key-input" id="ai-key-summary">
+              Chiave API Gemini (facoltativa · attiva elaborazione e nuove domande automatiche con gemini-helium high)
+            </label>
+            <div class="inline-row">
+              <input type="password" id="ai-key-input" placeholder="Incolla chiave API (AIza…)" autocomplete="off" />
+              <button type="button" class="btn-primary btn-sm" id="btn-save-key">Salva</button>
+              <button type="button" class="btn-ghost btn-sm" id="btn-clear-key" hidden>Rimuovi</button>
+            </div>
+          </div>
+
+          <div id="local-section" hidden style="margin-top: 16px;">
+            <p class="settings-label">Voci aggiunte o confermate su questo dispositivo</p>
+            <div id="local-list" class="local-list"></div>
+          </div>
+
+          <div class="settings-group" style="margin-top: 16px;">
+            <p class="settings-label">Esporta archivio (<span id="missing-count">0</span> concetti base ancora da coprire)</p>
+            <div class="btn-row" style="margin-top: 6px;">
+              <button type="button" class="btn-primary btn-sm" id="btn-dl-dict">Scarica dizionario.json</button>
+              <button type="button" class="btn-ghost btn-sm" id="btn-dl-md">Manuale AI (.md)</button>
+              <button type="button" class="btn-ghost btn-sm" id="btn-dl-json">Capsula completa (.json)</button>
+            </div>
+          </div>
+        </div>
+      </details>
     </section>
   </main>
 

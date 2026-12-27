@@ -3,7 +3,7 @@
     "titolo": "Coda Ipotesi del Moltiplicatore di Conoscenza (Alessano)",
     "modello": "gemini-helium (thinking=high)",
     "nota": "Ipotesi dedotte automaticamente collegando le leggi fonetiche e morfologiche dell'archivio verificato. Non entrano nel dizionario verificato finché un parlante nativo non le conferma o le corregge.",
-    "totale": 29
+    "totale": 33
   },
   "ipotesi": [
     {
@@ -17,7 +17,7 @@
         "beddu (-ll-→dd)"
       ],
       "spiegazione": "Combina il rotacismo l+t→rt con l'occlusiva retroflessa sonora intensa -dd- da -LL- latina tipici di Alessano.",
-      "esempio": "Pia u curteddu supra la banca.",
+      "esempio": "Pia u curteddu susu alla banca.",
       "confidenza": "alta",
       "id": "ipo-curteddu"
     },
@@ -185,7 +185,7 @@
         "ranne (serie aggettivi quotidiani)"
       ],
       "spiegazione": "Completa la coppia antonimica rispetto al verificato chinu ('pieno') usando l'aggettivo pan-salentino ereditato da vacans.",
-      "esempio": "La banca ete vacante, nu sta nenzi supra.",
+      "esempio": "La banca ete vacante, nu sta nenzi susu.",
       "confidenza": "alta",
       "id": "ipo-vacante"
     },
@@ -231,7 +231,7 @@
         "rumpere (coniugazione in -ere)"
       ],
       "spiegazione": "Collega la radice con i metafonetica già attestata nel corpus (se mìsene d'accordu) al paradigma regolare in -ere: 1ª sing. mittu, 3ª sing. mette, 3ª pl. mettene.",
-      "esempio": "Mitti li paseddi supra lu focu.",
+      "esempio": "Mitti li paseddi susu allu focu.",
       "confidenza": "alta",
       "id": "ipo-mettere"
     },
@@ -448,6 +448,67 @@
       "esempio": "Quannu su sciutu a scola, era nu scularu bonu.",
       "confidenza": "alta",
       "id": "ipo-scularu"
+    },
+    {
+      "alessanese": "rretu",
+      "italiano": "dietro",
+      "categoria": "Spazio e Luoghi",
+      "tipo": "avverbio",
+      "meccanismo": "Completamento serie chiuse",
+      "puntiniCollegati": [
+        "susu / sutta (asse verticale)",
+        "fore / ntra (asse dentro-fuori)"
+      ],
+      "spiegazione": "Completa il sistema degli avverbi spaziali dopo susu, sutta, fore e ntra; dal latino retro con esito meridionale in -u finale (rretu / retu).",
+      "esempio": "Sta rretu alla casa.",
+      "confidenza": "media",
+      "id": "ipo-rretu"
+    },
+    {
+      "alessanese": "nnanzi",
+      "italiano": "davanti",
+      "categoria": "Spazio e Luoghi",
+      "tipo": "avverbio",
+      "meccanismo": "Completamento serie chiuse",
+      "puntiniCollegati": [
+        "susu / sutta (sistema spaziale)",
+        "ntra (aferesi vocale iniziale)"
+      ],
+      "spiegazione": "Opposto di dietro (rretu) con aferesi della i- iniziale da in-ante, parallela a ntra (da intra) e ntisu.",
+      "esempio": "Sta nnanzi alla chiesia.",
+      "confidenza": "media",
+      "id": "ipo-nnanzi"
+    },
+    {
+      "alessanese": "cquai",
+      "italiano": "qui, qua",
+      "categoria": "Spazio e Luoghi",
+      "tipo": "avverbio",
+      "meccanismo": "Completamento serie chiuse",
+      "puntiniCollegati": [
+        "istu (deissi di vicinanza)",
+        "addu (avverbio di luogo)"
+      ],
+      "spiegazione": "Deittico spaziale di vicinanza diffuso nel Salento meridionale (cquai / qua) da verificare nella forma esatta di Alessano.",
+      "esempio": "Vene cquai moi!",
+      "confidenza": "media",
+      "id": "ipo-cquai"
+    },
+    {
+      "alessanese": "ddà",
+      "italiano": "là, lì",
+      "categoria": "Spazio e Luoghi",
+      "tipo": "avverbio",
+      "meccanismo": "Completamento serie chiuse",
+      "puntiniCollegati": [
+        "chiru (deissi di lontananza)",
+        "beddu (-ll-→dd retroflessa)",
+        "daffore (locativo)"
+      ],
+      "spiegazione": "Deittico spaziale di lontananza dal latino illac con aferesi e doppia d retroflessa (ddà / ddài).",
+      "esempio": "Addu sta sirma? Sta ddà.",
+      "confidenza": "alta",
+      "id": "ipo-dda"
     }
   ]
 }

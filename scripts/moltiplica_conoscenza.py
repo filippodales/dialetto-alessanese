@@ -76,7 +76,7 @@ def build_prompt(nuove_info: str, count: int) -> tuple[str, str]:
         "Sei un motore di linguistica computazionale storica specializzato ESCLUSIVAMENTE nel dialetto di Alessano (LE, Capo di Leuca).\n"
         "Il tuo compito è MOLTIPLICARE la conoscenza collegando i puntini tra le leggi fonetiche, morfologiche e lessicali "
         "VERIFICATE di Alessano per generare ipotesi ad altissima precisione (MAI importare forme del leccese centrale come "
-        "quiḍḍu, vau, stau, buenu, fuecu, cuere, fora, osce, vogghiu, te).\n\n"
+        "quiḍḍu, vau, stau, buenu, fuecu, cuere, fora, osce, vogghiu, te, supra).\n\n"
         "LEGGI FONETICHE DI ALESSANO:\n"
         f"{rules_txt}\n\n"
         "PARADIGMI VERBALI:\n"
@@ -119,7 +119,7 @@ def build_prompt(nuove_info: str, count: int) -> tuple[str, str]:
         '      "meccanismo": "Leggi fonetiche combinate",\n'
         '      "puntiniCollegati": ["sordi (l+cons→r)", "beddu (-ll-→dd)"],\n'
         '      "spiegazione": "Combina rotacismo l+t→rt e retroflessa dd tipici di Alessano.",\n'
-        '      "esempio": "Pia u curteddu supra la banca.",\n'
+        '      "esempio": "Pia u curteddu susu alla banca.",\n'
         '      "confidenza": "alta"\n'
         '    }\n'
         '  ]\n'

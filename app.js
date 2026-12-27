@@ -3,39 +3,67 @@
 
   const STORAGE_DICT_KEY = "dialetto_alessanese_local_v1";
   const STORAGE_AI_KEY = "dialetto_alessanese_gemini_key_v1";
-  const STORAGE_IPO_KEY = "dialetto_alessanese_ipotesi_v1";
-  const STORAGE_IPO_DONE_KEY = "dialetto_alessanese_ipotesi_done_v1";
+  const STORAGE_DYN_Q_KEY = "dialetto_alessanese_dynamic_q_v1";
+  const STORAGE_DONE_Q_KEY = "dialetto_alessanese_done_q_v1";
   const GEMINI_MODEL = "gemini-helium";
   const GEMINI_THINKING_LEVEL = "high";
 
-  const NONNA_QUESTIONS = [
+  const OPEN_QUESTIONS = [
     {
-      domanda: "Nonna, puoi confermare i numeri da 1 a 10 (e 20, 100)? Si dice davvero «una, doi, tre, quattru, cinque, sei, sette, ottu, nove, dieci, vinti, centu»?",
-      suggerimento: "Puoi contarli tranquillamente in un vocale su WhatsApp così sentiamo la pronuncia vera!"
+      id: "open-numeri",
+      modo: "aperta",
+      domanda: "Puoi confermare i numeri da 1 a 10 (e 20, 100) ad Alessano? Si dice davvero «una, doi, tre, quattru, cinque, sei, sette, ottu, nove, dieci, vinti, centu»?",
+      suggerimento: "Puoi anche contarli in un vocale su WhatsApp così sentiamo la pronuncia autentica.",
+      categoria: "Corpo e Numeri",
+      concetto: "numeri 1-10, 20, 100"
     },
     {
-      domanda: "Come si dicono martedì (martedia?), i mesi e le 4 stagioni ad Alessano?",
-      suggerimento: "Abbiamo già lunadia, merculedia, sciuvadia, vennardia, sabbutu e duminaca!"
+      id: "open-mesi-stagioni",
+      modo: "aperta",
+      domanda: "Come si dicono martedì (martedia?), i mesi dell'anno e le 4 stagioni ad Alessano?",
+      suggerimento: "Abbiamo già confermato lunadia, merculedia, sciuvadia, vennardia, sabbutu e duminaca.",
+      categoria: "Tempo",
+      concetto: "martedì, mesi e stagioni"
     },
     {
-      domanda: "Come si dicono «luna, stelle, cielo, acqua, mare» nel dialetto più stretto di una volta?",
-      suggerimento: "Vogliamo capire se ad Alessano sono uguali all'italiano o se ci sono sfumature antiche."
-    },
-    {
+      id: "open-vui-essere-stare",
+      modo: "aperta",
       domanda: "Come si dice «voi siete» (vui siti?) e «voi state» ad Alessano?",
-      suggerimento: "Abbiamo già: ieu su, tie sinti, iddu ete, nui simu, iddi suntu!"
+      suggerimento: "Abbiamo già: ieu su, tie sinti, iddu ete, nui simu, iddi suntu.",
+      categoria: "Verbi",
+      concetto: "voi siete / voi state"
     },
     {
-      domanda: "Per «ieri hanno mangiato» oltre a «annu manciatu», gli anziani dicevano anche «manciaru»?",
-      suggerimento: "Abbiamo già manciai, manciasti, manciò, manciammu."
+      id: "open-natura-base",
+      modo: "aperta",
+      domanda: "Come si dicono «luna, stelle, cielo, acqua, mare» nel dialetto stretto di una volta?",
+      suggerimento: "Vogliamo capire se suonano uguali all'italiano o se ci sono forme più antiche.",
+      categoria: "Meteo",
+      concetto: "luna, stelle, cielo, acqua, mare"
     },
     {
+      id: "open-manciaru",
+      modo: "aperta",
+      domanda: "Per dire «ieri hanno mangiato», oltre a «annu manciatu» si diceva anche «manciaru»?",
+      suggerimento: "Abbiamo già confermato manciai, manciasti, manciò, manciammu.",
+      categoria: "Verbi",
+      concetto: "passato remoto 3ª plurale"
+    },
+    {
+      id: "open-parole-antiche",
+      modo: "aperta",
       domanda: "Oltre a «tiraturu» (cassetto) e «banca» (tavola), quali parole antiche di casa o campagna ricordi?",
-      suggerimento: "Attrezzi, pentole, vestiti o giochi di quando eri bambina."
+      suggerimento: "Attrezzi, pentole, vestiti, giochi o mestieri di una volta.",
+      categoria: "Cucina e Casa",
+      concetto: "parole antiche di casa e campagna"
     },
     {
-      domanda: "Raccontami in 30 secondi con un vocale un altro proverbio di Alessano o una domenica di quando eri giovane!",
-      suggerimento: "Abbiamo già salvato la volpe e l'uva («urpe, ua, resta») e «simula e filu cania»!"
+      id: "open-proverbio-voce",
+      modo: "aperta",
+      domanda: "Quale altro proverbio o modo di dire di Alessano ti viene in mente?",
+      suggerimento: "Abbiamo già salvato la volpe e l'uva («urpe, ua, resta») e «tutta simula e filu cania».",
+      categoria: "Frasi e Modi di dire",
+      concetto: "proverbio alessanese"
     }
   ];
 
@@ -48,12 +76,13 @@
     checklist: null,
     sources: [],
     baseIpotesi: [],
-    localIpotesi: [],
-    dismissedIpotesi: [],
-    multIndex: 0,
+    dynamicQuestions: [],
+    doneQuestions: [],
+    recentConfirmed: [],
+    qIndex: 0,
     query: "",
     view: "parole",
-    nonnaIndex: 0
+    busy: false
   };
 
   function esc(str) {
@@ -84,12 +113,41 @@
     return Array.from(map.values()).sort((a, b) => norm(a.alessanese).localeCompare(norm(b.alessanese), "it"));
   }
 
+  function persistLocal() {
+    localStorage.setItem(STORAGE_DICT_KEY, JSON.stringify(state.localEntries));
+    localStorage.setItem(STORAGE_DYN_Q_KEY, JSON.stringify(state.dynamicQuestions));
+    localStorage.setItem(STORAGE_DONE_Q_KEY, JSON.stringify(state.doneQuestions));
+  }
+
+  function upsertLocalEntry(entry) {
+    const clean = {
+      id: entry.id || slug(entry.alessanese),
+      alessanese: String(entry.alessanese || "").trim(),
+      varianti: Array.isArray(entry.varianti) ? entry.varianti : [],
+      ipa: entry.ipa || "",
+      categoria: entry.categoria || "Frasi e Modi di dire",
+      tipo: entry.tipo || "voce",
+      italiano: String(entry.italiano || "").trim(),
+      esempi: Array.isArray(entry.esempi) ? entry.esempi : entry.esempio ? [{ dialetto: entry.esempio, italiano: "" }] : [],
+      note: entry.note || "",
+      correlate: Array.isArray(entry.correlate) ? entry.correlate : [],
+      fonte: entry.fonte || "Parlante di Alessano",
+      audio: entry.audio || "",
+      stato: "verificato"
+    };
+    if (!clean.alessanese) return null;
+    const idx = state.localEntries.findIndex((x) => x.id === clean.id || norm(x.alessanese) === norm(clean.alessanese));
+    if (idx >= 0) state.localEntries[idx] = { ...state.localEntries[idx], ...clean };
+    else state.localEntries.push(clean);
+    return clean;
+  }
+
   function toast(msg) {
     const el = document.getElementById("toast");
     el.textContent = msg;
     el.hidden = false;
     clearTimeout(toast._t);
-    toast._t = setTimeout(() => { el.hidden = true; }, 2400);
+    toast._t = setTimeout(() => { el.hidden = true; }, 2600);
   }
 
   function waUrl(text) {
@@ -201,7 +259,7 @@
                 <span class="word-it">${esc(e.italiano)}</span>
                 ${pending}
               </div>
-              ${ex ? `<p class="word-ex">«${esc(ex.dialetto)}» — ${esc(ex.italiano)}</p>` : ""}
+              ${ex ? `<p class="word-ex">«${esc(ex.dialetto)}»${ex.italiano ? ` — ${esc(ex.italiano)}` : ""}</p>` : ""}
             </summary>
             <div class="word-details">
               ${e.varianti && e.varianti.length ? `<p><strong>Forme / varianti:</strong> ${e.varianti.map(esc).join(", ")}</p>` : ""}
@@ -302,163 +360,287 @@
       </div>`;
   }
 
-  // ==================== NONNA, MISSING & IA ====================
+  // ==================== MOTORE SOTTOSTANTE (MOLTIPLICATORE + CODA UNICA) ====================
 
-  function renderNonna() {
-    const q = NONNA_QUESTIONS[state.nonnaIndex];
-    document.getElementById("nonna-counter").textContent = `${state.nonnaIndex + 1} / ${NONNA_QUESTIONS.length}`;
-    document.getElementById("nonna-q-text").textContent = q.domanda;
-    document.getElementById("nonna-q-hint").textContent = q.suggerimento;
+  function toConfirmationQuestion(it, fresh = false) {
+    const id = it.id || `ipo-${slug(it.alessanese)}`;
+    const dots = (it.puntiniCollegati || []).join(" + ");
+    const hintParts = [];
+    if (it.esempio) hintParts.push(`«${it.esempio}»`);
+    if (it.suggerimento) hintParts.push(it.suggerimento);
+    else if (it.spiegazione) hintParts.push(it.spiegazione);
+    else if (dots) hintParts.push(`Collegato a: ${dots}`);
+    return {
+      id,
+      modo: "conferma",
+      fresh,
+      alessanese: it.alessanese,
+      italiano: it.italiano,
+      domanda: it.domanda || `Ad Alessano si dice «${it.alessanese}» per dire «${it.italiano}»?`,
+      suggerimento: hintParts.join(" — "),
+      esempio: it.esempio || "",
+      puntiniCollegati: it.puntiniCollegati || [],
+      categoria: it.categoria || "Frasi e Modi di dire",
+      tipo: it.tipo || "voce",
+      entryId: it.entryId || ""
+    };
   }
 
-  function activeIpotesi() {
-    const existing = new Set(allEntries().map((e) => norm(e.alessanese)));
-    const dismissed = new Set(state.dismissedIpotesi);
-    const seen = new Set();
-    const list = [];
-    for (const item of [...state.localIpotesi, ...state.baseIpotesi]) {
-      const id = item.id || `ipo-${slug(item.alessanese)}`;
-      const n = norm(item.alessanese);
-      if (!n || existing.has(n) || dismissed.has(id) || seen.has(n)) continue;
-      seen.add(n);
-      list.push({ ...item, id });
+  function buildQuestionQueue() {
+    const entries = allEntries();
+    const verifiedSet = new Set(entries.filter((e) => e.stato === "verificato").map((e) => norm(e.alessanese)));
+    const entryById = new Map(entries.map((e) => [e.id, e]));
+    const doneSet = new Set(state.doneQuestions);
+    const seenIds = new Set();
+    const seenWords = new Set();
+
+    const accept = (q) => {
+      if (!q || !q.id || doneSet.has(q.id) || seenIds.has(q.id)) return false;
+      if (q.modo === "conferma" && q.alessanese) {
+        const nw = norm(q.alessanese);
+        if (verifiedSet.has(nw) || seenWords.has(nw)) return false;
+        seenWords.add(nw);
+      }
+      seenIds.add(q.id);
+      return true;
+    };
+
+    // 1. Nuove domande generate dinamicamente dall'ultima interazione (sempre in cima!)
+    const fresh = [];
+    for (const q of state.dynamicQuestions) {
+      const normalized = q.modo === "conferma" ? toConfirmationQuestion(q, true) : { ...q, modo: "aperta", fresh: true };
+      if (accept(normalized)) fresh.push(normalized);
     }
-    return list;
+
+    // 2. Conferme/smentite dal moltiplicatore + voci da_verificare
+    const confirmations = [];
+    for (const it of state.baseIpotesi) {
+      const q = toConfirmationQuestion(it, false);
+      if (accept(q)) confirmations.push(q);
+    }
+    for (const e of entries) {
+      if (e.stato === "verificato") continue;
+      const q = toConfirmationQuestion({
+        id: `verify-${e.id}`,
+        entryId: e.id,
+        alessanese: e.alessanese,
+        italiano: e.italiano,
+        esempio: e.esempi?.[0]?.dialetto || "",
+        spiegazione: e.note || "Voce da confermare con un parlante di Alessano.",
+        categoria: e.categoria,
+        tipo: e.tipo
+      }, false);
+      if (accept(q)) confirmations.push(q);
+    }
+
+    // 3. Domande aperte + eventuali concetti mancanti della checklist
+    const open = [];
+    for (const q of OPEN_QUESTIONS) {
+      if (accept(q)) open.push(q);
+    }
+    for (const grp of state.checklist?.gruppi || []) {
+      for (const it of grp.items || []) {
+        const covered = it.idCollegato && entryById.has(it.idCollegato) && entryById.get(it.idCollegato).stato === "verificato";
+        if (covered) continue;
+        const q = {
+          id: `check-${slug(it.concetto)}`,
+          modo: "aperta",
+          domanda: `Come si dice «${it.concetto}» ad Alessano?`,
+          suggerimento: `Gruppo: ${grp.titolo}. Puoi scrivere anche più parole o un esempio.`,
+          categoria: "Frasi e Modi di dire",
+          concetto: it.concetto
+        };
+        if (accept(q)) open.push(q);
+      }
+    }
+
+    // Interleave 2 conferme : 1 domanda aperta dopo le domande fresche
+    const mixed = [...fresh];
+    let ci = 0;
+    let oi = 0;
+    while (ci < confirmations.length || oi < open.length) {
+      if (ci < confirmations.length) mixed.push(confirmations[ci++]);
+      if (ci < confirmations.length) mixed.push(confirmations[ci++]);
+      if (oi < open.length) mixed.push(open[oi++]);
+    }
+    return mixed;
   }
 
-  function renderMultiplier() {
-    const list = activeIpotesi();
-    const counter = document.getElementById("mult-counter");
-    const card = document.getElementById("mult-card");
-    counter.textContent = `${list.length} ipotesi pronte`;
+  function pushDynamicQuestions(newList) {
+    const existingIds = new Set(state.dynamicQuestions.map((x) => x.id));
+    const existingWords = new Set(allEntries().filter((e) => e.stato === "verificato").map((e) => norm(e.alessanese)));
+    const added = [];
+    for (const raw of newList) {
+      if (!raw || !raw.domanda && !raw.alessanese) continue;
+      const modo = raw.modo === "aperta" ? "aperta" : "conferma";
+      const id = raw.id || `dyn-${slug(raw.alessanese || raw.domanda)}`;
+      if (existingIds.has(id)) continue;
+      if (modo === "conferma" && raw.alessanese && existingWords.has(norm(raw.alessanese))) continue;
+      const item = modo === "conferma"
+        ? {
+            id,
+            sourceEntryId: raw.sourceEntryId || "",
+            modo: "conferma",
+            alessanese: raw.alessanese,
+            italiano: raw.italiano || "",
+            domanda: raw.domanda || `Ad Alessano si dice «${raw.alessanese}» per dire «${raw.italiano}»?`,
+            suggerimento: raw.suggerimento || raw.spiegazione || "",
+            esempio: raw.esempio || "",
+            puntiniCollegati: raw.puntiniCollegati || [],
+            categoria: raw.categoria || "Frasi e Modi di dire",
+            tipo: raw.tipo || "voce"
+          }
+        : {
+            id,
+            sourceEntryId: raw.sourceEntryId || "",
+            modo: "aperta",
+            domanda: raw.domanda,
+            suggerimento: raw.suggerimento || "",
+            categoria: raw.categoria || "Frasi e Modi di dire",
+            concetto: raw.concetto || raw.italiano || ""
+          };
+      existingIds.add(id);
+      added.push(item);
+    }
+    if (added.length) {
+      state.dynamicQuestions = [...added, ...state.dynamicQuestions].slice(0, 60);
+    }
+    return added.length;
+  }
 
-    if (!list.length) {
-      card.innerHTML = `<p class="muted" style="margin:0;">Hai già revisionato tutte le ipotesi! Clicca «Moltiplica da 5–10 nuove parole» per generarne altre.</p>`;
+  // Moltiplicatore locale istantaneo (zero chiave API): collega i puntini subito dopo ogni input
+  function localMultiply(savedEntries) {
+    if (!savedEntries.length) return 0;
+    const generated = [];
+    const verifiedNorms = new Set(allEntries().filter((e) => e.stato === "verificato").map((e) => norm(e.alessanese)));
+
+    for (const entry of savedEntries) {
+      const w = norm(entry.alessanese);
+      const it = norm(entry.italiano);
+
+      // 1. Verbo in -are -> deduci presente/passato
+      if (/^[a-z']{5,}are$/.test(w)) {
+        const stem = w.slice(0, -3);
+        const s3p = stem.endsWith("c") || stem.endsWith("g") ? `${stem}h` : stem;
+        generated.push({
+          id: `dyn-conj-${slug(w)}`,
+          sourceEntryId: entry.id,
+          modo: "conferma",
+          alessanese: `ieu ${stem}u · iddi ${s3p}ene · iddu ${stem}ò`,
+          italiano: `coniugazione di ${entry.alessanese} (${entry.italiano})`,
+          domanda: `Per «${entry.alessanese}» (${entry.italiano}), si dice «ieu ${stem}u», «iddi ${s3p}ene» e al passato «iddu ${stem}ò»?`,
+          suggerimento: `Dedotto dal modello di manciare/faticare collegato a «${entry.alessanese}».`,
+          puntiniCollegati: [entry.alessanese, "manciare / faticare"],
+          categoria: "Verbi",
+          tipo: "coniugazione"
+        });
+      }
+
+      // 2. Parentela -ma -> deduci possessivo tuo/tua -ta
+      if (/^[a-z]{3,}ma$/.test(w) && !w.endsWith("ama") || /(nonna|zi|marita|muiera|fi)ma$/.test(w)) {
+        const counterpart = `${w.slice(0, -2)}ta`;
+        if (!verifiedNorms.has(counterpart)) {
+          generated.push({
+            id: `dyn-fam-${slug(counterpart)}`,
+            sourceEntryId: entry.id,
+            modo: "conferma",
+            alessanese: counterpart,
+            italiano: `tuo/tua ${entry.italiano.replace(/^(mio|mia)\s+/i, "")}`,
+            domanda: `Se «${entry.alessanese}» è «${entry.italiano}», per dire tuo/tua si dice «${counterpart}»?`,
+            suggerimento: `Collegato a «${entry.alessanese}» e alla coppia sirma/sirda, mama/mammata.`,
+            puntiniCollegati: [entry.alessanese, "mama / mammata"],
+            categoria: "Famiglia",
+            tipo: "sostantivo"
+          });
+        }
+      }
+
+      // 3. Promuovi subito ipotesi correlate dall'archivio (fonetica o campo semantico)
+      const traits = [];
+      if (/dd/.test(w)) traits.push("dd");
+      if (/^chi|cchi/.test(w)) traits.push("chi");
+      if (/nn/.test(w)) traits.push("nn");
+      if (/(sopra|sotto|su|giu|fuori|dentro|davanti|dietro|qui|la)/.test(it)) traits.push("spazio");
+      if (/(pieno|vuoto|grande|piccolo|caldo|freddo|alto|basso)/.test(it)) traits.push("opposti");
+
+      for (const ipo of state.baseIpotesi) {
+        const txt = norm(`${ipo.alessanese} ${ipo.italiano} ${ipo.spiegazione || ""} ${(ipo.puntiniCollegati || []).join(" ")}`);
+        const match =
+          (traits.includes("spazio") && /(spazi|dietro|davanti|qui|la|susu|sutta)/.test(txt)) ||
+          (traits.includes("opposti") && /(oppost|vacante|chinu)/.test(txt)) ||
+          (traits.includes("dd") && /dd/.test(norm(ipo.alessanese))) ||
+          (traits.includes("chi") && /chi/.test(norm(ipo.alessanese))) ||
+          (traits.includes("nn") && /nn/.test(norm(ipo.alessanese)));
+        if (match && !verifiedNorms.has(norm(ipo.alessanese)) && !state.doneQuestions.includes(ipo.id)) {
+          generated.push({
+            ...ipo,
+            id: ipo.id,
+            modo: "conferma",
+            suggerimento: `Collegata alla tua voce «${entry.alessanese}». ${ipo.spiegazione || ""}`.trim()
+          });
+          if (generated.length >= 3) break;
+        }
+      }
+    }
+
+    return pushDynamicQuestions(generated);
+  }
+
+  function renderContribute() {
+    const queue = buildQuestionQueue();
+    const badge = document.getElementById("q-badge");
+    const counter = document.getElementById("q-counter");
+    const textEl = document.getElementById("q-text");
+    const hintEl = document.getElementById("q-hint");
+    const quickRow = document.getElementById("q-quick-row");
+
+    if (!queue.length) {
+      badge.textContent = "Tutto aggiornato";
+      badge.className = "q-badge";
+      counter.textContent = "0 in coda";
+      textEl.textContent = "Hai completato tutte le domande in coda! Scrivi qui sotto nuove parole o una domanda per generarne altre.";
+      hintEl.textContent = "";
+      quickRow.hidden = true;
       return;
     }
 
-    if (state.multIndex >= list.length) state.multIndex = 0;
-    const item = list[state.multIndex];
-    const dots = (item.puntiniCollegati || []).map((d) => `<code>${esc(d)}</code>`).join(" + ");
+    if (state.qIndex >= queue.length) state.qIndex = 0;
+    if (state.qIndex < 0) state.qIndex = queue.length - 1;
+    const q = queue[state.qIndex];
 
-    document.getElementById("mult-word").textContent = item.alessanese;
-    document.getElementById("mult-it").textContent = `= ${item.italiano}`;
-    document.getElementById("mult-dots").innerHTML = `${dots ? `Puntini: ${dots} — ` : ""}${esc(item.spiegazione || item.meccanismo || "")}`;
-    const exEl = document.getElementById("mult-ex");
-    exEl.textContent = item.esempio ? `«${item.esempio}»` : "";
-    exEl.hidden = !item.esempio;
-    document.getElementById("mult-fix-row").hidden = true;
-    document.getElementById("mult-fix-input").value = "";
-  }
-
-  function promoteHypothesis(item, correctedWord = "") {
-    const finalWord = correctedWord.trim() || item.alessanese;
-    const wasFixed = correctedWord.trim() && norm(correctedWord) !== norm(item.alessanese);
-    const noteBase = item.spiegazione || "";
-    const note = wasFixed
-      ? `Forma corretta dal parlante (ipotesi iniziale: ${item.alessanese}). ${noteBase}`.trim()
-      : `Confermata dal Moltiplicatore (${(item.puntiniCollegati || []).join(" + ")}). ${noteBase}`.trim();
-
-    const entry = {
-      id: slug(finalWord),
-      alessanese: finalWord,
-      varianti: [],
-      ipa: "",
-      categoria: item.categoria || "Frasi e Modi di dire",
-      tipo: item.tipo || "voce",
-      italiano: item.italiano,
-      esempi: item.esempio && !wasFixed ? [{ dialetto: item.esempio, italiano: "" }] : [],
-      note,
-      correlate: [],
-      fonte: "Parlante di Alessano (confermata)",
-      audio: "",
-      stato: "verificato"
-    };
-    const idx = state.localEntries.findIndex((x) => x.id === entry.id);
-    if (idx >= 0) state.localEntries[idx] = entry;
-    else state.localEntries.push(entry);
-    localStorage.setItem(STORAGE_DICT_KEY, JSON.stringify(state.localEntries));
-
-    state.dismissedIpotesi.push(item.id);
-    localStorage.setItem(STORAGE_IPO_DONE_KEY, JSON.stringify(state.dismissedIpotesi));
-    renderAll();
-    toast(wasFixed ? `Salvata forma vera «${finalWord}»!` : `«${finalWord}» aggiunta al dizionario!`);
-  }
-
-  function buildMultiplierPrompt(seedText) {
-    return (
-      `Nuove informazioni da collegare all'archivio di Alessano: «${seedText || "tutto l'archivio attuale"}».\n` +
-      `Collega i puntini con le leggi fonetiche di Alessano (-ll-→dd, pl-→chi-, -nd-→-nn-, g-→c-, l+cons→r, -LJ-→j/i/∅, j/ge→sc, Ŏ→o, -au→-o, r+t→rd, -ene alla 3ª pl., dileguo di v) e genera 25 NUOVE ipotesi NON presenti nel dizionario.\n` +
-      `Rispondi SOLO in JSON valido: {"ipotesi":[{"alessanese":"...","italiano":"...","categoria":"...","tipo":"...","puntiniCollegati":["voce1","voce2"],"spiegazione":"...","esempio":"..."}]}`
-    );
-  }
-
-  async function runMultiplierAi() {
-    const key = localStorage.getItem(STORAGE_AI_KEY) || document.getElementById("ai-key-input").value.trim();
-    const seed = document.getElementById("mult-seed-input").value.trim();
-    if (!key) {
-      document.getElementById("ai-key-details").open = true;
-      return toast("Inserisci la chiave Gemini sotto o usa «Copia prompt moltiplicatore».");
+    if (q.fresh) {
+      badge.textContent = q.modo === "conferma" ? "Nuova verifica collegata" : "Nuova domanda collegata";
+      badge.className = "q-badge is-fresh";
+    } else if (q.modo === "conferma") {
+      badge.textContent = "Conferma";
+      badge.className = "q-badge";
+    } else {
+      badge.textContent = "Domanda";
+      badge.className = "q-badge is-open";
     }
-    const btn = document.getElementById("btn-mult-run-ai");
-    btn.disabled = true;
-    btn.textContent = "Collegamento puntini…";
-    try {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: buildAiMarkdown() }] },
-            contents: [{ role: "user", parts: [{ text: buildMultiplierPrompt(seed) }] }],
-            generationConfig: {
-              responseMimeType: "application/json",
-              thinkingConfig: { thinkingLevel: GEMINI_THINKING_LEVEL }
-            }
-          })
-        }
-      );
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
-      const txt = data.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || "{}";
-      const parsed = JSON.parse(txt);
-      const added = (parsed.ipotesi || []).map((it) => ({ ...it, id: `ipo-${slug(it.alessanese)}` }));
-      if (!added.length) throw new Error("Nessuna nuova ipotesi restituita.");
-      state.localIpotesi = [...added, ...state.localIpotesi];
-      localStorage.setItem(STORAGE_IPO_KEY, JSON.stringify(state.localIpotesi));
-      state.multIndex = 0;
-      document.getElementById("mult-seed-input").value = "";
-      renderMultiplier();
-      toast(`Generate ${added.length} nuove ipotesi collegate!`);
-    } catch (err) {
-      toast(`Errore: ${err.message}`);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "Genera 25 ipotesi con Gemini Helium";
-    }
+
+    counter.textContent = `${state.qIndex + 1} / ${queue.length}`;
+    textEl.textContent = q.domanda;
+    hintEl.textContent = q.suggerimento || "";
+    hintEl.hidden = !q.suggerimento;
+    quickRow.hidden = q.modo !== "conferma";
   }
 
-  function renderMissingAndLocal() {
+  function renderSettings() {
     const entries = allEntries();
     const map = new Map(entries.map((e) => [e.id, e]));
-    const missing = [];
+    let missing = 0;
     for (const grp of state.checklist?.gruppi || []) {
       for (const it of grp.items || []) {
         const covered = it.idCollegato && map.has(it.idCollegato) && map.get(it.idCollegato).stato === "verificato";
-        if (!covered) missing.push(it.concetto);
+        if (!covered) missing += 1;
       }
     }
-    document.getElementById("missing-count").textContent = String(missing.length);
-    document.getElementById("missing-list").innerHTML = missing
-      .map(
-        (m) => `<div class="missing-row">
-          <span>${esc(m)}</span>
-          <button type="button" class="btn-link" data-ask-missing="${esc(m)}">Chiedi su WhatsApp</button>
-        </div>`
-      )
-      .join("");
+    document.getElementById("missing-count").textContent = String(missing);
+    document.getElementById("local-count").textContent = String(state.localEntries.length);
 
+    const localSec = document.getElementById("local-section");
+    localSec.hidden = state.localEntries.length === 0;
     document.getElementById("local-list").innerHTML = state.localEntries
       .map(
         (e) => `<div class="missing-row">
@@ -469,11 +651,17 @@
       .join("");
   }
 
+  function showFeedback(text, extraButtonsHtml = "") {
+    const out = document.getElementById("input-feedback");
+    out.hidden = false;
+    out.innerHTML = `<div>${esc(text)}</div>${extraButtonsHtml ? `<div class="feedback-actions">${extraButtonsHtml}</div>` : ""}`;
+  }
+
   function buildAiMarkdown() {
     const verified = allEntries().filter((e) => e.stato === "verificato");
     const lines = [
       "# Dialetto di Alessano (LE — Capo di Leuca)",
-      "Usa SOLO le forme verificate di Alessano elencate qui. Mai usare forme del leccese centrale (quiḍḍu, vau, stau, buenu, fora, osce, vogghiu, te). Segna come [IPOTESI] ogni forma ricostruita dai pattern.",
+      "Usa SOLO le forme verificate di Alessano elencate qui. Mai usare forme del leccese centrale (quiḍḍu, vau, stau, buenu, fora, osce, vogghiu, te, supra). Segna come [IPOTESI] ogni forma ricostruita dai pattern.",
       ""
     ];
     if (state.grammar) {
@@ -499,58 +687,283 @@
     const sum = document.getElementById("ai-key-summary");
     const clr = document.getElementById("btn-clear-key");
     if (saved) {
-      sum.textContent = `Chiave API Gemini attiva (…${saved.slice(-4)})`;
+      sum.textContent = `Chiave API Gemini attiva (…${saved.slice(-4)}) · elaborazione automatica con ${GEMINI_MODEL} (${GEMINI_THINKING_LEVEL})`;
       clr.hidden = false;
     } else {
-      sum.textContent = "Imposta chiave API Gemini (salvata solo sul tuo dispositivo)";
+      sum.textContent = "Chiave API Gemini (facoltativa · attiva elaborazione e nuove domande automatiche con gemini-helium high)";
       clr.hidden = true;
     }
   }
 
-  async function runGemini() {
-    const key = localStorage.getItem(STORAGE_AI_KEY) || document.getElementById("ai-key-input").value.trim();
-    const prompt = document.getElementById("ai-input").value.trim();
-    const out = document.getElementById("ai-output");
-    if (!prompt) return toast("Scrivi prima una frase o una domanda.");
-    if (!key) {
-      document.getElementById("ai-key-details").open = true;
-      return toast("Inserisci la chiave Gemini oppure usa «Copia prompt».");
+  // ==================== PARSER LOCALE & INTERAZIONE UNICO INPUT ====================
+
+  function isQuestionText(raw) {
+    const t = norm(raw);
+    if (raw.trim().endsWith("?")) return true;
+    return /^(come si dice|come si chiama|traduci|spiega|cosa significa|cosa vuol dire|che significa|che vuol dire|qual e|quali sono)/.test(t);
+  }
+
+  function parseFreeEntries(raw) {
+    const clean = raw.trim();
+    if (/^(no\b|sbagliato\b|da noi\b|ad alessano\b|si dice\b)/i.test(clean) && !/[=:\n;]/.test(clean) && !/\be\b.*\b(si dice|e)\b/i.test(clean)) {
+      return [];
     }
+    const found = [];
+    const chunks = clean.split(/[\n;]+|,(?=\s*[^,]+(?:=|:\s|si dice|significa|vuol dire))|\be\s+(?=[a-zàèéìòù']+\s+(?:si dice|=|:|[a-zàèéìòù']+$))/i);
 
-    out.hidden = false;
-    out.textContent = `Elaborazione con ${GEMINI_MODEL} (${GEMINI_THINKING_LEVEL})…`;
+    for (const rawChunk of chunks) {
+      const c = rawChunk.trim();
+      if (!c) continue;
+      let m;
+      // "sopra si dice susu" / "sopra di sice susu"
+      if ((m = c.match(/^(.+?)\s+(?:si dice|di sice|si chiama)\s+(.+)$/i))) {
+        found.push({ italiano: m[1].trim(), alessanese: m[2].trim() });
+      } else if ((m = c.match(/^(.+?)\s+(?:significa|vuol dire)\s+(.+)$/i))) {
+        found.push({ alessanese: m[1].trim(), italiano: m[2].trim() });
+      } else if ((m = c.match(/^([^=:–—]+?)\s*(?:=|:|–|—)\s*(.+)$/))) {
+        found.push({ alessanese: m[1].trim(), italiano: m[2].trim() });
+      } else if (found.length > 0 && (m = c.match(/^([a-zàèéìòù']+)\s+([a-zàèéìòù']+)$/i))) {
+        // Es. "... e sotto sutta" subito dopo "sopra si dice susu"
+        found.push({ italiano: m[1].trim(), alessanese: m[2].trim() });
+      }
+    }
+    return found.filter((x) => x.alessanese && x.italiano);
+  }
 
+  function localAnswerQuestion(raw) {
+    const tokens = norm(raw)
+      .replace(/[^a-z0-9\s']/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length >= 3 && !["come", "dice", "cosa", "vuol", "dire", "significa", "traduci", "spiega", "alessanese", "alessano", "dialetto", "che", "una", "nel", "del", "per", "con"].includes(w));
+
+    const entries = allEntries();
+    const hits = [];
+    for (const e of entries) {
+      const hay = norm(`${e.alessanese} ${(e.varianti || []).join(" ")} ${e.italiano}`);
+      if (tokens.some((t) => hay.split(/\s+/).some((h) => h === t || (t.length >= 4 && h.includes(t))))) {
+        hits.push(e);
+      }
+    }
+    const top = hits.slice(0, 6);
+    const lines = top.length
+      ? ["Corrispondenze trovate nell'archivio di Alessano:", ...top.map((h) => `• ${h.alessanese} = ${h.italiano}`)]
+      : ["Non trovo corrispondenze dirette nel dizionario per questa richiesta."];
+    lines.push("Inserisci una chiave Gemini nelle impostazioni qui sotto per risposte complete e traduzioni automatiche, oppure copia il prompt pronto.");
+    showFeedback(
+      lines.join("\n"),
+      `<button type="button" class="btn-link" data-copy-ai-prompt="${esc(raw)}">Copia prompt pronto per IA</button>
+       <button type="button" class="btn-link" data-open-settings="1">Imposta chiave Gemini</button>`
+    );
+  }
+
+  async function callGeminiUnderlying(userText, activeCard) {
+    const key = localStorage.getItem(STORAGE_AI_KEY) || "";
+    if (!key) return null;
+
+    const existingList = allEntries().map((e) => e.alessanese).join(", ");
+    const cardCtx = activeCard
+      ? `DOMANDA ATTUALMENTE VISIBILE ALL'UTENTE:\n- modo: ${activeCard.modo}\n- testo: ${activeCard.domanda}\n- alessanese ipotizzato: ${activeCard.alessanese || ""}\n- italiano: ${activeCard.italiano || activeCard.concetto || ""}\n`
+      : "Nessuna domanda attiva.\n";
+
+    const prompt =
+      `${cardCtx}\n` +
+      `INPUT DELL'UTENTE:\n«${userText}»\n\n` +
+      `COMPITO (motore sottostante del dizionario di Alessano):\n` +
+      `1. Capisci l'intento dell'utente: può aver confermato o corretto la domanda visibile, risposto a una domanda aperta, fornito 1 o più parole/correzioni libere, oppure chiesto una traduzione/spiegazione.\n` +
+      `2. Estrai in "vociDaSalvare" TUTTE le parole o espressioni nuove/corrette fornite dall'utente (solo forme autentiche che l'utente ha confermato/fornito).\n` +
+      `3. Imposta "chiudiCardCorrente": true se l'utente ha risposto/confermato/corretto la domanda visibile, false se ha scritto qualcosa di scollegato o ha fatto una domanda.\n` +
+      `4. MOLTIPLICA LA CONOSCENZA: collega i puntini tra ciò che l'utente ha appena scritto e l'intero archivio (leggi fonetiche, serie chiuse, verbi, famiglia, opposti, collocazioni) e genera 3 o 4 "nuoveDomande" (mix di modo "conferma" e modo "aperta") NON presenti tra le parole già esistenti (${existingList}).\n` +
+      `5. Scrivi in "risposta" un messaggio breve, chiaro e utile in italiano (se ha fatto una domanda rispondi bene usando solo forme alessanesi; se ha dato nuove parole riassumi cosa hai salvato e collegato).\n\n` +
+      `Rispondi SOLO in JSON valido:\n` +
+      `{"risposta":"...","chiudiCardCorrente":true,"vociDaSalvare":[{"alessanese":"...","italiano":"...","categoria":"...","tipo":"...","esempio":"...","note":"..."}],"nuoveDomande":[{"modo":"conferma","alessanese":"...","italiano":"...","domanda":"Ad Alessano si dice «...» per dire «...»?","suggerimento":"...","esempio":"...","puntiniCollegati":["...","..."],"categoria":"...","tipo":"..."}]}`;
+
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: buildAiMarkdown() }] },
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            thinkingConfig: { thinkingLevel: GEMINI_THINKING_LEVEL }
+          }
+        })
+      }
+    );
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+    const txt = data.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || "{}";
+    return JSON.parse(txt);
+  }
+
+  async function maybeBackgroundMultiply() {
+    const key = localStorage.getItem(STORAGE_AI_KEY) || "";
+    if (!key || state.recentConfirmed.length < 3 || state.busy) return;
+    const batch = state.recentConfirmed.splice(0, 3);
     try {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": key
-          },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: buildAiMarkdown() }] },
-            contents: [{ role: "user", parts: [{ text: prompt }] }],
-            generationConfig: {
-              thinkingConfig: { thinkingLevel: GEMINI_THINKING_LEVEL }
-            }
-          })
+      const summary = batch.map((e) => `${e.alessanese} = ${e.italiano}`).join("; ");
+      const parsed = await callGeminiUnderlying(`Ho appena confermato queste parole: ${summary}. Genera nuove domande collegate.`, null);
+      if (parsed?.nuoveDomande?.length) {
+        const added = pushDynamicQuestions(parsed.nuoveDomande);
+        if (added) {
+          persistLocal();
+          renderContribute();
+          toast(`Elaborate ${added} nuove domande collegate!`);
         }
-      );
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
-      out.textContent = data.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || "Nessuna risposta.";
-    } catch (err) {
-      out.textContent = `Errore API: ${err.message}`;
+      }
+    } catch {
+      // Silenzioso: non interrompe mai il flusso
     }
+  }
+
+  function confirmCurrentCard(correctedWord = "") {
+    const queue = buildQuestionQueue();
+    if (!queue.length) return;
+    const q = queue[state.qIndex];
+    if (q.modo !== "conferma") return;
+
+    const finalWord = correctedWord.trim() || q.alessanese;
+    const wasFixed = Boolean(correctedWord.trim() && norm(correctedWord) !== norm(q.alessanese));
+    const entry = upsertLocalEntry({
+      id: q.entryId && !wasFixed ? q.entryId : slug(finalWord),
+      alessanese: finalWord,
+      italiano: q.italiano,
+      categoria: q.categoria,
+      tipo: q.tipo,
+      esempi: q.esempio && !wasFixed ? [{ dialetto: q.esempio, italiano: "" }] : [],
+      note: wasFixed
+        ? `Forma corretta dal parlante (ipotesi iniziale: ${q.alessanese}). ${q.suggerimento || ""}`.trim()
+        : `Confermata dal parlante. ${q.suggerimento || ""}`.trim()
+    });
+
+    state.doneQuestions.push(q.id);
+    const addedQ = entry ? localMultiply([entry]) : 0;
+    if (entry) state.recentConfirmed.push(entry);
+    persistLocal();
+
+    state.qIndex = 0;
+    renderAll();
+    const suffix = addedQ ? ` · +${addedQ} nuove domande` : "";
+    toast(wasFixed ? `Salvata forma vera «${finalWord}»${suffix}` : `Confermata «${finalWord}»${suffix}`);
+    maybeBackgroundMultiply();
+  }
+
+  async function handleSingleInput() {
+    const input = document.getElementById("main-input");
+    const raw = input.value.trim();
+    if (!raw || state.busy) return;
+
+    const queue = buildQuestionQueue();
+    const activeCard = queue.length ? queue[state.qIndex] : null;
+    const key = localStorage.getItem(STORAGE_AI_KEY) || "";
+
+    // Se la chiave Gemini è presente, lascia elaborare l'intero input al motore sottostante Gemini Helium
+    if (key) {
+      state.busy = true;
+      const btn = document.getElementById("btn-submit");
+      btn.disabled = true;
+      btn.textContent = "Elaboro…";
+      try {
+        const parsed = await callGeminiUnderlying(raw, activeCard);
+        const saved = [];
+        for (const v of parsed?.vociDaSalvare || []) {
+          const s = upsertLocalEntry(v);
+          if (s) saved.push(s);
+        }
+        if (parsed?.chiudiCardCorrente && activeCard) {
+          state.doneQuestions.push(activeCard.id);
+        }
+        const addedFromAi = pushDynamicQuestions(parsed?.nuoveDomande || []);
+        const addedLocal = addedFromAi ? 0 : localMultiply(saved);
+        persistLocal();
+        input.value = "";
+        state.qIndex = 0;
+        renderAll();
+        const extraNote = addedFromAi + addedLocal > 0 ? `\n(+${addedFromAi + addedLocal} nuove domande generate dai collegamenti)` : "";
+        showFeedback(`${parsed?.risposta || "Salvato e collegato nell'archivio."}${extraNote}`);
+        return;
+      } catch (err) {
+        showFeedback(`Errore Gemini (${err.message}) — salvo comunque in locale.`);
+      } finally {
+        state.busy = false;
+        btn.disabled = false;
+        btn.textContent = "Invia";
+      }
+    }
+
+    // Modalità locale (senza chiave API): smart intent + parser + moltiplicatore locale
+    if (isQuestionText(raw)) {
+      localAnswerQuestion(raw);
+      return;
+    }
+
+    const pairs = parseFreeEntries(raw);
+    if (pairs.length) {
+      const saved = pairs.map((p) => upsertLocalEntry(p)).filter(Boolean);
+      const addedQ = localMultiply(saved);
+      persistLocal();
+      input.value = "";
+      if (addedQ) state.qIndex = 0;
+      renderAll();
+      const names = saved.map((s) => `«${s.alessanese}»`).join(", ");
+      const savedTxt = saved.length === 1 ? `Salvata 1 voce (${names}).` : `Salvate ${saved.length} voci (${names}).`;
+      const addedTxt = addedQ === 1 ? " Creata 1 nuova domanda collegata." : addedQ > 1 ? ` Create ${addedQ} nuove domande collegate.` : "";
+      showFeedback(
+        `${savedTxt}${addedTxt}`,
+        `<button type="button" class="btn-link" data-copy-mult-prompt="${esc(raw)}">Copia prompt per moltiplicare con IA</button>`
+      );
+      return;
+    }
+
+    if (activeCard && activeCard.modo === "conferma") {
+      if (/^(si|sì|esatto|giusto|vero|confermo|ok|certo)[\s.!]*$/i.test(raw)) {
+        input.value = "";
+        confirmCurrentCard("");
+        return;
+      }
+      const cleaned = raw.replace(/^(no\b[\s,.:;-]*|sbagliato\b[\s,.:;-]*|da noi\b[\s,.:;-]*|ad alessano\b[\s,.:;-]*|si dice\b[\s,.:;-]*|è\s+)+/i, "").trim();
+      input.value = "";
+      confirmCurrentCard(cleaned || raw);
+      return;
+    }
+
+    if (activeCard && activeCard.modo === "aperta") {
+      const saved = upsertLocalEntry({
+        alessanese: raw,
+        italiano: activeCard.concetto || activeCard.domanda,
+        categoria: activeCard.categoria || "Frasi e Modi di dire",
+        tipo: "risposta",
+        note: `Risposta a: ${activeCard.domanda}`
+      });
+      state.doneQuestions.push(activeCard.id);
+      const addedQ = saved ? localMultiply([saved]) : 0;
+      persistLocal();
+      input.value = "";
+      state.qIndex = 0;
+      renderAll();
+      const addedTxt = addedQ === 1 ? " Creata 1 nuova domanda collegata." : addedQ > 1 ? ` Create ${addedQ} nuove domande collegate.` : "";
+      showFeedback(
+        `Risposta salvata nel dizionario!${addedTxt}`,
+        `<button type="button" class="btn-link" data-copy-mult-prompt="${esc(`${activeCard.domanda} -> ${raw}`)}">Copia prompt per approfondire con IA</button>`
+      );
+      return;
+    }
+
+    const saved = upsertLocalEntry({ alessanese: raw, italiano: "(contributo da completare)", note: "Nota inserita dall'utente" });
+    if (saved) localMultiply([saved]);
+    persistLocal();
+    input.value = "";
+    renderAll();
+    toast("Contributo salvato!");
   }
 
   // ==================== NAVIGATION ====================
 
-  function switchTab(name, updateHash = true, nonnaFocus = false) {
-    document.body.classList.toggle("nonna-focus", nonnaFocus);
-    document.getElementById("nonna-exit").hidden = !nonnaFocus;
+  function switchTab(name, updateHash = true, focusMode = false) {
+    document.body.classList.toggle("focus-mode", focusMode);
+    document.getElementById("focus-exit").hidden = !focusMode;
     document.querySelectorAll(".nav-tab").forEach((b) => {
       const on = b.dataset.tab === name;
       b.classList.toggle("is-active", on);
@@ -560,19 +973,19 @@
       p.hidden = p.id !== `panel-${name}`;
     });
     if (updateHash) {
-      const target = name === "dizionario" ? "" : `#${name}`;
+      const target = focusMode ? "#domande" : name === "dizionario" ? "" : `#${name}`;
       history.replaceState(null, "", target || window.location.pathname + window.location.search);
     }
   }
 
   function handleHash() {
     const h = window.location.hash;
-    if (h === "#chiedi-alla-nonna") {
-      switchTab("ia", false, true);
+    if (h === "#domande" || h === "#chiedi-alla-nonna") {
+      switchTab("contribuisci", false, true);
+    } else if (h === "#contribuisci" || h === "#ia") {
+      switchTab("contribuisci", false, false);
     } else if (h === "#grammatica") {
       switchTab("grammatica", false, false);
-    } else if (h === "#ia") {
-      switchTab("ia", false, false);
     } else if (h.startsWith("#voce-")) {
       switchTab("dizionario", false, false);
       setTimeout(() => {
@@ -592,20 +1005,20 @@
       b.addEventListener("click", () => switchTab(b.dataset.tab, true, false));
     });
 
-    document.getElementById("btn-exit-nonna").addEventListener("click", () => switchTab("dizionario", true, false));
+    document.getElementById("btn-exit-focus").addEventListener("click", () => switchTab("dizionario", true, false));
 
-    const input = document.getElementById("search-input");
-    const clear = document.getElementById("search-clear");
-    input.addEventListener("input", () => {
-      state.query = input.value;
-      clear.hidden = !state.query;
+    const searchInput = document.getElementById("search-input");
+    const searchClear = document.getElementById("search-clear");
+    searchInput.addEventListener("input", () => {
+      state.query = searchInput.value;
+      searchClear.hidden = !state.query;
       renderDictionary();
     });
-    clear.addEventListener("click", () => {
+    searchClear.addEventListener("click", () => {
       state.query = "";
-      input.value = "";
-      clear.hidden = true;
-      input.focus();
+      searchInput.value = "";
+      searchClear.hidden = true;
+      searchInput.focus();
       renderDictionary();
     });
 
@@ -628,15 +1041,14 @@
     });
 
     document.getElementById("btn-empty-add").addEventListener("click", () => {
-      switchTab("ia", true, false);
-      const acc = document.querySelector("#block-extras details");
-      if (acc) acc.open = true;
-      document.getElementById("f-alessanese").value = state.query.trim();
-      document.getElementById("f-alessanese").focus();
+      switchTab("contribuisci", true, false);
+      const main = document.getElementById("main-input");
+      main.value = `${state.query.trim()} = `;
+      main.focus();
     });
 
     document.getElementById("btn-empty-wa").addEventListener("click", () => {
-      window.open(waUrl(`Nonna, come si dice «${state.query.trim()}» ad Alessano? Puoi mandare un vocale!`), "_blank", "noopener");
+      window.open(waUrl(`Come si dice «${state.query.trim()}» ad Alessano? Puoi rispondere anche con un vocale!`), "_blank", "noopener");
     });
 
     document.getElementById("paradigms-grid").addEventListener("click", (e) => {
@@ -648,60 +1060,81 @@
       predictVerb(document.getElementById("pred-verb-input").value);
     });
 
-    // Multiplier events
-    document.getElementById("btn-mult-yes").addEventListener("click", () => {
-      const list = activeIpotesi();
-      if (list.length) promoteHypothesis(list[state.multIndex]);
-    });
-    document.getElementById("btn-mult-fix").addEventListener("click", () => {
-      const row = document.getElementById("mult-fix-row");
-      row.hidden = !row.hidden;
-      if (!row.hidden) document.getElementById("mult-fix-input").focus();
-    });
-    document.getElementById("btn-mult-fix-save").addEventListener("click", () => {
-      const list = activeIpotesi();
-      const val = document.getElementById("mult-fix-input").value.trim();
-      if (!val) return toast("Scrivi la forma vera di Alessano.");
-      if (list.length) promoteHypothesis(list[state.multIndex], val);
-    });
-    document.getElementById("btn-mult-skip").addEventListener("click", () => {
-      const list = activeIpotesi();
-      if (!list.length) return;
-      state.multIndex = (state.multIndex + 1) % list.length;
-      renderMultiplier();
-    });
-    document.getElementById("btn-mult-wa-batch").addEventListener("click", () => {
-      const batch = activeIpotesi().slice(state.multIndex, state.multIndex + 5);
-      if (!batch.length) return toast("Nessuna ipotesi da inviare.");
-      const lines = batch.map((it, i) => `${i + 1}) ${it.alessanese} = ${it.italiano}`).join("\n");
-      const msg = `Ciao! Si dice così ad Alessano? Rispondimi pure con un vocale (sì / no, si dice…):\n${lines}`;
-      window.open(waUrl(msg), "_blank", "noopener");
-    });
-    document.getElementById("btn-mult-expand").addEventListener("click", () => {
-      const box = document.getElementById("mult-gen-box");
-      box.hidden = !box.hidden;
-      if (!box.hidden) document.getElementById("mult-seed-input").focus();
-    });
-    document.getElementById("btn-mult-run-ai").addEventListener("click", runMultiplierAi);
-    document.getElementById("btn-mult-copy-prompt").addEventListener("click", () => {
-      const seed = document.getElementById("mult-seed-input").value.trim();
-      copy(`${buildAiMarkdown()}\n\n---\n${buildMultiplierPrompt(seed)}`, "Prompt moltiplicatore copiato!");
+    // Unico input & coda domande unificata
+    document.getElementById("btn-q-yes").addEventListener("click", () => confirmCurrentCard(""));
+    document.getElementById("btn-submit").addEventListener("click", handleSingleInput);
+    document.getElementById("main-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        handleSingleInput();
+      }
     });
 
-    // AI
-    document.getElementById("btn-run-ai").addEventListener("click", runGemini);
-    document.getElementById("btn-copy-prompt").addEventListener("click", () => {
-      const q = document.getElementById("ai-input").value.trim() || "Traduci in alessanese: domani vado in campagna.";
-      copy(`${buildAiMarkdown()}\n\n---\nRICHIESTA:\n${q}`, "Prompt copiato!");
+    document.getElementById("btn-q-prev").addEventListener("click", () => {
+      const len = buildQuestionQueue().length;
+      if (!len) return;
+      state.qIndex = (state.qIndex - 1 + len) % len;
+      renderContribute();
     });
+    document.getElementById("btn-q-next").addEventListener("click", () => {
+      const len = buildQuestionQueue().length;
+      if (!len) return;
+      state.qIndex = (state.qIndex + 1) % len;
+      renderContribute();
+    });
+
+    document.getElementById("btn-wa-reply").addEventListener("click", () => {
+      const queue = buildQuestionQueue();
+      const q = queue[state.qIndex];
+      const typed = document.getElementById("main-input").value.trim();
+      const promptLine = q ? `«${q.domanda}»` : "Dialetto di Alessano";
+      const tail = typed ? `\n\nRisposta: ${typed}` : "\n\n(Rispondi pure con un vocale!)";
+      window.open(waUrl(`Dialetto di Alessano:\n${promptLine}${tail}`), "_blank", "noopener");
+    });
+
+    const shareLink = () => `${window.location.origin}${window.location.pathname}#domande`;
+    document.getElementById("btn-copy-share-link").addEventListener("click", () => copy(shareLink(), "Link copiato!"));
+    document.getElementById("btn-wa-invite").addEventListener("click", () => {
+      window.open(
+        waUrl(`Ciao! Apri questo link per aiutarci a salvare il dialetto di Alessano: sono domande veloci e puoi rispondere anche con un vocale!\n${shareLink()}`),
+        "_blank",
+        "noopener"
+      );
+    });
+    document.getElementById("btn-wa-batch").addEventListener("click", () => {
+      const batch = buildQuestionQueue().slice(state.qIndex, state.qIndex + 5);
+      if (!batch.length) return toast("Nessuna domanda in coda.");
+      const lines = batch.map((q, i) => `${i + 1}) ${q.domanda}`).join("\n");
+      window.open(waUrl(`Ciao! Ci aiuti con queste 5 domande sul dialetto di Alessano? Rispondi pure con un vocale:\n${lines}`), "_blank", "noopener");
+    });
+
+    document.getElementById("input-feedback").addEventListener("click", (e) => {
+      const cpAi = e.target.closest("[data-copy-ai-prompt]");
+      if (cpAi) {
+        return copy(`${buildAiMarkdown()}\n\n---\nRICHIESTA:\n${cpAi.dataset.copyAiPrompt}`, "Prompt copiato!");
+      }
+      const cpMult = e.target.closest("[data-copy-mult-prompt]");
+      if (cpMult) {
+        return copy(
+          `${buildAiMarkdown()}\n\n---\nNuove informazioni: «${cpMult.dataset.copyMultPrompt}».\nCollega i puntini e genera 20 nuove domande (conferme o domande aperte) per il dialetto di Alessano.`,
+          "Prompt copiato!"
+        );
+      }
+      if (e.target.closest("[data-open-settings]")) {
+        const det = document.getElementById("block-settings");
+        det.open = true;
+        document.getElementById("ai-key-input").focus();
+      }
+    });
+
+    // Impostazioni & Backup
     document.getElementById("btn-save-key").addEventListener("click", () => {
       const v = document.getElementById("ai-key-input").value.trim();
       if (!v) return toast("Inserisci una chiave valida.");
       localStorage.setItem(STORAGE_AI_KEY, v);
       document.getElementById("ai-key-input").value = "";
-      document.getElementById("ai-key-details").open = false;
       refreshKeyUi();
-      toast("Chiave salvata!");
+      toast("Chiave Gemini attiva!");
     });
     document.getElementById("btn-clear-key").addEventListener("click", () => {
       localStorage.removeItem(STORAGE_AI_KEY);
@@ -709,72 +1142,14 @@
       toast("Chiave rimossa.");
     });
 
-    // Nonna
-    document.getElementById("btn-nonna-prev").addEventListener("click", () => {
-      state.nonnaIndex = (state.nonnaIndex - 1 + NONNA_QUESTIONS.length) % NONNA_QUESTIONS.length;
-      document.getElementById("nonna-answer").value = "";
-      renderNonna();
-    });
-    document.getElementById("btn-nonna-next").addEventListener("click", () => {
-      state.nonnaIndex = (state.nonnaIndex + 1) % NONNA_QUESTIONS.length;
-      document.getElementById("nonna-answer").value = "";
-      renderNonna();
-    });
-    document.getElementById("btn-nonna-wa").addEventListener("click", () => {
-      const q = NONNA_QUESTIONS[state.nonnaIndex];
-      const ans = document.getElementById("nonna-answer").value.trim();
-      const tail = ans ? `\n\nRisposta: ${ans}` : "\n\n(Rispondi pure con un vocale!)";
-      window.open(waUrl(`Dialetto di Alessano:\n«${q.domanda}»${tail}`), "_blank", "noopener");
-    });
-
-    const nonnaLink = () => `${window.location.origin}${window.location.pathname}#chiedi-alla-nonna`;
-    document.getElementById("btn-copy-nonna-link").addEventListener("click", () => copy(nonnaLink(), "Link per Nonna copiato!"));
-    document.getElementById("btn-invite-nonna").addEventListener("click", () => {
-      window.open(waUrl(`Ciao Nonna! Apri questo link, ci sono poche domande facili sul dialetto di Alessano (puoi rispondere anche con un vocale!):\n${nonnaLink()}`), "_blank", "noopener");
-    });
-
-    // Add & Export
-    document.getElementById("add-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const alessanese = document.getElementById("f-alessanese").value.trim();
-      const italiano = document.getElementById("f-italiano").value.trim();
-      if (!alessanese || !italiano) return toast("Inserisci parola e traduzione.");
-      const es = document.getElementById("f-esempio").value.trim();
-      const entry = {
-        id: slug(alessanese),
-        alessanese,
-        varianti: [],
-        ipa: "",
-        categoria: "Frasi e Modi di dire",
-        tipo: "voce",
-        italiano,
-        esempi: es ? [{ dialetto: es, italiano: "" }] : [],
-        note: document.getElementById("f-note").value.trim(),
-        correlate: [],
-        fonte: "Parlante di Alessano",
-        audio: "",
-        stato: "verificato"
-      };
-      const idx = state.localEntries.findIndex((x) => x.id === entry.id);
-      if (idx >= 0) state.localEntries[idx] = entry;
-      else state.localEntries.push(entry);
-      localStorage.setItem(STORAGE_DICT_KEY, JSON.stringify(state.localEntries));
-      e.target.reset();
-      renderAll();
-      toast(`«${alessanese}» salvata!`);
-    });
-
     document.getElementById("local-list").addEventListener("click", (e) => {
       const del = e.target.closest("[data-del-local]");
       if (!del) return;
-      state.localEntries = state.localEntries.filter((x) => x.id !== del.dataset.delLocal);
-      localStorage.setItem(STORAGE_DICT_KEY, JSON.stringify(state.localEntries));
+      const id = del.dataset.delLocal;
+      state.localEntries = state.localEntries.filter((x) => x.id !== id);
+      state.dynamicQuestions = state.dynamicQuestions.filter((q) => q.sourceEntryId !== id);
+      persistLocal();
       renderAll();
-    });
-
-    document.getElementById("missing-list").addEventListener("click", (e) => {
-      const ask = e.target.closest("[data-ask-missing]");
-      if (ask) window.open(waUrl(`Nonna, come si dice «${ask.dataset.askMissing}» ad Alessano?`), "_blank", "noopener");
     });
 
     document.getElementById("btn-dl-dict").addEventListener("click", () => {
@@ -802,50 +1177,57 @@
     renderCounts();
     renderDictionary();
     renderGrammar();
-    renderNonna();
-    renderMultiplier();
-    renderMissingAndLocal();
+    renderContribute();
+    renderSettings();
   }
 
   async function init() {
-    try { state.localEntries = JSON.parse(localStorage.getItem(STORAGE_DICT_KEY) || "[]"); } catch { state.localEntries = []; }
-    try { state.localIpotesi = JSON.parse(localStorage.getItem(STORAGE_IPO_KEY) || "[]"); } catch { state.localIpotesi = []; }
-    try { state.dismissedIpotesi = JSON.parse(localStorage.getItem(STORAGE_IPO_DONE_KEY) || "[]"); } catch { state.dismissedIpotesi = []; }
+    try {
+      state.localEntries = JSON.parse(localStorage.getItem(STORAGE_DICT_KEY) || "[]");
+      if (!Array.isArray(state.localEntries)) state.localEntries = [];
+    } catch {
+      state.localEntries = [];
+    }
+    try {
+      state.dynamicQuestions = JSON.parse(localStorage.getItem(STORAGE_DYN_Q_KEY) || "[]");
+      if (!Array.isArray(state.dynamicQuestions)) state.dynamicQuestions = [];
+    } catch {
+      state.dynamicQuestions = [];
+    }
+    try {
+      state.doneQuestions = JSON.parse(localStorage.getItem(STORAGE_DONE_Q_KEY) || "[]");
+      if (!Array.isArray(state.doneQuestions)) state.doneQuestions = [];
+    } catch {
+      state.doneQuestions = [];
+    }
+
+    const [dictRes, gramRes, corpRes, checkRes, srcRes, ipoRes] = await Promise.all([
+      fetch("data/dizionario.json"),
+      fetch("data/grammatica.json"),
+      fetch("data/corpus.json"),
+      fetch("data/checklist-raccolta.json"),
+      fetch("data/fonti.json"),
+      fetch("data/ipotesi.json").catch(() => null)
+    ]);
+
+    const dictData = await dictRes.json();
+    state.meta = dictData.meta;
+    state.baseEntries = dictData.voci || [];
+    state.grammar = await gramRes.json();
+    state.corpus = (await corpRes.json()).testi || [];
+    state.checklist = await checkRes.json();
+    state.sources = (await srcRes.json()).fonti || [];
+    state.baseIpotesi = ipoRes && ipoRes.ok ? (await ipoRes.json()).ipotesi || [] : [];
+
     bindEvents();
     refreshKeyUi();
-
-    try {
-      const [dR, gR, cR, mR, fR, iR] = await Promise.all([
-        fetch("data/dizionario.json", { cache: "no-store" }),
-        fetch("data/grammatica.json", { cache: "no-store" }),
-        fetch("data/corpus.json", { cache: "no-store" }),
-        fetch("data/checklist-raccolta.json", { cache: "no-store" }),
-        fetch("data/fonti.json", { cache: "no-store" }),
-        fetch("data/ipotesi.json", { cache: "no-store" })
-      ]);
-      const [d, g, c, m, f, ipo] = await Promise.all([
-        dR.json(),
-        gR.json(),
-        cR.json(),
-        mR.json(),
-        fR.json(),
-        iR.ok ? iR.json() : { ipotesi: [] }
-      ]);
-      state.meta = d.meta;
-      state.baseEntries = d.voci || [];
-      state.grammar = g;
-      state.corpus = c.testi || [];
-      state.checklist = m;
-      state.sources = f.fonti || [];
-      state.baseIpotesi = ipo.ipotesi || [];
-      renderAll();
-      predictVerb("scasciare");
-      handleHash();
-    } catch (err) {
-      document.getElementById("results-note").textContent = "Errore caricamento dati.";
-      console.error(err);
-    }
+    renderAll();
+    predictVerb("scasciare");
+    handleHash();
   }
 
-  init();
+  init().catch((err) => {
+    console.error(err);
+    document.getElementById("entries-list").innerHTML = `<p class="muted">Errore caricamento dati: ${esc(err.message)}</p>`;
+  });
 })();
