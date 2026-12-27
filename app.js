@@ -11,7 +11,7 @@
       id: "open-numeri",
       modo: "aperta",
       domanda: "Puoi confermare i numeri da 1 a 10 (e 20, 100) ad Alessano? Si dice davvero «una, doi, tre, quattru, cinque, sei, sette, ottu, nove, dieci, vinti, centu»?",
-      suggerimento: "Puoi anche contarli in un vocale su WhatsApp così sentiamo la pronuncia autentica.",
+      suggerimento: "Scrivi qui sotto se qualche numero cambia oppure confermali.",
       categoria: "Corpo e Numeri",
       concetto: "numeri 1-10, 20, 100"
     },
@@ -92,6 +92,122 @@
       .replace(/'/g, "&#39;");
   }
 
+  function cleanStr(val, maxLen = 300) {
+    return String(val ?? "")
+      .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, " ")
+      .trim()
+      .slice(0, maxLen);
+  }
+
+  function safeHttpUrl(raw) {
+    const val = cleanStr(raw, 500);
+    if (!val) return "";
+    try {
+      const parsed = new URL(val);
+      if ((parsed.protocol === "https:" || parsed.protocol === "http:") && !parsed.username && !parsed.password) {
+        return parsed.href;
+      }
+    } catch {
+      // URL non valido
+    }
+    return "";
+  }
+
+  function safeMediaUrl(raw) {
+    const val = cleanStr(raw, 500);
+    if (!val) return "";
+    if (/^audio\/[a-zA-Z0-9._/-]+$/.test(val) && !val.includes("..") && !val.includes("//")) {
+      return val;
+    }
+    try {
+      const parsed = new URL(val);
+      if (parsed.protocol === "https:" && !parsed.username && !parsed.password) {
+        return parsed.href;
+      }
+    } catch {
+      // URL media non valido
+    }
+    return "";
+  }
+
+  function sanitizeLocalEntry(entry) {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) return null;
+    const alessanese = cleanStr(entry.alessanese, 120);
+    if (!alessanese) return null;
+    const rawId = cleanStr(entry.id, 80);
+    const id = /^[a-z0-9-]+$/i.test(rawId) ? rawId : slug(alessanese);
+    const varianti = Array.isArray(entry.varianti)
+      ? entry.varianti.map((v) => cleanStr(v, 80)).filter(Boolean).slice(0, 10)
+      : [];
+    let esempi = [];
+    if (Array.isArray(entry.esempi)) {
+      esempi = entry.esempi
+        .filter((x) => x && typeof x === "object")
+        .map((x) => ({ dialetto: cleanStr(x.dialetto, 240), italiano: cleanStr(x.italiano, 240) }))
+        .filter((x) => x.dialetto)
+        .slice(0, 5);
+    } else if (entry.esempio) {
+      const ex = cleanStr(entry.esempio, 240);
+      if (ex) esempi = [{ dialetto: ex, italiano: "" }];
+    }
+    const correlate = Array.isArray(entry.correlate)
+      ? entry.correlate.map((c) => cleanStr(c, 80)).filter((c) => /^[a-z0-9-]+$/i.test(c)).slice(0, 10)
+      : [];
+    return {
+      id,
+      alessanese,
+      varianti,
+      ipa: cleanStr(entry.ipa, 80),
+      categoria: cleanStr(entry.categoria, 60) || "Frasi e Modi di dire",
+      tipo: cleanStr(entry.tipo, 40) || "voce",
+      italiano: cleanStr(entry.italiano, 220),
+      esempi,
+      note: cleanStr(entry.note, 320),
+      correlate,
+      fonte: cleanStr(entry.fonte, 100) || "Parlante di Alessano",
+      audio: safeMediaUrl(entry.audio),
+      stato: "verificato"
+    };
+  }
+
+  function sanitizeDynamicQuestion(raw) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+    const modo = raw.modo === "aperta" ? "aperta" : "conferma";
+    const alessanese = cleanStr(raw.alessanese, 120);
+    const domanda = cleanStr(raw.domanda, 280);
+    if (!domanda && !alessanese) return null;
+    const rawId = cleanStr(raw.id, 90);
+    const id = /^[a-z0-9-]+$/i.test(rawId) ? rawId : `dyn-${slug(alessanese || domanda)}`;
+    const sourceEntryId = /^[a-z0-9-]+$/i.test(cleanStr(raw.sourceEntryId, 80)) ? cleanStr(raw.sourceEntryId, 80) : "";
+    if (modo === "conferma") {
+      const italiano = cleanStr(raw.italiano, 180);
+      return {
+        id,
+        sourceEntryId,
+        modo: "conferma",
+        alessanese,
+        italiano,
+        domanda: domanda || `Ad Alessano si dice «${alessanese}» per dire «${italiano}»?`,
+        suggerimento: cleanStr(raw.suggerimento || raw.spiegazione, 260),
+        esempio: cleanStr(raw.esempio, 240),
+        puntiniCollegati: Array.isArray(raw.puntiniCollegati)
+          ? raw.puntiniCollegati.map((x) => cleanStr(x, 60)).filter(Boolean).slice(0, 4)
+          : [],
+        categoria: cleanStr(raw.categoria, 60) || "Frasi e Modi di dire",
+        tipo: cleanStr(raw.tipo, 40) || "voce"
+      };
+    }
+    return {
+      id,
+      sourceEntryId,
+      modo: "aperta",
+      domanda,
+      suggerimento: cleanStr(raw.suggerimento, 260),
+      categoria: cleanStr(raw.categoria, 60) || "Frasi e Modi di dire",
+      concetto: cleanStr(raw.concetto || raw.italiano, 180)
+    };
+  }
+
   function norm(str) {
     return String(str ?? "")
       .toLowerCase()
@@ -121,26 +237,28 @@
     }
   }
 
+  function markQuestionDone(id) {
+    const cleanId = cleanStr(id, 100);
+    if (!cleanId) return;
+    if (!state.doneQuestions.includes(cleanId)) {
+      state.doneQuestions.push(cleanId);
+      if (state.doneQuestions.length > 2000) {
+        state.doneQuestions = state.doneQuestions.slice(-2000);
+      }
+    }
+  }
+
   function upsertLocalEntry(entry) {
-    const clean = {
-      id: entry.id || slug(entry.alessanese),
-      alessanese: String(entry.alessanese || "").trim(),
-      varianti: Array.isArray(entry.varianti) ? entry.varianti : [],
-      ipa: entry.ipa || "",
-      categoria: entry.categoria || "Frasi e Modi di dire",
-      tipo: entry.tipo || "voce",
-      italiano: String(entry.italiano || "").trim(),
-      esempi: Array.isArray(entry.esempi) ? entry.esempi : entry.esempio ? [{ dialetto: entry.esempio, italiano: "" }] : [],
-      note: entry.note || "",
-      correlate: Array.isArray(entry.correlate) ? entry.correlate : [],
-      fonte: entry.fonte || "Parlante di Alessano",
-      audio: entry.audio || "",
-      stato: "verificato"
-    };
-    if (!clean.alessanese) return null;
+    const clean = sanitizeLocalEntry(entry);
+    if (!clean) return null;
     const idx = state.localEntries.findIndex((x) => x.id === clean.id || norm(x.alessanese) === norm(clean.alessanese));
     if (idx >= 0) state.localEntries[idx] = { ...state.localEntries[idx], ...clean };
-    else state.localEntries.push(clean);
+    else {
+      state.localEntries.push(clean);
+      if (state.localEntries.length > 500) {
+        state.localEntries = state.localEntries.slice(-500);
+      }
+    }
     return clean;
   }
 
@@ -150,10 +268,6 @@
     el.hidden = false;
     clearTimeout(toast._t);
     toast._t = setTimeout(() => { el.hidden = true; }, 2600);
-  }
-
-  function waUrl(text) {
-    return `https://wa.me/?text=${encodeURIComponent(text)}`;
   }
 
   function download(filename, text, mime) {
@@ -174,6 +288,9 @@
     } catch {
       const ta = document.createElement("textarea");
       ta.value = text;
+      ta.className = "sr-only";
+      ta.setAttribute("readonly", "");
+      ta.setAttribute("aria-hidden", "true");
       document.body.appendChild(ta);
       ta.select();
       document.execCommand("copy");
@@ -216,8 +333,9 @@
       }
       emptyEl.hidden = true;
       listEl.innerHTML = filtered
-        .map(
-          (c) => `
+        .map((c) => {
+          const audioSrc = safeMediaUrl(c.audio);
+          return `
           <details class="word-row is-quote">
             <summary>
               <div class="word-main">
@@ -226,12 +344,12 @@
               <p class="word-quote-it">${esc(c.italiano)}</p>
             </summary>
             <div class="word-details">
-              ${c.audio ? `<audio class="audio-player" controls preload="none" src="${esc(c.audio)}"></audio>` : ""}
+              ${audioSrc ? `<audio class="audio-player" controls preload="none" src="${esc(audioSrc)}"></audio>` : ""}
               ${c.glossa ? `<p><strong>Parola per parola:</strong> <code>${esc(c.glossa)}</code></p>` : ""}
               ${c.note ? `<p>${esc(c.note)}</p>` : ""}
             </div>
-          </details>`
-        )
+          </details>`;
+        })
         .join("");
       return;
     }
@@ -257,14 +375,15 @@
     emptyEl.hidden = true;
     listEl.innerHTML = entries
       .map((e) => {
-        const ex = e.esempi && e.esempi[0];
+        const ex = Array.isArray(e.esempi) && e.esempi[0] && typeof e.esempi[0] === "object" ? e.esempi[0] : null;
+        const audioSrc = safeMediaUrl(e.audio);
         const pending = e.stato !== "verificato" ? `<span class="badge-pending">da confermare</span>` : "";
         const chips = [];
         if (e.ipa) chips.push(`<span class="meta-chip">IPA <code>${esc(e.ipa)}</code></span>`);
         if (e.tipo) chips.push(`<span class="meta-chip">${esc(e.tipo)}</span>`);
-        if (e.varianti && e.varianti.length) chips.push(`<span class="meta-chip">Forme: ${e.varianti.map(esc).join(", ")}</span>`);
+        if (Array.isArray(e.varianti) && e.varianti.length) chips.push(`<span class="meta-chip">Forme: ${e.varianti.map((v) => esc(v)).join(", ")}</span>`);
 
-        const rels = (e.correlate || [])
+        const rels = (Array.isArray(e.correlate) ? e.correlate : [])
           .map((rid) => byId.get(rid))
           .filter(Boolean)
           .slice(0, 5)
@@ -284,11 +403,10 @@
             <div class="word-details">
               ${chips.length ? `<div class="meta-chips">${chips.join("")}</div>` : ""}
               ${e.note ? `<p>${esc(e.note)}</p>` : ""}
-              ${rels ? `<div class="rel-chips"><span class="meta-chip" style="border:none;background:none;padding-left:0;">Collegate:</span>${rels}</div>` : ""}
-              ${e.audio ? `<audio class="audio-player" controls preload="none" src="${esc(e.audio)}"></audio>` : ""}
+              ${rels ? `<div class="rel-chips"><span class="meta-chip meta-chip-label">Collegate:</span>${rels}</div>` : ""}
+              ${audioSrc ? `<audio class="audio-player" controls preload="none" src="${esc(audioSrc)}"></audio>` : ""}
               <div class="word-actions">
                 <button type="button" class="btn-link" data-copy-id="${esc(e.id)}">Copia link</button>
-                <button type="button" class="btn-link" data-wa-id="${esc(e.id)}">Condividi su WhatsApp</button>
               </div>
             </div>
           </details>`;
@@ -326,7 +444,7 @@
         const rows = Object.entries(p.forme || {})
           .map(([pron, obj]) =>
             `<div class="p-row"><span class="p-pron">${esc(pron)}</span>${
-              obj.stato === "verificato"
+              obj && obj.stato === "verificato"
                 ? `<span class="p-ok">${esc(obj.forma)}</span>`
                 : `<button type="button" class="p-ask" data-ask-p="${esc(`${p.verbo} (${pron})`)}">? chiedi</button>`
             }</div>`
@@ -339,7 +457,7 @@
     const verified = allEntries().filter((e) => e.stato === "verificato");
     document.getElementById("ipa-tbody").innerHTML = (state.grammar.fonetica || [])
       .map((f) => {
-        const g = f.grafia.toLowerCase();
+        const g = String(f.grafia || "").toLowerCase();
         let n = 0;
         if (g === "dd") n = verified.filter((e) => /dd/.test(norm(e.alessanese))).length;
         else if (g.startsWith("-o")) n = 4;
@@ -352,12 +470,13 @@
 
     document.getElementById("sources-count").textContent = String(state.sources.length);
     document.getElementById("sources-list").innerHTML = state.sources
-      .map(
-        (s) => `<div class="source-row">
+      .map((s) => {
+        const href = safeHttpUrl(s.url);
+        return `<div class="source-row">
           <strong>${esc(s.titolo)}</strong> · <span class="muted">${esc(s.autore)}</span><br/>
-          ${esc(s.cosaConferma)} ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">Apri →</a>` : ""}
-        </div>`
-      )
+          ${esc(s.cosaConferma)} ${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">Apri →</a>` : ""}
+        </div>`;
+      })
       .join("");
   }
 
@@ -365,7 +484,7 @@
     const out = document.getElementById("pred-verb-output");
     const v = norm(raw).replace(/[^a-z']/g, "");
     if (!v || !v.endsWith("are") || v.length < 5) {
-      out.innerHTML = `<p class="muted" style="margin-top:8px;">Scrivi un verbo in <code>-are</code> (es. scasciare, spriculare, buccare).</p>`;
+      out.innerHTML = `<p class="muted mt-8">Scrivi un verbo in <code>-are</code> (es. scasciare, spriculare, buccare).</p>`;
       return;
     }
     const stem = v.slice(0, -3);
@@ -489,39 +608,16 @@
   }
 
   function pushDynamicQuestions(newList) {
+    if (!Array.isArray(newList)) return 0;
     const existingIds = new Set(state.dynamicQuestions.map((x) => x.id));
     const existingWords = new Set(allEntries().filter((e) => e.stato === "verificato").map((e) => norm(e.alessanese)));
     const added = [];
     for (const raw of newList) {
-      if (!raw || (!raw.domanda && !raw.alessanese)) continue;
-      const modo = raw.modo === "aperta" ? "aperta" : "conferma";
-      const id = raw.id || `dyn-${slug(raw.alessanese || raw.domanda)}`;
-      if (existingIds.has(id)) continue;
-      if (modo === "conferma" && raw.alessanese && existingWords.has(norm(raw.alessanese))) continue;
-      const item = modo === "conferma"
-        ? {
-            id,
-            sourceEntryId: raw.sourceEntryId || "",
-            modo: "conferma",
-            alessanese: raw.alessanese,
-            italiano: raw.italiano || "",
-            domanda: raw.domanda || `Ad Alessano si dice «${raw.alessanese}» per dire «${raw.italiano}»?`,
-            suggerimento: raw.suggerimento || raw.spiegazione || "",
-            esempio: raw.esempio || "",
-            puntiniCollegati: raw.puntiniCollegati || [],
-            categoria: raw.categoria || "Frasi e Modi di dire",
-            tipo: raw.tipo || "voce"
-          }
-        : {
-            id,
-            sourceEntryId: raw.sourceEntryId || "",
-            modo: "aperta",
-            domanda: raw.domanda,
-            suggerimento: raw.suggerimento || "",
-            categoria: raw.categoria || "Frasi e Modi di dire",
-            concetto: raw.concetto || raw.italiano || ""
-          };
-      existingIds.add(id);
+      const item = sanitizeDynamicQuestion(raw);
+      if (!item) continue;
+      if (existingIds.has(item.id)) continue;
+      if (item.modo === "conferma" && item.alessanese && existingWords.has(norm(item.alessanese))) continue;
+      existingIds.add(item.id);
       added.push(item);
     }
     if (added.length) {
@@ -679,10 +775,24 @@
       .join("");
   }
 
-  function showFeedback(text, extraButtonsHtml = "") {
+  function showFeedback(text, copyPromptRaw = "") {
     const out = document.getElementById("input-feedback");
     out.hidden = false;
-    out.innerHTML = `<div>${esc(text)}</div>${extraButtonsHtml ? `<div class="feedback-actions">${extraButtonsHtml}</div>` : ""}`;
+    out.textContent = "";
+    const msgDiv = document.createElement("div");
+    msgDiv.textContent = String(text ?? "");
+    out.appendChild(msgDiv);
+    if (copyPromptRaw) {
+      const actions = document.createElement("div");
+      actions.className = "feedback-actions";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-link";
+      btn.dataset.copyAiPrompt = String(copyPromptRaw);
+      btn.textContent = "Copia contesto archivio";
+      actions.appendChild(btn);
+      out.appendChild(actions);
+    }
   }
 
   function buildAiMarkdown() {
@@ -773,12 +883,12 @@
   }
 
   function parseFreeEntries(raw) {
-    const clean = raw.trim();
+    const clean = String(raw ?? "").slice(0, 1000).trim();
     if (/^(no\b|sbagliato\b|da noi\b|ad alessano\b|si dice\b)/i.test(clean) && !/[=:\n;]/.test(clean) && !/\be\b.*\b(si dice|e)\b/i.test(clean)) {
       return [];
     }
     const found = [];
-    const chunks = clean.split(/[\n;]+|,(?=\s*[^,]+(?:=|:\s|si dice|significa|vuol dire))|\be\s+(?=[a-zàèéìòù']+\s+(?:si dice|=|:|[a-zàèéìòù']+$))/i);
+    const chunks = clean.split(/[\n;]+|,(?=\s*[^,=:\n]{1,60}(?:=|:\s|si dice|significa|vuol dire))|\be\s+(?=[a-zàèéìòù']{1,30}\s+(?:si dice|=|:|[a-zàèéìòù']{1,30}$))/i);
 
     for (const rawChunk of chunks) {
       const c = rawChunk.trim();
@@ -814,11 +924,8 @@
     const top = hits.slice(0, 6);
     const lines = top.length
       ? ["Corrispondenze trovate nell'archivio di Alessano:", ...top.map((h) => `• ${h.alessanese} = ${h.italiano}`)]
-      : ["Non trovo ancora questa parola nell'archivio di Alessano. Puoi chiederla su WhatsApp oppure aggiungerla direttamente qui!"];
-    showFeedback(
-      lines.join("\n"),
-      `<button type="button" class="btn-link" data-copy-ai-prompt="${esc(raw)}">Copia contesto archivio</button>`
-    );
+      : ["Non trovo ancora questa parola nell'archivio di Alessano. Puoi aggiungerla direttamente qui!"];
+    showFeedback(lines.join("\n"), raw);
   }
 
   function confirmCurrentCard(correctedWord = "") {
@@ -841,7 +948,7 @@
         : `Confermata dal parlante. ${q.suggerimento || ""}`.trim()
     });
 
-    state.doneQuestions.push(q.id);
+    markQuestionDone(q.id);
     const addedQ = entry ? localMultiply([entry]) : 0;
     if (entry) state.recentConfirmed.push(entry);
     persistLocal();
@@ -894,7 +1001,7 @@
         tipo: "risposta",
         note: `Risposta a: ${activeCard.domanda}`
       });
-      state.doneQuestions.push(activeCard.id);
+      markQuestionDone(activeCard.id);
       const addedQ = saved ? localMultiply([saved]) : 0;
       persistLocal();
       input.value = "";
@@ -928,16 +1035,17 @@
       btn.textContent = "Elaboro…";
       try {
         const parsed = await callSecureProxy(raw, activeCard, "input");
-        if (parsed) {
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
           const saved = [];
-          for (const v of parsed.vociDaSalvare || []) {
+          const voci = Array.isArray(parsed.vociDaSalvare) ? parsed.vociDaSalvare : [];
+          for (const v of voci) {
             const s = upsertLocalEntry(v);
             if (s) saved.push(s);
           }
           if (parsed.chiudiCardCorrente && activeCard) {
-            state.doneQuestions.push(activeCard.id);
+            markQuestionDone(activeCard.id);
           }
-          const addedFromAi = pushDynamicQuestions(parsed.nuoveDomande || []);
+          const addedFromAi = pushDynamicQuestions(Array.isArray(parsed.nuoveDomande) ? parsed.nuoveDomande : []);
           const addedLocal = addedFromAi ? 0 : localMultiply(saved);
           const totalAdded = addedFromAi + addedLocal;
           persistLocal();
@@ -949,7 +1057,8 @@
             : totalAdded > 1
               ? `\n(+${totalAdded} nuove domande collegate aggiunte alla coda)`
               : "";
-          showFeedback(`${parsed.risposta || "Salvato e collegato nell'archivio."}${extraNote}`);
+          const replyText = typeof parsed.risposta === "string" ? cleanStr(parsed.risposta, 1500) : "";
+          showFeedback(`${replyText || "Salvato e collegato nell'archivio."}${extraNote}`);
           return;
         }
       } catch (err) {
@@ -997,6 +1106,8 @@
   }
 
   function jumpToEntry(id) {
+    const safeId = cleanStr(id, 80);
+    if (!/^[a-z0-9-]+$/i.test(safeId)) return;
     state.view = "parole";
     state.query = "";
     const si = document.getElementById("search-input");
@@ -1006,8 +1117,8 @@
     renderDictionary();
     switchTab("dizionario", false, false);
     setTimeout(() => {
-      const el = document.getElementById(`voce-${id}`);
-      if (el) {
+      const el = document.getElementById(`voce-${safeId}`);
+      if (el && el.tagName === "DETAILS") {
         el.open = true;
         el.scrollIntoView({ behavior: "smooth", block: "center" });
       }
@@ -1068,12 +1179,7 @@
       const jump = e.target.closest("[data-jump-id]");
       if (jump) return jumpToEntry(jump.dataset.jumpId);
       const cp = e.target.closest("[data-copy-id]");
-      if (cp) return copy(`${publicBaseUrl()}#voce-${cp.dataset.copyId}`, "Link copiato!");
-      const wa = e.target.closest("[data-wa-id]");
-      if (wa) {
-        const item = allEntries().find((x) => x.id === wa.dataset.waId);
-        if (item) window.open(waUrl(`Dialetto di Alessano — *${item.alessanese}*: ${item.italiano}`), "_blank", "noopener");
-      }
+      if (cp) return copy(`${publicBaseUrl()}#voce-${encodeURIComponent(cp.dataset.copyId || "")}`, "Link copiato!");
     });
 
     document.getElementById("btn-empty-add").addEventListener("click", () => {
@@ -1083,13 +1189,14 @@
       main.focus();
     });
 
-    document.getElementById("btn-empty-wa").addEventListener("click", () => {
-      window.open(waUrl(`Come si dice «${state.query.trim()}» ad Alessano? Puoi rispondere anche con un vocale!`), "_blank", "noopener");
-    });
-
     document.getElementById("paradigms-grid").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-ask-p]");
-      if (btn) window.open(waUrl(`Dialetto di Alessano — come si dice: ${btn.dataset.askP}?`), "_blank", "noopener");
+      if (btn) {
+        switchTab("contribuisci", true, false);
+        const main = document.getElementById("main-input");
+        main.value = `${btn.dataset.askP} = `;
+        main.focus();
+      }
     });
 
     document.getElementById("btn-predict-verb").addEventListener("click", () => {
@@ -1119,30 +1226,8 @@
       renderContribute();
     });
 
-    document.getElementById("btn-wa-reply").addEventListener("click", () => {
-      const queue = buildQuestionQueue();
-      const q = queue[state.qIndex];
-      const typed = document.getElementById("main-input").value.trim();
-      const promptLine = q ? `«${q.domanda}»` : "Dialetto di Alessano";
-      const tail = typed ? `\n\nRisposta: ${typed}` : "\n\n(Rispondi pure con un vocale!)";
-      window.open(waUrl(`Dialetto di Alessano:\n${promptLine}${tail}`), "_blank", "noopener");
-    });
-
     const shareLink = () => `${publicBaseUrl()}#domande`;
     document.getElementById("btn-copy-share-link").addEventListener("click", () => copy(shareLink(), "Link copiato!"));
-    document.getElementById("btn-wa-invite").addEventListener("click", () => {
-      window.open(
-        waUrl(`Ciao! Apri questo link per aiutarci a salvare il dialetto di Alessano: sono domande veloci e puoi rispondere anche con un vocale!\n${shareLink()}`),
-        "_blank",
-        "noopener"
-      );
-    });
-    document.getElementById("btn-wa-batch").addEventListener("click", () => {
-      const batch = buildQuestionQueue().slice(state.qIndex, state.qIndex + 5);
-      if (!batch.length) return toast("Nessuna domanda in coda.");
-      const lines = batch.map((q, i) => `${i + 1}) ${q.domanda}`).join("\n");
-      window.open(waUrl(`Ciao! Ci aiuti con queste 5 domande sul dialetto di Alessano? Rispondi pure con un vocale:\n${lines}`), "_blank", "noopener");
-    });
 
     document.getElementById("input-feedback").addEventListener("click", (e) => {
       const cpAi = e.target.closest("[data-copy-ai-prompt]");
@@ -1214,7 +1299,9 @@
         fetch("data/fonti.json"),
         fetch("data/ipotesi.json").catch(() => null)
       ]);
-      if (!dictRes.ok) throw new Error(`HTTP ${dictRes.status}`);
+      if (!dictRes.ok || !gramRes.ok || !corpRes.ok || !checkRes.ok || !srcRes.ok) {
+        throw new Error(`HTTP ${dictRes.status}`);
+      }
       return {
         dizionario: await dictRes.json(),
         grammatica: await gramRes.json(),
@@ -1230,20 +1317,26 @@
 
   async function init() {
     try {
-      state.localEntries = JSON.parse(localStorage.getItem(STORAGE_DICT_KEY) || "[]");
-      if (!Array.isArray(state.localEntries)) state.localEntries = [];
+      const parsedDict = JSON.parse(localStorage.getItem(STORAGE_DICT_KEY) || "[]");
+      state.localEntries = Array.isArray(parsedDict)
+        ? parsedDict.map(sanitizeLocalEntry).filter(Boolean).slice(0, 500)
+        : [];
     } catch {
       state.localEntries = [];
     }
     try {
-      state.dynamicQuestions = JSON.parse(localStorage.getItem(STORAGE_DYN_Q_KEY) || "[]");
-      if (!Array.isArray(state.dynamicQuestions)) state.dynamicQuestions = [];
+      const parsedDyn = JSON.parse(localStorage.getItem(STORAGE_DYN_Q_KEY) || "[]");
+      state.dynamicQuestions = Array.isArray(parsedDyn)
+        ? parsedDyn.map(sanitizeDynamicQuestion).filter(Boolean).slice(0, 60)
+        : [];
     } catch {
       state.dynamicQuestions = [];
     }
     try {
-      state.doneQuestions = JSON.parse(localStorage.getItem(STORAGE_DONE_Q_KEY) || "[]");
-      if (!Array.isArray(state.doneQuestions)) state.doneQuestions = [];
+      const parsedDone = JSON.parse(localStorage.getItem(STORAGE_DONE_Q_KEY) || "[]");
+      state.doneQuestions = Array.isArray(parsedDone)
+        ? parsedDone.filter((x) => typeof x === "string" && x.length <= 100).slice(0, 2000)
+        : [];
     } catch {
       state.doneQuestions = [];
     }
@@ -1266,6 +1359,11 @@
 
   init().catch((err) => {
     console.error(err);
-    document.getElementById("entries-list").innerHTML = `<p class="muted">Errore caricamento dati: ${esc(err.message)}</p>`;
+    const listEl = document.getElementById("entries-list");
+    listEl.textContent = "";
+    const p = document.createElement("p");
+    p.className = "muted";
+    p.textContent = `Errore caricamento dati: ${err && err.message ? err.message : "errore sconosciuto"}`;
+    listEl.appendChild(p);
   });
 })();
