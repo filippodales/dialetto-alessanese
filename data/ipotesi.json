@@ -3,84 +3,53 @@
     "titolo": "Coda Ipotesi del Moltiplicatore di Conoscenza (Alessano)",
     "modello": "gemini-helium (thinking=high)",
     "nota": "Ipotesi dedotte automaticamente collegando le leggi fonetiche e morfologiche dell'archivio verificato. Non entrano nel dizionario verificato finché un parlante nativo non le conferma o le corregge.",
-    "totale": 33
+    "totale": 26
   },
   "ipotesi": [
     {
-      "alessanese": "curteddu",
-      "italiano": "coltello",
-      "categoria": "Cucina e Casa",
-      "tipo": "sostantivo",
-      "meccanismo": "Leggi fonetiche combinate",
+      "id": "ipo-dimme",
+      "alessanese": "dimme",
+      "italiano": "dimmi",
+      "categoria": "Verbi",
+      "tipo": "imperativo",
+      "meccanismo": "Derivazione morfologica",
       "puntiniCollegati": [
-        "sordi (l+cons→r)",
-        "beddu (-ll-→dd)"
+        "damme (imp. + -me con raddoppiamento)",
+        "dire (verbo verificato)"
       ],
-      "spiegazione": "Combina il rotacismo l+t→rt con l'occlusiva retroflessa sonora intensa -dd- da -LL- latina tipici di Alessano.",
-      "esempio": "Pia u curteddu susu alla banca.",
-      "confidenza": "alta",
-      "id": "ipo-curteddu"
+      "spiegazione": "Imperativo enclitico di dire con raddoppiamento fonosintattico della m-, parallelo a damme e statte.",
+      "esempio": "Dimme ci sta faci moi!",
+      "confidenza": "alta"
     },
     {
-      "alessanese": "caddu",
-      "italiano": "gallo",
-      "categoria": "Animali e Natura",
-      "tipo": "sostantivo",
-      "meccanismo": "Leggi fonetiche combinate",
+      "id": "ipo-famme",
+      "alessanese": "famme",
+      "italiano": "fammi",
+      "categoria": "Verbi",
+      "tipo": "imperativo",
+      "meccanismo": "Derivazione morfologica",
       "puntiniCollegati": [
-        "catta (g-→c-)",
-        "caddina (-ll-→dd)"
+        "damme (imp. + -me con raddoppiamento)",
+        "fare (verbo verificato)"
       ],
-      "spiegazione": "Unisce la desonorizzazione iniziale g-→c- già attestata in catta alla stessa radice con retroflessa -dd- del femminile verificato caddina.",
-      "esempio": "U caddu canta ogni mmane alla cisura.",
-      "confidenza": "alta",
-      "id": "ipo-caddu"
+      "spiegazione": "Imperativo enclitico di fare con raddoppiamento fonosintattico, parallelo a damme e statte.",
+      "esempio": "Famme nu favore!",
+      "confidenza": "alta"
     },
     {
-      "alessanese": "chiancere",
-      "italiano": "piangere",
-      "categoria": "Azioni e Verbi",
-      "tipo": "verbo",
-      "meccanismo": "Leggi fonetiche combinate",
+      "id": "ipo-nu-scire",
+      "alessanese": "nu scire",
+      "italiano": "non andare",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "imperativo negativo",
+      "meccanismo": "Estensione sintattica",
       "puntiniCollegati": [
-        "sta cchiove (pl-→chi-)",
-        "strincere (-ng-→-nc-)"
+        "nu me dare (imp. negativo nu + inf.)",
+        "scire (andare)"
       ],
-      "spiegazione": "Applica simultaneamente l'evoluzione meridionale pl-→chi- e la desonorizzazione di -ng- in -nc- (1ª sing. chiancu, 3ª sing. chiance, 3ª pl. chiancene).",
-      "esempio": "U piccinnu sta cchiance perce nu ttrova la mama.",
-      "confidenza": "alta",
-      "id": "ipo-chiancere"
-    },
-    {
-      "alessanese": "aiu",
-      "italiano": "aglio",
-      "categoria": "Cibo e Cucina",
-      "tipo": "sostantivo",
-      "meccanismo": "Leggi fonetiche combinate",
-      "puntiniCollegati": [
-        "oiu (-LJ-→i)",
-        "voju (-LJ-→j)"
-      ],
-      "spiegazione": "Dal latino allium, il gruppo -LJ- si risolve sempre in semivocale i/j senza mai velarizzare in -gghj- come nel salentino centrale.",
-      "esempio": "Mitti nu picca de aiu e oiu ntra la paparotta.",
-      "confidenza": "alta",
-      "id": "ipo-aiu"
-    },
-    {
-      "alessanese": "munnu",
-      "italiano": "mondo",
-      "categoria": "Mondo e Tempo",
-      "tipo": "sostantivo",
-      "meccanismo": "Leggi fonetiche combinate",
-      "puntiniCollegati": [
-        "quannu (-nd-→-nn-)",
-        "ranne (-nd-→-nn-)",
-        "durmire (chiusura o→u)"
-      ],
-      "spiegazione": "Combina l'assimilazione progressiva -nd-→-nn- con la vocale tonica chiusa u e l'uscita maschile singolare in -u.",
-      "esempio": "Tuttu u munnu ete paese.",
-      "confidenza": "alta",
-      "id": "ipo-munnu"
+      "spiegazione": "Applica la costruzione dell'imperativo negativo di 2ª sing. (nu + infinito) appena attestata in «nu me dare fatia» al verbo scire.",
+      "esempio": "Nu scire fore ca sta cchiove!",
+      "confidenza": "alta"
     },
     {
       "alessanese": "ovu",
@@ -112,36 +81,6 @@
       "esempio": "Addu sta nonnata osci?",
       "confidenza": "alta",
       "id": "ipo-nonnata"
-    },
-    {
-      "alessanese": "muierata",
-      "italiano": "tua moglie",
-      "categoria": "Famiglia",
-      "tipo": "sostantivo",
-      "meccanismo": "Completamento serie chiuse",
-      "puntiniCollegati": [
-        "muierama (dittongo ie + -j- + -ma)",
-        "mammata (possessivo enclitico -ta)"
-      ],
-      "spiegazione": "Completa la coppia coniugale femminile mantenendo intatti il dittongo ie e l'esito -j- da -LJ- con l'aggiunta del possessivo enclitico -ta.",
-      "esempio": "Comu sta muierata, tuttu bonu?",
-      "confidenza": "alta",
-      "id": "ipo-muierata"
-    },
-    {
-      "alessanese": "maritata",
-      "italiano": "tuo marito",
-      "categoria": "Famiglia",
-      "tipo": "sostantivo",
-      "meccanismo": "Completamento serie chiuse",
-      "puntiniCollegati": [
-        "maritama (possessivo enclitico -ma)",
-        "mammata (possessivo enclitico -ta)"
-      ],
-      "spiegazione": "Estende regolarmente la serie dei possessivi enclitici di parentela mancanti nel paradigma familiare sul tema verificato maritama.",
-      "esempio": "Maritata è sciutu alla cisura?",
-      "confidenza": "alta",
-      "id": "ipo-maritata"
     },
     {
       "alessanese": "scennaru",
@@ -188,21 +127,6 @@
       "esempio": "La banca ete vacante, nu sta nenzi susu.",
       "confidenza": "alta",
       "id": "ipo-vacante"
-    },
-    {
-      "alessanese": "chiudere",
-      "italiano": "chiudere",
-      "categoria": "Azioni e Verbi",
-      "tipo": "verbo",
-      "meccanismo": "Derivati morfologici e verbi",
-      "puntiniCollegati": [
-        "chinu (cl-→chi-)",
-        "sta cchiove (raddoppiamento chi-)"
-      ],
-      "spiegazione": "Dal latino claudere con regolare evoluzione del nesso iniziale cl-→chi-; forme chiave previste: 1ª sing. chiudu, 3ª sing. chiude, 3ª pl. chiudene, part. chiusu.",
-      "esempio": "Chiudi la porta ca trase u ientu.",
-      "confidenza": "alta",
-      "id": "ipo-chiudere"
     },
     {
       "alessanese": "purtare",
@@ -298,22 +222,6 @@
       "id": "ipo-addu-sta-vai"
     },
     {
-      "alessanese": "nu me codda cu faticu osci",
-      "italiano": "oggi non ho voglia di lavorare",
-      "categoria": "Espressioni Quotidiane",
-      "tipo": "frase",
-      "meccanismo": "Collocazioni e frasi quotidiane",
-      "puntiniCollegati": [
-        "nu me codda (espressione idiomatica)",
-        "cu (+ presente) (sostituto dell'infinito)",
-        "faticare (verbo lavorare)"
-      ],
-      "spiegazione": "Integra la locuzione idiomatica verificata nu me codda con la subordinata introdotta da cu + indicativo presente, tipica del salentino meridionale.",
-      "esempio": "Sta cchiove e se scela: nu me codda cu faticu osci.",
-      "confidenza": "alta",
-      "id": "ipo-nu-me-codda-cu-faticu-osci"
-    },
-    {
       "alessanese": "tocca cu sciamu ccasa",
       "italiano": "dobbiamo andare a casa",
       "categoria": "Espressioni Quotidiane",
@@ -374,20 +282,6 @@
       "esempio": "Me pare ca ete tardu, ne vitimu crai.",
       "confidenza": "alta",
       "id": "ipo-me-pare-ca-ete-tardu"
-    },
-    {
-      "alessanese": "vagnona",
-      "italiano": "ragazza, giovane donna",
-      "categoria": "Persone e Famiglia",
-      "tipo": "sostantivo",
-      "meccanismo": "Varianti e parole sorelle",
-      "puntiniCollegati": [
-        "vagnone (corrispettivo maschile)"
-      ],
-      "spiegazione": "Derivazione diretta di genere femminile dal sostantivo verificato vagnone, distinta da fia che copre anche il senso affettivo di figlia.",
-      "esempio": "Chira vagnona cursupina de fratama ete.",
-      "confidenza": "alta",
-      "id": "ipo-vagnona"
     },
     {
       "alessanese": "piccinneddu",

@@ -6,7 +6,7 @@
     "area": "Capo di Leuca · Salento meridionale",
     "linguaIso": "nap/scn-salentino-meridionale (varietà locale: Alessano)",
     "principio": "Solo forme autentiche di Alessano: ogni lacuna resta esplicitamente segnata come da verificare, senza mai riempirla con forme del leccese o di altri comuni.",
-    "ultimoAggiornamento": "2026-12-27",
+    "ultimoAggiornamento": "2027-01-01",
     "versione": "2.5"
   },
   "voci": [
@@ -5457,6 +5457,296 @@
         "ccasa"
       ],
       "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "fa-te-mbrazzu-iddi-sta-se-mbrazzene",
+      "alessanese": "fa te mbrazzu, iddi sta se mbrazzene",
+      "varianti": [],
+      "ipa": "",
+      "categoria": "Verbi",
+      "tipo": "coniugazione",
+      "italiano": "coniugazione di abbrazzare (abbracciare)",
+      "esempi": [],
+      "note": "Forma corretta dal parlante (ipotesi iniziale: ieu abbrazzu · iddi abbrazzene · iddu abbrazzò). Dedotto dal modello di manciare/faticare collegato a «abbrazzare».",
+      "correlate": [],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "curteddu",
+      "alessanese": "curteddu",
+      "varianti": [],
+      "ipa": "",
+      "categoria": "Cucina e Casa",
+      "tipo": "sostantivo",
+      "italiano": "coltello",
+      "esempi": [
+        {
+          "dialetto": "Pia u curteddu susu alla banca.",
+          "italiano": ""
+        }
+      ],
+      "note": "Confermata dal parlante. «Pia u curteddu susu alla banca.» — Collegata alla tua voce «fa te mbrazzu, iddi sta se mbrazzene». Combina il rotacismo l+t→rt con l'occlusiva retroflessa sonora intensa -dd- da -LL- latina tipici di Alessano.",
+      "correlate": [],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "nu-me-codda-faticu-osci",
+      "alessanese": "nu me codda faticu osci",
+      "varianti": [],
+      "ipa": "",
+      "categoria": "Espressioni Quotidiane",
+      "tipo": "frase",
+      "italiano": "oggi non ho voglia di lavorare",
+      "esempi": [],
+      "note": "Forma corretta dal parlante (ipotesi iniziale: nu me codda cu faticu osci). «Sta cchiove e se scela: nu me codda cu faticu osci.» — Collegata alla tua voce «curteddu». Integra la locuzione idiomatica verificata nu me codda con la subordinata introdotta da cu + indicativo presente, tipica del salentino meridionale.",
+      "correlate": [],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "chiancire",
+      "alessanese": "chiancire",
+      "varianti": [],
+      "ipa": "",
+      "categoria": "Azioni e Verbi",
+      "tipo": "verbo",
+      "italiano": "piangere",
+      "esempi": [],
+      "note": "Forma corretta dal parlante (ipotesi iniziale: chiancere). «U piccinnu sta cchiance perce nu ttrova la mama.» — Collegata alla tua voce «nu me codda faticu osci». Applica simultaneamente l'evoluzione meridionale pl-→chi- e la desonorizzazione di -ng- in -nc- (1ª sing. chiancu, 3ª sing. chiance, 3ª pl. chiancene).",
+      "correlate": [],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "chiudire",
+      "alessanese": "chiudire",
+      "varianti": [],
+      "ipa": "",
+      "categoria": "Azioni e Verbi",
+      "tipo": "verbo",
+      "italiano": "chiudere",
+      "esempi": [],
+      "note": "Forma corretta dal parlante (ipotesi iniziale: chiudere). «Chiudi la porta ca trase u ientu.» — Collegata alla tua voce «chiancire». Dal latino claudere con regolare evoluzione del nesso iniziale cl-→chi-; forme chiave previste: 1ª sing. chiudu, 3ª sing. chiude, 3ª pl. chiudene, part. chiusu.",
+      "correlate": [],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "aiu",
+      "alessanese": "aiu",
+      "varianti": [],
+      "ipa": "",
+      "categoria": "Cibo e Cucina",
+      "tipo": "sostantivo",
+      "italiano": "aglio",
+      "esempi": [
+        {
+          "dialetto": "Mitti nu picca de aiu e oiu ntra la paparotta.",
+          "italiano": ""
+        }
+      ],
+      "note": "Confermata dal parlante. «Mitti nu picca de aiu e oiu ntra la paparotta.» — Collegata alla tua voce «nu me codda faticu osci». Dal latino allium, il gruppo -LJ- si risolve sempre in semivocale i/j senza mai velarizzare in -gghj- come nel salentino centrale.",
+      "correlate": [],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "caddu",
+      "alessanese": "caddu",
+      "varianti": [],
+      "ipa": "",
+      "categoria": "Animali e Natura",
+      "tipo": "sostantivo",
+      "italiano": "gallo",
+      "esempi": [
+        {
+          "dialetto": "U caddu canta ogni mmane alla cisura.",
+          "italiano": ""
+        }
+      ],
+      "note": "Confermata dal parlante. «U caddu canta ogni mmane alla cisura.» — Collegata alla tua voce «fa te mbrazzu, iddi sta se mbrazzene». Unisce la desonorizzazione iniziale g-→c- già attestata in catta alla stessa radice con retroflessa -dd- del femminile verificato caddina.",
+      "correlate": [],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "piccinnu-piccinneddu",
+      "alessanese": "piccinnu/piccinneddu",
+      "varianti": [],
+      "ipa": "",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "voce",
+      "italiano": "piccolo/piccolino",
+      "esempi": [],
+      "note": "",
+      "correlate": [],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "munnu",
+      "alessanese": "munnu",
+      "varianti": [],
+      "ipa": "",
+      "categoria": "Mondo e Tempo",
+      "tipo": "sostantivo",
+      "italiano": "mondo",
+      "esempi": [
+        {
+          "dialetto": "Tuttu u munnu ete paese.",
+          "italiano": ""
+        }
+      ],
+      "note": "Confermata dal parlante. «Tuttu u munnu ete paese.» — Collegata alla tua voce «piccinnu/piccinneddu». Combina l'assimilazione progressiva -nd-→-nn- con la vocale tonica chiusa u e l'uscita maschile singolare in -u.",
+      "correlate": [],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "pajara",
+      "alessanese": "pajara",
+      "varianti": [],
+      "ipa": "",
+      "categoria": "campagna",
+      "tipo": "parola",
+      "italiano": "costruzione contadina in pietra a secco",
+      "esempi": [
+        {
+          "dialetto": "Ieri su sciutu alla cisura, vicino alla __.",
+          "italiano": ""
+        }
+      ],
+      "note": "Confermata dal parlante. «Ieri su sciutu alla cisura, vicino alla __.» — [IPOTESI] Dal latino -LJ- che ad Alessano si risolve sempre in j (mai -gghj-).",
+      "correlate": [],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "muierata",
+      "alessanese": "muierata",
+      "varianti": [],
+      "ipa": "",
+      "categoria": "Famiglia",
+      "tipo": "sostantivo",
+      "italiano": "tua moglie",
+      "esempi": [
+        {
+          "dialetto": "Comu sta muierata, tuttu bonu?",
+          "italiano": ""
+        }
+      ],
+      "note": "Confermata dal parlante. «Comu sta muierata, tuttu bonu?» — Collegata alla tua voce «pajara». Completa la coppia coniugale femminile mantenendo intatti il dittongo ie e l'esito -j- da -LJ- con l'aggiunta del possessivo enclitico -ta.",
+      "correlate": [],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "vagnona",
+      "alessanese": "vagnona",
+      "varianti": [],
+      "ipa": "",
+      "categoria": "Persone e Famiglia",
+      "tipo": "sostantivo",
+      "italiano": "ragazza, giovane donna",
+      "esempi": [
+        {
+          "dialetto": "Chira vagnona cursupina de fratama ete.",
+          "italiano": ""
+        }
+      ],
+      "note": "Confermata dal parlante. «Chira vagnona cursupina de fratama ete.» — Collegata alla tua voce «muierata». Derivazione diretta di genere femminile dal sostantivo verificato vagnone, distinta da fia che copre anche il senso affettivo di figlia.",
+      "correlate": [],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "maritata",
+      "alessanese": "maritata",
+      "varianti": [],
+      "ipa": "",
+      "categoria": "Famiglia",
+      "tipo": "sostantivo",
+      "italiano": "tuo marito",
+      "esempi": [
+        {
+          "dialetto": "Maritata è sciutu alla cisura?",
+          "italiano": ""
+        }
+      ],
+      "note": "Confermata dal parlante. «Maritata è sciutu alla cisura?» — Collegata alla tua voce «pajara». Estende regolarmente la serie dei possessivi enclitici di parentela mancanti nel paradigma familiare sul tema verificato maritama.",
+      "correlate": [],
+      "fonte": "Parlante di Alessano",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "fatia",
+      "alessanese": "fatia",
+      "varianti": [
+        "dare fatia"
+      ],
+      "ipa": "/faˈti.a/",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "sostantivo",
+      "italiano": "fastidio, disturbo, seccatura; fatica",
+      "esempi": [
+        {
+          "dialetto": "Damme via, nu me dare fatia!",
+          "italiano": "Lasciami in pace, non darmi fastidio!"
+        }
+      ],
+      "note": "Dal latino *fatiga con caduta della velare intervocalica -g- (mentre il verbo faticare conserva la -c-). Nell'espressione «dare fatia» significa «dare fastidio, disturbare, tediare».",
+      "correlate": [
+        "damme-via",
+        "dare",
+        "faticare",
+        "aci-me-llesa"
+      ],
+      "fonte": "Nonno (Alessano)",
+      "audio": "",
+      "stato": "verificato"
+    },
+    {
+      "id": "damme-via",
+      "alessanese": "damme via",
+      "varianti": [
+        "damme"
+      ],
+      "ipa": "/ˈdamːe ˈvia/",
+      "categoria": "Frasi e Modi di dire",
+      "tipo": "espressione idiomatica",
+      "italiano": "lasciami in pace, lasciami stare, togliti di mezzo (lett. «dammi strada»)",
+      "esempi": [
+        {
+          "dialetto": "Damme via, nu me dare fatia!",
+          "italiano": "Lasciami in pace, non darmi fastidio!"
+        }
+      ],
+      "note": "Imperativo di dare + pronome enclitico -me con raddoppiamento fonosintattico (da' + me → damme, parallelo a statte). La frase «nu me dare fatia» documenta l'imperativo negativo di 2ª sing. (nu + pron. + infinito).",
+      "correlate": [
+        "fatia",
+        "dare",
+        "via",
+        "nu",
+        "statte-ccortu"
+      ],
+      "fonte": "Nonno (Alessano)",
       "audio": "",
       "stato": "verificato"
     }

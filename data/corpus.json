@@ -184,6 +184,18 @@
       "fonte": "TV2000 · Borghi d'Italia: Alessano",
       "audio": "",
       "stato": "verificato"
+    },
+    {
+      "id": "corpus-damme-via-fatia",
+      "titolo": "Lasciami in pace! (parlato del nonno)",
+      "contesto": "Parlato spontaneo familiare · Alessano",
+      "alessanese": "Damme via, nu me dare fatia!",
+      "italiano": "Lasciami in pace, non darmi fastidio!",
+      "glossa": "damme [dammi = da' + me] via [strada / pace] | nu [non] me [mi] dare [dare] fatia [fastidio / fatica].",
+      "note": "Raccolta dal vivo dal nonno ad Alessano. Documenta tre tratti preziosi: 1) raddoppiamento fonosintattico nell'imperativo enclitico (damme, come statte); 2) imperativo negativo di 2ª sing. con nu + pronome + infinito (nu me dare); 3) caduta della velare intervocalica in fatia (da *fatiga, vs verbo faticare) nel senso di «fastidio, disturbo».",
+      "fonte": "Nonno (Alessano)",
+      "audio": "",
+      "stato": "verificato"
     }
   ]
 }

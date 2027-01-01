@@ -571,7 +571,7 @@
     },
     {
       "verbo": "dare (dare)",
-      "tempo": "Presente & Participio",
+      "tempo": "Presente, Imperativo & Participio",
       "forme": {
         "ieu": {
           "forma": "do",
@@ -599,6 +599,14 @@
         },
         "participio": {
           "forma": "datu",
+          "stato": "verificato"
+        },
+        "imperativo (2ª sing.)": {
+          "forma": "damme (da' + me)",
+          "stato": "verificato"
+        },
+        "imp. negativo (2ª sing.)": {
+          "forma": "nu me dare",
           "stato": "verificato"
         }
       }
