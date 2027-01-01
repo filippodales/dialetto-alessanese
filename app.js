@@ -104,9 +104,16 @@
   function safeHttpUrl(raw) {
     const val = cleanStr(raw, 500);
     if (!val) return "";
+    if (/^\/(?!\/)[^\s"'<>]+$/.test(val) && !val.includes("..")) {
+      return val;
+    }
     try {
       const parsed = new URL(val);
-      if ((parsed.protocol === "https:" || parsed.protocol === "http:") && !parsed.username && !parsed.password) {
+      if (parsed.username || parsed.password) return "";
+      if (parsed.protocol === "https:") {
+        return parsed.href;
+      }
+      if (parsed.protocol === "http:" && (parsed.hostname === "127.0.0.1" || parsed.hostname === "localhost")) {
         return parsed.href;
       }
     } catch {
@@ -123,7 +130,12 @@
     }
     try {
       const parsed = new URL(val);
-      if (parsed.protocol === "https:" && !parsed.username && !parsed.password) {
+      if (
+        parsed.protocol === "https:" &&
+        parsed.hostname === "www.lfsag.unito.it" &&
+        !parsed.username &&
+        !parsed.password
+      ) {
         return parsed.href;
       }
     } catch {
@@ -803,7 +815,7 @@
                 italiano: activeCard.italiano || activeCard.concetto || ""
               }
             : null,
-          localWords: state.localEntries.slice(-30).map((e) => e.alessanese)
+          localWords: state.localEntries.slice(-15).map((e) => e.alessanese)
         })
       });
       const data = await res.json().catch(() => ({}));
@@ -1346,8 +1358,8 @@
 
     if (state.localDiskSync && (state.localEntries.length || state.doneQuestions.length)) {
       syncToLocalDisk({
-        upsertEntries: state.localEntries,
-        doneQuestionIds: state.doneQuestions
+        upsertEntries: state.localEntries.slice(-20),
+        doneQuestionIds: state.doneQuestions.slice(-200)
       });
     }
 

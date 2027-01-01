@@ -1,4 +1,16 @@
 __pycache__/
 *.pyc
+*.pyo
 .DS_Store
 Thumbs.db
+.env
+.env.*
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+vertex-gemini.json
+*.log
+.venv/
+venv/
+.pytest_cache/
